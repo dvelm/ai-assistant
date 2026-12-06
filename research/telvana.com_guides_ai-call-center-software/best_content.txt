@@ -1,0 +1,510 @@
+We use cookies for analytics, advertising, and identifying visiting
+companies. Decline turns them all off and opts you out of sale and
+sharing.
+Privacy Policy
+
+Decline
+
+Accept
+
+Skip to main content
+
+-
+
+Product
+
+-
+
+Platform
+
+Inbound and outbound calls, SMS and web chat
+
+-
+
+Integrations
+
+Phone systems, CRM and scheduling tools
+
+-
+
+Solutions
+
+-
+
+Use cases
+
+Hold queues, after hours, outbound campaigns
+
+-
+
+Industries
+
+NEMT, healthcare, home services and finance
+
+-
+
+Pricing
+
+-
+
+Resources
+
+-
+
+Guides
+
+Practical writing on voice AI and call automation
+
+-
+
+FAQ
+
+How it connects, what it handles, what it costs
+
+-
+
+Staffing calculator
+
+Agents needed for your busiest hour
+
+-
+
+Docs
+
+Quickstart, guides and API reference
+
+Call our AI
+
+1 (650) TELVANA
+
+Log in
+
+Book a demo
+
+-
+
+Product
+
+-
+
+Platform
+
+-
+
+Integrations
+
+-
+
+Solutions
+
+-
+
+Use cases
+
+-
+
+Industries
+
+-
+
+Pricing
+
+-
+
+Resources
+
+-
+
+Guides
+
+-
+
+FAQ
+
+-
+
+Staffing calculator
+
+-
+
+Docs
+
+-
+
+Log in
+
+Book a demo
+
+Call our AI
+1 (650) TELVANA
+
+Guides
+
+AI Call Center Software: 15 Vendors Compared, With Prices
+
+Fifteen AI call center software vendors side by side: what each sells, how calls reach it, who builds the AI agent, and every price they publish.
+
+Updated November 15, 2026
+
+21 min read
+
+Choosing a platform
+
+AI call center software is three different purchases sold under one name. Contact center platforms such as Genesys Cloud CX, NICE CXone, Talkdesk and Five9 build an AI agent into the system your team already logs into. AI agent vendors such as PolyAI, Retell AI and Google Cloud's Conversational Agents answer calls in front of the platform you run today. Agent assist and analytics vendors such as Verint, Balto and Cresta started out helping the people on the phones, and each of them now sells an AI agent too.
+
+Work out which of the three you are buying before you compare prices, because the vendors charge for the AI in different units: per seat, per minute or second, per resolved conversation, in units or credits, or by quote. The two tables below cover fifteen vendors. Every price and capability comes from the vendor's own pages, first read on October 27, 2026 and read again on November 15, 2026. We make Telvana, which is one of the rows, so it gets a short section of its own further down instead of any argument in the tables.
+
+AI call center software compared: 15 vendors at a glance
+
+Read the last two columns first. They tell you whether a vendor means moving your contact center, and who on your side owns the agent once it is live.
+
+| Vendor | What it is | Its AI agent | How calls reach it | Who builds the agent |
+| ----------------------- | -------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Genesys Cloud CX | Contact center platform | Agentic virtual agents | You move onto Genesys, on its voice service or your own carrier | Your team, with no-code tools in Genesys Cloud AI Studio |
+| NICE CXone | Contact center platform | AI agents for self-service and proactive outreach | You move onto NICE | Your team in its low-code AI Agent Studio, or NICE services and certified partners |
+| Talkdesk | Contact center platform | Autopilot | Its platform, or its AI layer in front of another contact center | Your operations staff, with no-code tools |
+| Five9 | Contact center platform | AI Agents | You move onto Five9 | Your team, writing goals in natural language, or Five9 professional services |
+| Amazon Connect Customer | Contact center platform | Agentic self-service | You move onto Connect Customer numbers | Your team on a no-code canvas or in code, AWS, or partners |
+| Zendesk | Customer service platform with voice | AI agents for voice, on inbound calls | Zendesk's own voice product, which its voice AI agents require | Your team, from procedures written in plain language |
+| Dialpad | Contact center platform | Dialpad Resolve | You move onto Dialpad's voice network | Your team, with Dialpad's help |
+| Bright Pattern | Contact center platform | AI Virtual Agent | Its cloud, on premises or a private cloud, or your own carrier | Your team, with low-code configuration |
+| PolyAI | AI agents | Dialog Agent | In front of your current contact center platform, or over SIP | Your team in a no-code builder or your engineers, with PolyAI's dialogue designers on the design |
+| Retell AI | AI agents | AI Voice Agents | A SIP trunk from your phone system, or its own numbers | Your team or developers, partners, or Retell's engineers |
+| Google Cloud | AI agents, plus a separate contact center platform | Conversational Agents | A Google-hosted US number, or partner telephony such as Avaya or Twilio | Your team, as flows or as playbooks written in plain language |
+| Verint | Assist, analytics and AI agents | Conversational AI Agents | On top of the contact center platform you run | Your operations team, in Agent Factory |
+| Balto | Assist and QA, plus an AI agent | Togo | On top of your phone system and contact center platform | Balto's implementation team |
+| Cresta | Assist, analytics and AI agents | Cresta AI Agent | On top of your existing contact center | Cresta, your team, or Cresta first and then your team |
+| Telvana (ours) | AI agents | Voice, SMS and web chat agents | An option in your phone menu, a forwarding rule or a dedicated number | Our team builds and tests it, and you approve it |
+
+Eight of the fifteen are the platform your agents work in all day, so their AI agent comes with that platform. If you are not replacing yours this year, at most one of those eight rows applies to you: the one you already run. Talkdesk is the exception, since it sells its AI layer separately and says it is compatible with any contact center , on premises, cloud or hybrid.
+
+The build column matters for a different reason. Most vendors hand your team a builder. Retell AI and Cresta will also put their own engineers on the build, PolyAI's dialogue designers co-create the conversation with your team, and Balto runs the setup itself. Ask each one who changes the agent after launch when a transfer rule turns out to be wrong, and whether that person is on your payroll or theirs.
+
+What each AI call center vendor publishes about price
+
+Prices as published on November 15, 2026, except PolyAI's, which we read again on November 25 after it took its self-serve plans down. Seat prices are per human agent, so the right-hand column is where the cost of the AI shows up.
+
+| Vendor | Published price | How the AI is charged |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Genesys Cloud CX | $75 to $240 per user a month across four editions, billed annually | Genesys Cloud Experience Units, which Genesys says some features require. Each organization gets some every month, and the top edition adds 30 per named agent. No price per unit is published |
+| NICE CXone | $110 to $209 per agent a month across four suites. Ultimate Suite is $249 per agent a month plus $0.25 per session | Some AI features are marked as add-ons or consumption based |
+| Talkdesk | $85 to $225 per user a month across four editions | Its AI products carry no published price |
+| Five9 | No published price | Quoted on seat count, channel mix and AI usage |
+| Amazon Connect Customer | $0.038 per voice minute plus telephony, with no seats | Included in the channel price, with no separate AI license fee |
+| Zendesk | Support Team $19, Suite Team $55 and Suite Professional $115 per agent a month billed annually, or $25, $69 and $149 month to month | Per automated resolution: 5 or 10 per agent a month included, then $1.50 committed or $2.00 pay as you go. Voice adds telephony and $0.005 a minute while the AI agent is on the call |
+| Dialpad | $89 to $149 per user a month for its contact center plans billed annually, from $109 month to month | AI Agent Credits at a custom price. A conversation bills only when the AI looks something up or takes an action |
+| Bright Pattern | No published price | An add-on to the package you choose |
+| PolyAI | No published price for the voice agent. Its Dialog-RSN-1 model alone is 2 cents a connected minute plus text tokens, without telephony | Per minute, at a rate its sales team quotes, with performance improvements, maintenance and 24/7 support included |
+| Retell AI | $0.07 to $0.31 a minute, pay as you go | The minute rate, which moves with the model, voice and add-ons you choose |
+| Google Cloud | Conversational Agents voice at $0.001 a second for flows and $0.002 a second for playbooks. Its contact center platform has no published price | By the second of agent audio, with $600 or $1,000 in trial credits for new users that expire after 12 months |
+| Verint | No published price | Quoted |
+| Balto | No published price | Seats for the platform, and its Togo agent by the minute |
+| Cresta | No published price | Quoted |
+| Telvana (ours) | From $399 a month, based on call volume, plus a one-time setup fee | One monthly price sized to your volume. No per-minute rate is published |
+
+Five of the fifteen publish no price at all: Five9, Bright Pattern, Verint, Balto and Cresta. PolyAI publishes a rate only for its model sold on its own, not for the voice agent. Of the other nine, four publish an AI rate with a defined unit that you can multiply by your own volume: Amazon Connect Customer (AWS's current name for Amazon Connect ), Zendesk, Retell AI and Google Cloud. With the rest, the AI is bundled into a seat edition or a monthly price, sold in units or credits with no published rate, or quoted.
+
+What changed in AI call center pricing since October 27?
+
+Three vendors changed between our October 27 and November 15 reads. PolyAI published self-serve prices (gone again by November 25), Genesys renamed the units its AI features draw on, and Dialpad announced it is joining forces with Ada. Every other price in the tables reads the same on both dates, so figures you collected from the other vendors in late October still match their pages.
+
+| Vendor | October 27, 2026 | November 15, 2026 |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| PolyAI | No published price for the agent. Per minute, with maintenance and support included, quoted | Self-serve plans from $49 a month, with Enterprise quoted. By November 25 the plans were gone, and the agent was back to a quoted per-minute price ( PolyAI pricing ) |
+| Genesys Cloud CX | AI Experience tokens, some per organization each month and 30 per named agent in the top edition | The same allowance, now called Genesys Cloud Experience Units, still with no published price per unit ( Genesys pricing ) |
+| Dialpad | Dialpad Resolve, on AI Agent Credits at a custom price | The same pricing. On November 4 Dialpad said Ada-powered AI agents are available to its customers now, with contracts, pricing and integrations unchanged ( Dialpad on joining forces with Ada ) |
+
+If Dialpad is your platform, ask your account team which AI agent you would be buying, Resolve or one powered by Ada, and how it is billed, because Dialpad says further integration details will follow over the coming months.
+
+How is AI call center software priced?
+
+AI call center software is priced in five units: seats for your human agents with the AI on top, minutes or seconds, resolved or billable conversations, units or credits, and a quote. Each unit gets expensive in a different situation, so the lowest headline price depends on how many calls the AI takes, how long they run and how many seats you keep.
+
+| Pricing unit | Who uses it here | What makes it expensive | What to get in writing |
+| --------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Seats, with the AI on top | Genesys, NICE, Talkdesk, Dialpad, Zendesk | The seat bill follows headcount, not calls, and it shrinks only when you remove seats | The price of the AI in its own unit, and what the contract lets you do with seats as the AI takes calls |
+| Per minute or second | Connect Customer, Retell AI, Google Cloud, PolyAI at a quoted rate, Balto's Togo | Long calls, and the time the AI spends on a call before it transfers | Whether billing stops at a transfer. Retell says its agent fee does |
+| Per resolution or billable conversation | Zendesk, Dialpad | Success: the more the AI finishes, the more you pay | The written definition of a resolution, and who decides that one happened |
+| Units or credits | Genesys, Dialpad | Nothing can be forecast until you know how many a conversation uses | Units or credits per conversation on your own call types, and the price of each one |
+| Quote | Five9, Bright Pattern, Verint, Cresta | What is included, as much as the price | A quote with the AI, telephony, build and support on separate lines |
+
+On the resolution row, Zendesk's own help center says a language model reads each conversation when it ends to confirm the request was resolved, and groups resolutions into tiers, some of which do not count against your allowance ( Zendesk on automated resolution tiers ). Read that page before you model the cost, because the tier rules decide your bill.
+
+One month of AI-handled calls on three published rates
+
+Take 10,000 calls a month that an AI agent handles, averaging four minutes each, which is 40,000 minutes. The volume is made up for the example, so put your own call counts and handle times in its place.
+
+| Published rate | 40,000 minutes | What the figure leaves out |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Amazon Connect Customer, $0.038 a voice minute with the AI included | $1,520 | US inbound telephony, which AWS's own worked example prices at $0.0022 a minute, about $88 more ( AWS pricing appendix ) |
+| Google Cloud Conversational Agents, $0.001 a second for flows or $0.002 for playbooks | $2,400 for flows, $4,800 for playbooks | The phone line into the agent, so ask what that costs on your route |
+| Retell AI, $0.07 to $0.31 a minute | $2,800 to $12,400, depending on the model, voice and add-ons | Concurrency beyond the 20 calls it includes, at $8 a month for each extra call ( Retell AI pricing ) |
+
+You cannot run this arithmetic for Genesys, Talkdesk, Dialpad or PolyAI's voice agent from their pages, because none of them publishes the price of the AI in a unit you can multiply. PolyAI's 2 cents a connected minute is for its model alone: text tokens are billed on top, and telephony and orchestration are not included. NICE's Ultimate Suite gives a per-session figure, but its pricing page does not say what a session is. That price is the first number to ask any of them for. To turn a per-minute rate into a cost per contact for your own call mix, use the worksheet in how to compare what AI voice agent platforms charge .
+
+Which kind of AI call center software do you need?
+
+It depends on two things: whether you are replacing your contact center platform this year, and whether your problem is how many calls reach your team or how each of those calls goes. Those two answers put you in one of the three groups before any single vendor comes into it.
+
+| Your situation | Start with | Why |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Your platform contract is ending, or you are leaving an on-premises system | Contact center platforms with AI agents built in | The AI and the platform come in one contract, inside the system your team already uses |
+| Your platform stays, and too many calls that follow a written procedure still reach people | A quote for your platform's own AI agent, then one or two AI agent vendors that work in front of it | Your platform's agent is the easiest to switch on. The others compete on price and on who builds it. Ask every one of them about the same call type |
+| Calls reach the right people, but handle time, quality or compliance is the problem | Agent assist and analytics | They change how each call goes, not how many reach your team |
+| You have engineers who want to build and run the agent | A developer platform priced per minute | You control the whole build, and you own every fix |
+| You run several teams or departments | Whichever of the above keeps each team's agents, numbers and call records apart | Ask how teams are kept separate before anything else |
+
+The difference between an AI agent, agent assist and analytics, and where each one changes your queue, is laid out in what AI call center agents handle and how to add them . If the open question is whether a call type should go to software or to an outsourcer at all, the outsourcing vs AI agents scorecard scores it, and for outbound campaigns, the predictive dialer comparison works out per campaign which one should run it.
+
+Contact center platforms with AI agents built in
+
+These eight are the system your agents work in: numbers, routing, the agent desktop, recording, reporting and an AI agent on top. Buying one for its AI means moving your center onto it, unless it is the platform you already run, in which case its AI agent is the first quote to get.
+
+Genesys Cloud CX sells four editions from $75 to $240 per user a month on an annual commitment and lists virtual agents in all four. Genesys says some features require Genesys Cloud Experience Units: each organization gets some every month, the top edition adds 30 per named agent, and no price per unit is published. On October 27 the same allowance was called AI Experience tokens. Calls run on Genesys Cloud Voice or on your own carrier ( Genesys pricing ), and its agentic virtual agents are built with no-code tools in Genesys Cloud AI Studio.
+
+NICE CXone suites run from $110 to $209 per agent a month, and the Ultimate Suite is $249 per agent a month plus $0.25 per session. Its AI agents cover self-service and proactive outreach and are built in a low-code AI Agent Studio, with NICE professional services and certified implementation partners also on offer ( NICE AI agents for self-service ).
+
+Talkdesk editions run from $85 to $225 per user a month, and its AI products are priced separately with no published rate. Its Autopilot virtual agent is a no-code tool, which Talkdesk says is meant to "enable operational staff to train the virtual agent" ( Talkdesk Autopilot ).
+
+Five9 publishes no price. It says its pricing "scales to your seat count, channel mix, and AI usage" and that a guided demo produces the quote ( Five9 platform ). Its AI agents are configured by defining goals in natural language rather than building fixed flows, and Five9 sells professional services for the work.
+
+Amazon Connect Customer charges only for usage. You pay $0.038 a voice minute, $0.010 a chat message and $0.014 an SMS message, plus telephony, with no seat licenses and no tokens ( Amazon Connect Customer pricing ). AWS's pricing appendix lists end-customer self-service, real-time agent assistance and post-contact summaries under those channel rates ( AWS pricing appendix ). Its AI agents are designed on a no-code canvas or in code, and AWS Professional Services and partners do implementations.
+
+Zendesk's Suite Team is $55 and Suite Professional $115 per agent a month on annual billing, or $69 and $149 month to month. AI agents come with every plan and are billed per automated resolution, with 5 or 10 included per agent a month and then $1.50 committed or $2.00 pay as you go. Voice AI agents need Zendesk's own voice product rather than its partner telephony edition, take inbound calls, and add telephony charges plus $0.005 a minute while connected ( Zendesk Talk pricing ).
+
+Dialpad's contact center plans run from $89 to $149 per user a month on annual billing, or from $109 month to month. Dialpad Resolve, its AI agent, is sold as a pool of AI Agent Credits at a custom price, and a conversation bills only when the AI retrieves information or takes an action such as scheduling, routing or an order lookup ( Dialpad pricing ). Since November 4, Dialpad also offers AI agents powered by Ada, which it is joining forces with, through its account team.
+
+Bright Pattern publishes no price. You choose a package and then the add-ons you need, and AI is one of the add-ons ( Bright Pattern pricing ). It runs as a cloud service, on premises or in a private cloud, with the option to bring your own carrier.
+
+AI agents that work in front of your current platform
+
+These vendors leave your contact center platform where it is. Calls reach their agent by a transfer, a forwarding rule or a SIP connection from the platform you already run, and the agent sends back what it cannot finish. Compare them on the price unit and on who builds and maintains the agent. If you are coming from a developer platform such as Bland AI, our comparison of Bland AI alternatives adds Vapi, LiveKit, ElevenLabs Agents, Synthflow and HappyRobot to this list.
+
+PolyAI says its agent "runs on top of the CCaaS platform you already have" and names Five9, NICE CXone, Twilio Flex, Amazon Connect, Genesys, Dialpad, Talkdesk and custom SIP ( PolyAI on call center voice AI ). Its pricing page on November 25, 2026 prices the voice agent per minute through its sales team, and that rate includes proactive performance improvements, maintenance and 24/7 support. Your own carrier connects over SIP at no charge. The self-serve plans it listed on November 15, from $49 a month, are gone. Developers can still buy its Dialog-RSN-1 model on its own at 2 cents a connected minute plus text tokens, with telephony and orchestration not included ( PolyAI pricing ). Your contact center team can build in PolyAI's no-code Dialog Studio and your engineers through its development kit, and on a typical enterprise deployment PolyAI's dialogue designers co-create the conversation with your team. The Synthflow alternatives comparison follows PolyAI's pricing changes next to Synthflow's move to annual-only contracts.
+
+Retell AI is self-serve, at $0.07 to $0.31 a minute with $10 in free credits, and 20 concurrent calls included before $8 a month for each one beyond that ( Retell AI pricing ). It connects to phone systems over a SIP trunk, with written setups for routing calls from Five9 and Talkdesk to its agents. You can build it yourself, through a certified partner, or with Retell's own deployment engineers.
+
+Google Cloud sells two products here. Conversational Agents, built in Dialogflow CX, is the AI agent: voice is billed at $0.001 a second for agents built as flows and $0.002 a second for playbooks, which are generative agents built from natural language instructions, and new users get $600 or $1,000 in trial credits that expire after 12 months ( Google Cloud Conversational Agents pricing ). Calls reach it through Google's phone gateway, which gives the agent a Google-hosted number and supports US numbers only ( Dialogflow CX phone gateway ), or through partner telephony integrations from AudioCodes, Avaya, Twilio and Voximplant, which Google says it provides no support for ( Dialogflow CX integrations ). Contact Center AI Platform is Google's contact center platform, sold through its sales team with no published price ( Contact Center AI Platform ).
+
+Agent assist and analytics vendors that now sell AI agents
+
+Verint, Balto and Cresta began with tools for the people on the phones: live guidance during the call, automatic notes and summaries, and quality scoring on every conversation. Each now sells an AI agent as well. All three run on top of the platform you have, and none of them publishes a price.
+
+Verint's AI agents, for self-service and for agent assist, are built and maintained in Agent Factory, which Verint describes as "built for your operations team". It also says its platform "integrates with any CCaaS, CRM, or AI model" ( Verint AI agents ).
+
+Balto sells one plan, Balto Plus, priced per seat, while its AI agent, Togo, is priced by the minute instead ( Balto pricing ). It has prebuilt integrations with over 60 providers, and its implementation team handles the technical integration ( Balto ).
+
+Cresta offers three ways to deploy its AI agent: Cresta runs the deployment, Cresta builds the first agent and then coaches your team to own it, or your team does all of it with Cresta's tools ( Cresta implementation options ). It also sells live agent assist and conversation analytics across human and AI agents.
+
+Where our agents fit in this list
+
+Telvana belongs in the AI agent group above. Pricing starts at $399 a month based on call volume, plus a one-time setup fee, and we publish no per-minute rate. Our team builds and tests the agent from your scripts, policies and transfer rules, and nothing takes a live call until you approve it.
+
+It answers calls in English and Spanish, places outbound calls from a contact list or from your own systems, answers website chat, and runs an SMS agent and SMS campaigns as an add-on at $20 a month per workspace. Calls transfer to the number you choose under rules you set, every call is recorded, transcribed, summarized and tagged by outcome, and each team or department can have its own workspace. Two limits to weigh: transfers are cold, so the person who picks up is not handed a summary, and we hold none of the security certifications some contracts require.
+
+Frequently asked questions
+
+What is the best AI call center software?
+
+There is no single best one, because the fifteen vendors here sell three different things. If you are replacing your contact center platform, compare the platforms with AI agents built in. If your platform stays, get its own AI agent quoted alongside one or two AI agent vendors that work in front of it, all on the same call type.
+
+How much does AI call center software cost?
+
+Published prices on November 15, 2026 run from $19 to $249 per user or agent a month for the vendors that charge seats, with the AI often extra. Usage rates include $0.038 a voice minute with the AI included on Amazon Connect Customer, $0.001 or $0.002 a second on Google Cloud and $0.07 to $0.31 a minute on Retell AI. Five of the fifteen vendors publish no price at all, and PolyAI quotes the price of its voice agent, publishing a rate only for its model on its own.
+
+Is there cheap AI call center software for a small team?
+
+The vendors without seat fees cost the least at low volume. Amazon Connect Customer charges per interaction with no minimums or long-term contracts, and Retell AI is pay as you go with $10 in free credits. Talkdesk also lists an option for businesses under 50 employees with 25 licenses, $100 in free credit and no contract.
+
+Does Google sell AI call center software?
+
+Yes, two products. Conversational Agents, built in Dialogflow CX, is the AI agent, billed at $0.001 a second of voice for flows and $0.002 for playbooks, and it takes calls on a Google-hosted US number or through partner telephony such as Avaya or Twilio. Contact Center AI Platform is Google's contact center platform, with no published price.
+
+Which AI call center software charges for concurrent calls?
+
+Retell AI includes 20 concurrent calls and charges $8 a month for each one beyond that. For any vendor, ask how many calls the agent can take at once on your plan, and what happens to the next caller when that limit is reached.
+
+Do I have to replace my contact center platform to use AI agents?
+
+No. AI agent vendors such as PolyAI, Retell AI and Google Cloud take calls by transfer, forwarding, SIP or partner telephony from the platform you already run, and Verint, Balto and Cresta run on top of it. The contact center platforms in this list sell AI agents that run on their own platform.
+
+What is the difference between agent assist and an AI agent?
+
+Agent assist helps a person during the call with suggested answers, notes and summaries, so every call still reaches someone on your team. An AI agent answers or places the call itself, finishes what it can and transfers the rest. Only the AI agent changes how many calls reach your team.
+
+Which AI call center vendors publish their prices?
+
+Nine of the fifteen publish a price for what they sell: Genesys, NICE, Talkdesk, Amazon Connect Customer, Zendesk, Dialpad, Retell AI, Google Cloud and ours. PolyAI publishes a rate for its model on its own but quotes the price of its voice agent. Of the nine, Connect Customer, Zendesk, Retell AI and Google Cloud publish what the AI itself costs per unit, so they are the four you can price against your own volume without a quote.
+
+Hear an agent take one of your calls
+
+Book a demo and bring your top call types. We'll show you which ones an agent can take, let you hear it handle one, and quote the monthly price and setup fee against your volume. More on choosing a vendor sits under choosing a platform .
+
+On this page
+
+-
+
+AI call center software compared: 15 vendors at a glance
+
+-
+
+What each AI call center vendor publishes about price
+
+-
+
+What changed in AI call center pricing since October 27?
+
+-
+
+How is AI call center software priced?
+
+-
+
+Which kind of AI call center software do you need?
+
+-
+
+Contact center platforms with AI agents built in
+
+-
+
+AI agents that work in front of your current platform
+
+-
+
+Agent assist and analytics vendors that now sell AI agents
+
+-
+
+Where our agents fit in this list
+
+-
+
+Frequently asked questions
+
+-
+
+Hear an agent take one of your calls
+
+More guides
+
+Appointment Confirmation Calls: Scripts, Timing and Voicemail
+
+17 min read
+
+Call Deflection: What It Is and How to Measure It
+
+12 min read
+
+Inbound Call Center: How to Set One Up and Run It
+
+17 min read
+
+Put AI agents to work in your contact center.
+
+Book a demo. We'll walk through your call types, show you which ones Telvana can take, and let you hear it handle one.
+
+Book a demo
+→
+
+See pricing
+
+Or call our AI at
+
+1 (650) TELVANA
+
+The AI agent platform for contact centers: inbound and outbound calls, SMS and web chat.
+
+1 (650) TELVANA
+
+hello@telvana.com
+
+-
+
+Telvana on LinkedIn
+
+-
+
+Telvana on Facebook
+
+-
+
+Telvana on Instagram
+
+-
+
+Telvana on YouTube
+
+Product
+
+-
+
+Platform
+
+-
+
+Use cases
+
+-
+
+Industries
+
+-
+
+Integrations
+
+-
+
+Docs
+
+-
+
+Pricing
+
+Company
+
+-
+
+About
+
+-
+
+Guides
+
+-
+
+FAQ
+
+-
+
+Staffing calculator
+
+-
+
+Contact
+
+-
+
+Book a demo
+
+Legal
+
+-
+
+Privacy Policy
+
+-
+
+Terms of Service
+
+-
+
+Accessibility
+
+© 2026 Telvana, Inc.
+
+Your Privacy Choices
+
+Cookie settings
+
+Voice · SMS · Web chat

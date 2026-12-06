@@ -1,0 +1,528 @@
+Skip To Content Help Center
+
+- Search... Ctrl K
+-
+
+- Get started
+- Help by product
+- Devices
+- Administration
+- What's new
+- Resources
+
+Support
+
+Join a meeting
+
+Developer Tools
+
+Adoption Hub
+
+Contact Support
+
+learn
+
+Video resources
+
+Webex Academy
+
+Live Events and Webinars
+
+Webex Blog
+
+programs
+
+Webex Community
+
+Webex Insider
+
+App Hub
+
+Cisco AI Assistant
+The most advanced generative AI-powered platform for hybrid work and customer experience.
+
+Learn more →
+
+Download Webex
+
++1-888-469-3239 Contact Sales →
+
+- Search... Ctrl K
+- English
+
+- Dansk
+- Deutsch
+- English
+- Español
+- Français
+- Italiano
+- Nederlands
+- Português
+- Pyccĸий
+- Svenska
+- Tϋrkçe
+- 한국어
+- 日本語
+- 简体中文
+- 繁體中文
+- Română
+- Magyar
+- Polski
+- Čeština
+- Български
+- Norsk
+- Hrvatski
+- Srpski
+- Українська
+- العربية
+- עברית
+- Suomi
+- Slovenščina
+- Slovenský
+
+-
+Sign In
+
+In this article
+
+AI-generated summaries
+
+Wellness breaks
+
+Real-time transcripts
+
+Auto CSAT
+
+Topic Analytics
+
+Real-time Assist
+
+Sentiment Analysis
+
+Frequently Asked Questions (FAQs)
+
+AI Development, Data Privacy, Security, and Safety
+
+- Home
+- /
+- Article
+
+October 06, 2026 | 19577 view(s) | 62 people thought this was helpful
+
+View change log
+
+Was this article helpful?
+
+Thanks for your feedback.
+
+Yes, thank you! Not really
+
+In this article
+
+AI-generated summaries
+
+Wellness breaks
+
+Real-time transcripts
+
+Auto CSAT
+
+Topic Analytics
+
+Real-time Assist
+
+Sentiment Analysis
+
+Frequently Asked Questions (FAQs)
+
+AI Development, Data Privacy, Security, and Safety
+
+Cisco AI Assistant for Webex Contact Center
+
+In this article
+
+Feedback?
+
+Get ready to transform your contact center operations and enhance customer satisfaction with the Cisco AI Assistant and its capabilities. For agents, it empowers them to work smarter and prevent burnout, ensuring they deliver the best possible service. For supervisors and analysts, it provides insights into customer satisfaction and common contact drivers, enabling data-driven decisions to improve service quality in their contact center.
+
+-
+
+-
+AI-generated summaries
+
+-
+Wellness breaks
+
+-
+Real-time transcripts
+
+-
+Auto CSAT
+
+-
+Topic Analytics
+
+-
+Real-time Assist
+
+-
+Sentiment Analysis
+
+-
+Frequently Asked Questions (FAQs)
+
+-
+AI Development, Data Privacy, Security, and Safety
+
+The Cisco AI Assistant for Webex Contact Center presents agents and supervisors with
+AI-powered assistance, offering automated guidance, context, insights, and summaries to
+optimize customer interactions. Today, the AI Assistant is generally available and ready to
+order for the Webex Contact Center customers.
+
+Built on Cisco’s AI platform, the AI Assistant features support the agents and supervisors to
+achieve business results more quickly and with less stress. The following features are
+available in the Webex Contact Center Agent Desktop. The AI Assistant proactively notifies you
+when it can help. Also, you can click on the AI Assistant icon to use its intuitive
+features.
+
+-
+
+AI-generated summaries
+provide quick recaps of interactions, helping human agents to seamlessly handle dropped calls, wrap-up notes at the end of a call, and mid-call consults or transfers.
+
+-
+
+Automated Wellbeing breaks
+
+identifies signs of agent burnout in real time, providing insights that enable proactive
+actions such as automatic breaks, schedule changes, and capacity management across
+channels.
+
+-
+
+Real-time transcripts
+provide live
+transcriptions of customer conversations, helping agents improve focus, reduce
+misunderstandings, and ensure seamless communication during interactions.
+
+-
+
+Real-Time Assist
+boosts agent efficiency by
+surfacing proactive intelligence from knowledge, suggesting next-best actions and automating
+routine tasks during live interactions. This proactive guidance allows your team to resolve
+customer queries faster and deliver a consistently superior experience.
+
+The AI Assistant also includes AI-powered analytics to help operate a smarter, more efficient
+contact center using the following features:
+
+-
+
+Automatic CSAT scoring
+uses
+operational data and transcripts to evaluate 100% of voice interactions, effectively
+overcoming the challenge of low customer survey response rates. This capability will be
+extended to also delve deeper to help train and coach agents. Auto CSAT reports help agents
+evaluating their performance, by identifying which calls were successful and which ones need
+improvement.
+
+-
+
+Sentiment analysis
+shows the overall customer
+sentiment for a completed interaction. You can use it to identify negative customer
+experiences faster, prioritize interactions for review, add context to agent and team
+performance discussions, and track sentiment trends across completed interactions.
+
+-
+
+Topic Analytics
+uses
+historical data to help users quickly identify the reasons for incoming calls and analyze
+them to enable proactive action such as training, FAQs, or process updates.
+
+Your organization's administrator controls the AI Assistant features that are available for
+your organization. If you can't see the AI Assistant icon, contact your organization's
+administrator.
+
+AI-generated summaries
+
+You can now handle customer conversations better with AI-generated summaries. These give
+quick recaps of interactions, helping you manage dropped calls or transferred calls from the
+AI agent. This reduces repetition for customers and speeds up resolutions.
+
+Dropped call summaries: If a call gets disconnected unexpectedly, the AI Assistant
+instantly creates a summary of the conversation. When the customer calls back, you can
+seamlessly continue the conversation, saving time and enhancing the customer experience.
+
+Virtual agent transfer summaries: If a call gets transferred from a virtual agent, you
+receive summaries of interactions with the virtual agent, ensuring you have all the
+information needed to assist customers quickly and efficiently.
+
+Mid-call summaries: An AI-generated summary of the conversation so far, provided when
+you consult or transfer a call—documenting customer interactions by hand can be time-intensive
+and sometimes results in important details being overlooked.
+
+Mid-call summaries are currently supported only for direct Agent-to-Agent consults and
+transfers. Summaries for transfers or consults routed to queues, entry points, dial
+numbers, and organisation contacts are not supported today and are planned for an upcoming
+release.
+
+Post-call summaries: An AI-generated summary created automatically after the customer disconnects, capturing the reason for the call, actions taken, status, and follow-ups. This helps agents pay more attention to customers during the call, saves time, and makes sure nothing important is missed. It also makes work easier for agents and gives customers a better experience.
+
+For more information on how to use AI-generated summaries, see Enhance your
+efficiency using AI-generated summaries .
+
+Wellness breaks
+
+Automated wellness breaks encourage you to take brief 1-minute breaks between your routine
+tasks. These breaks help you manage stress, maintain focus and performance, and provide
+outstanding customer experiences. You can access these breaks through the AI assistant or
+through Thrive’s 'Resets' notifications, which are customized using AI-driven real-time
+insights.
+
+To know more about how to use this feature, see Enhance
+agent wellbeing and engagement with automated wellness breaks .
+
+Real-time transcripts
+
+Real-time transcripts help agents enhance communication and focus during customer
+interactions by providing live transcriptions directly on the Agent Desktop. This feature
+improves clarity, reduces misunderstandings, and supports agents in delivering high-quality
+service. Agents can view ongoing transcriptions, gain instant insights, and seamlessly manage
+multi-party conversations, ensuring smooth communication and continuity across
+interactions.
+
+To know more about how to use this feature, see Enhance efficiency and communication with real-time
+transcripts .
+
+Auto CSAT
+
+As a supervisor, you can measure customer satisfaction (CSAT) after agent-customer
+interactions, helping contact centers see how happy customers are with their service. Auto
+CSAT uses operational data, interaction transcripts, and surveys to predict CSAT scores for
+each engagement. These scores provide insights that help in decision-making to enhance
+customer satisfaction and agent performance. You can view the Auto CSAT scores in the Webex
+Contact Center Analyzer reports and on the Interactions Details page in the Supervisor
+Desktop.
+
+To know more about how to use this feature, see Measure
+customer satisfaction with Auto CSAT .
+
+Topic Analytics
+
+As a contact center administrator, you can identify the primary reasons your customers
+are calling the contact center. You can filter interactions by specific topics, access
+detailed interaction information, including transcripts, call recordings, and contact
+details.
+
+To know more about how to use this feature, see Get
+started with Topic Analytics .
+
+Real-time Assist
+
+Real-time Assist is an AI-powered feature that continuously analyzes live conversations (both
+voice and digital) to understand context and customer intent. It then provides you with
+instant recommendations on what to say or do, helping you navigate complex procedures and
+resolve issues more efficiently.
+
+To know more about how to use this feature, see Agent's guide to using Real-time Assist .
+
+Sentiment Analysis
+
+Sentiment Analysis is an AI-powered tool within Webex AI Quality Management (AI QM) that
+analyzes interaction transcripts to determine the overall customer sentiment. It categorizes
+interactions as Positive , Neutral , or Negative based on the customer's
+tone and language. This feature helps supervisors and quality managers quickly identify the
+"pulse" of customer conversations without manually reviewing every call.
+
+To know more about how to use this feature, see Understand Sentiment Analysis in Webex AI Quality
+Management .
+
+Frequently Asked Questions (FAQs)
+
+This section answers frequently asked questions about using the AI Assistant for your
+organization.
+
+-
+Why can't I find the AI Assistant? What might be wrong?
+
+Your organization's administrator controls the AI Assistant features that are available
+for your organization. Your administrator can choose to turn on specific AI features and
+leave other AI features turned off. If you can't see an AI Assistant, contact your
+organization's administrator.
+
+-
+Which languages does the AI Assistant support?
+
+Cisco AI Assistant supports English and multiple non-English languages. Some
+non-English languages are still in Beta or Controlled Availability.
+
+For the list of languages supported by AI Assistant, see Supported languages for Cisco AI Assistant
+section in the Multi-language support for AI Assistant features
+article.
+
+-
+I can't see the AI Assistant. How do I access the features?
+
+The AI Assistant is a paid add-on for Webex Contact Center. The features are visible
+only to those who've paid for the add-on. Administrators may choose to turn on specific
+AI features and leave other AI features turned off.
+
+AI Development, Data Privacy, Security, and Safety
+
+For more information, see AI Development, Data Privacy, Security, and Safety .
+
+Was this article helpful?
+
+Yes, thank you!
+
+Not really
+
+Was this article helpful?
+
+Small Business
+
+Pricing Webex App Meetings Calling Messaging Screen Sharing
+
+Enterprise
+
+Webex Suite Calling Meetings Messaging Slido Webinars Events Contact Center CPaaS Security Control Hub
+
+Devices
+
+Headsets Cameras Desk Series Room Series Board Series Phone Series Accessories
+
+Solutions For
+
+Education Healthcare Government Finance Sports & Entertainment Frontline Nonprofits Startups Hybrid Work
+
+Resources
+
+Downloads Join a Test Meeting Online Classes Integrations Accessibility Inclusivity Live & On-Demand Webinars Webex Community Webex Developers News & Innovations
+
+Company
+
+Cisco Contact Support Contact Sales Webex Blog Webex Thought Leadership Webex Merch Store Careers
+
+-
+-
+-
+-
+-
+
+Terms & Conditions Privacy Statement Cookies Trademarks
+©2026 Cisco and/or its affiliates. All rights reserved.
+
+Terms & Conditions Privacy Statement Cookies Trademarks
+
+=== Embedded Next.js Data ===
+{
+  "props": {
+    "pageProps": {
+      "data": {
+        "id": 231745,
+        "externalId": "nvvv1zb",
+        "title": "Cisco AI Assistant for Webex Contact Center",
+        "englishTitle": "Cisco AI Assistant for Webex Contact Center",
+        "status": "COMPLETED",
+        "contentUrl": "https://d38wuhq9pnj07a.cloudfront.net/8b32ae3d-0262-4ce0-8927-20f47611de5b",
+        "language": "en-US",
+        "metadata": {
+          "role": [
+            "User"
+          ],
+          "oldArticleId": "null",
+          "operatingSystem": [
+            "Web Browser"
+          ],
+          "description": [
+            "Get ready to transform your contact center operations and enhance customer      satisfaction with the Cisco AI Assistant and its capabilities. For agents, it empowers them to      work smarter and prevent burnout, ensuring they deliver the best possible service. For      supervisors and analysts, it provides insights into customer satisfaction and common contact      drivers, enabling data-driven decisions to improve service quality in their contact      center."
+          ],
+          "product": [
+            "Webex Contact Center"
+          ],
+          "activities": [],
+          "lastModifiedDate": 1796487259357,
+          "toc": [
+            {
+              "loc": "concept-template_818627fc-21f7-47c0-80bb-073bb0e08d14",
+              "label": "AI-generated summaries"
+            },
+            {
+              "loc": "concept-template_c51d191e-ff36-4c50-8aa0-44fe3a754002",
+              "label": "Wellness breaks"
+            },
+            {
+              "loc": "real-time-transcripts",
+              "label": "Real-time transcripts"
+            },
+            {
+              "loc": "concept-template_04614f77-6f1a-44f3-96c3-3edb3c470827",
+              "label": "Auto CSAT"
+            },
+            {
+              "loc": "concept-template_f0d8a881-ea16-42af-8756-d3dd4b6c5b02",
+              "label": "Topic Analytics"
+            },
+            {
+              "loc": "concept-template_657e8bcd-46cb-4290-91ff-20d030bdf742",
+              "label": "Real-time Assist"
+            },
+            {
+              "loc": "concept-template_23f87791-f089-4694-9b50-97968abb60e6",
+              "label": "Sentiment Analysis"
+            },
+            {
+              "loc": "concept-template_90cafddb-bdaf-4333-aafa-c39dc587d59b",
+              "label": "Frequently Asked Questions (FAQs)"
+            },
+            {
+              "loc": "concept-template_b5bf0f07-9373-43b5-a944-338521b4c7ad",
+              "label": "AI Development, Data Privacy, Security, and Safety"
+            }
+          ],
+          "subscriptionDescription": [
+            "<p>Added a note for Mid-call summary being supported only for direct Agent-to-Agent consults and transfers.&nbsp;</p>"
+          ],
+          "productOffers": [
+            "Webex Enterprise",
+            "Webex Direct"
+          ],
+          "userApp": [
+            "Webex Contact Center Agent Desktop",
+            "Webex Contact Center Supervisor Desktop"
+          ],
+          "createdBy": "",
+          "modifiedBy": ""
+        },
+        "articleHits": {
+          "viewCnt": 19577,
+          "helpfulCnt": 62,
+          "neutralCnt": 0,
+          "notHelpfulCnt": 21
+        },
+        "source": "Ingeniux",
+        "lastModifiedTime": "2026-10-06T07:13:27.977Z",
+        "lastSyncTime": "2026-10-06T07:13:27.977Z",
+        "creationTime": "2024-07-30T03:59:52.891Z",
+        "isHidden": false,
+        "videos": {},
+        "isAvailableForSubscription": false,
+        "changeLog": [
+          {
+            "id": 47245,
+            "description": "<p>Updated FAQ section for multi-language support</p>",
+            "updateTime": "2026-09-18T07:52:05.948Z"
+          }
+        ],
+        "relatedArticles": []
+      },
+      "reqLang": "en-us",
+      "finalError": "",
+      "language": "en-us",
+      "pageUrl": "https://help.webex.com/article/nvvv1zb/Get-started-with-Cisco-AI-Assistant-for-Webex-Contact-Center",
+      "route": "/article/nvvv1zb/Get-started-with-Cisco-AI-Assistant-for-Webex-Contact-Center",
+      "currentLanguage": "en-us",
+      "apiUrl": "https://help-service-a.wbx2.com/v1",
+      "UIData": "<div class=\"article-content\" id=\"content\">\n  <main role=\"main\">\n    <article data-userapp=\"Webex Contact Center Agent Desktop,Webex Contact Center Supervisor Desktop\" data-role=\"User,User-Agent,User-Supervisor\" data-product=\"Webex Contact Center\" data-operatingsystem=\"Web Browser\" data-productoffers=\"Webex Enterprise,Webex Direct\" role=\"article\">\n      <nav>\n        <ul class=\"simple\">\n          <li class=\"olchildlink\">\n            <a href=\"#concept-template_4c148178-066a-42f8-b3c2-a700d1227f11\"></a>\n          </li>\n          <li class=\"olchildlink\">\n            <a href=\"#concept-template_818627fc-21f7-47c0-80bb-073bb0e08d14\">AI-generated summaries</a>\n          </li>\n          <li class=\"olchildlink\">\n            <a href=\"#conce

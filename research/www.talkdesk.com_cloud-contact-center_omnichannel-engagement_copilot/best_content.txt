@@ -1,0 +1,586 @@
+Talkdesk is a Leader in the 2026 Gartner® Magic Quadrant™ for CCaaS! Get the report.
+
+Login
+
+Partners
+
+Support
+
+English
+
+- English
+- Español
+- Deutsch
+- Français
+- Italiano
+- Português
+- Português (Brasil)
+
+Platform
+
+Industries
+
+Customers
+
+Resources
+
+Contact Sales Watch a demo
+
+Watch a demo
+
+TALKDESK CXA | COPILOT
+
+Empower agents with agentic AI using Talkdesk Copilot.
+
+Support agents during live conversations by understanding intent, reasoning in context, and surfacing next-best actions to resolve issues faster.
+
+REQUEST DEMO
+
+Great customer experiences don’t happen by chance. Your best agents deliver the best customer experiences. So, what if you could make every agent, your best agent? Imagine a solution that simplifies the complex challenges agents face daily by providing personalized and prescriptive assistance, so they can deliver fast and accurate service.
+
+The solution is Talkdesk Copilot It learns, it assists and it automates as simple as that. Let’s check it out. Copilot uses AI to analyze conversations in real time and understand the customer’s sentiment and intent. Then, it surfaces contextual answers, recommendations for the next best action, or step-by-step scripted guidance, helping your agents resolve customer questions with confidence and speed.
+
+The assistance continues even after the interaction ends. Generative AI automatically summarizes every interaction, reducing after call work to 2 seconds or less, so employees spend less time on data entry and more time with your valued customers. Reduce average handle time, increase first contact resolution, and make every agent your best agent with Talkdesk Copilot.
+
+Talkdesk Copilot features.
+
+Next best actions
+
+Quickly resolve customer issues by proactively providing agents with next best action recommendations for each stage of the conversation.
+
+Automatic knowledge retrieval
+
+Generative AI uses trusted data stored in the knowledge base to deliver precise answers—not articles.
+
+Learn More
+
+Real-time call transcription
+
+Transcribe calls in real-time using advanced speech-to-text and natural language processing technology.
+
+Smart Scripts
+
+Agents get instant step-by-step guidance during the call on how to resolve a query quickly and correctly.
+
+Automatic interaction summary
+
+Generative AI automatically summarizes interactions and selects an accurate disposition, eliminating after call work.
+
+Interaction history
+
+Whether it’s a call from a virtual agent or a human agent, quickly bring an agent up to speed with automated access to the interaction history.
+
+In-app automations
+
+Automate manual tasks and capture customer information inside any application, without leaving Talkdesk Workspace.
+
+Automatic response generation
+
+Generative AI refines agents’ input into polished responses based on a chosen tone.
+
+CXA Operations Center
+
+Enable supervisors and business teams to oversee, validate, and continuously optimize Copilot’s AI performance and behavior. Gain visibility into live interactions, enforce guardrails, and improve accuracy over time — increasing customer satisfaction while reducing cost per interaction.
+
+learn more
+
+Help agents resolve customer issues correctly and quickly with Talkdesk Copilot.
+
+Copilot reduces handle time and costs by working as part of an orchestrated AI workforce. Agents focus on complex needs, while specialized AI agents handle routine tasks, capture data, and surface insights instantly.
+
+DOWNLOAD DATASHEET
+
+Results
+
+AI that actually turns agents into experts.
+
+CUSTOMER STORY
+
+Automation improves handle times by 50%
+
+Video testimonial
+
+AI-based optimization increases sales conversion by 26%
+
+CUSTOMER STORY
+
+AI assistance reduces handle times by 8 minutes per call
+
+Automate interaction summaries with orchestrated AI agent assistance.
+
+Copilot automatically generates call notes and dispositions, working alongside other AI agents to capture context and streamline workflows. The result: more accurate records, reduced handle time, and faster outcomes for agents and customers alike.
+
+WATCH VIDEO
+
+Help agents craft better customer responses in real time.
+
+AI suggests context-aware replies in chats and emails, while orchestration across AI agents ensures tone, accuracy, and efficiency—helping agents respond quickly without sacrificing quality.
+
+Improve agent proficiency and accuracy.
+
+Get real-time transcriptions and guide agents with Smart Scripts during live conversations. This cuts costs, shortens new agent onboarding, and boosts CSAT.
+
+"When we say ‘effortless,’ it means for the caller, but also the agent. Talkdesk improves the user experience as well as the customer experience."
+Rita Michaud Director, CX Enterprise Project Management, Serta Simmons Bedding at LLC
+
+READ STORY
+
+KNOWLEDGE MANAGEMENT
+
+Give agents real-time, laser-precise answers.
+
+Copilot taps into trusted knowledge sources and, through multi-agent orchestration, delivers precise, concise answers during live interactions. Agents can resolve issues instantly without hunting through long articles.
+
+LEARN MORE
+
+Empower agents to act with confidence.
+
+By deploying AI agents that collaborate across connected systems, Copilot provides real-time assistance—reducing escalations, increasing agent autonomy, and allowing supervisors to focus on higher-value work.
+
+REQUEST DEMO
+
+Talkdesk Copilot FAQs.
+
+What is AI agent assist?
+
+AI agent assist is technology that supports contact center agents during live customer interactions—listening in real time, surfacing relevant information, and recommending next-best actions so agents can resolve issues faster and more accurately. Talkdesk Copilot is the AI agent assist solution built into the Talkdesk platform, guiding agents through every conversation from greeting to resolution.
+
+How does AI agent assist work?
+
+AI agent assist works by transcribing conversations in real time, understanding customer intent, and pulling relevant answers from trusted knowledge sources as the conversation unfolds. Talkdesk Copilot goes further with multi-agent orchestration, coordinating specialized AI agents behind the scenes to retrieve information, draft responses, and summarize interactions, all while surfacing next-best actions directly in the agent’s workspace.
+
+What are the benefits of real-time AI agent assist?
+
+Real-time AI agent assist reduces average handle time, shortens new agent onboarding, and improves first contact resolution by giving agents instant access to accurate answers and guided next steps. It also reduces escalations and dependency on supervisors, letting agents resolve more issues independently while boosting CSAT and lowering cost per interaction.
+
+What key features should enterprise AI agent assist software include?
+
+Enterprise-grade AI agent assist software should include real-time call transcription, automatic knowledge retrieval, next-best-action recommendations, and automatic interaction summarization to eliminate after-call work. An enterprise-grade solution should also include orchestration across specialized AI agents, oversight tools that let supervisors monitor and improve AI performance, and integrations that bring in-app automations directly into the agent’s workflow—all capabilities built into Talkdesk Copilot.
+
+Does AI agent assist replace human customer service representatives?
+
+AI agent assist is designed to support human agents, not replace them. Talkdesk Copilot handles routine tasks like documentation, knowledge lookup, and response drafting so agents can focus on complex, high-value customer needs, working alongside other AI agents as part of an orchestrated AI workforce.
+
+Related resources.
+
+Guide
+
+Talkdesk Customer Experience Automation Brochure (CXA)
+
+Ebook
+
+10 AI Use Cases To Reduce Average Handle Time
+
+Ebook
+
+How AI improves agent experiences in retail
+
+On-demand Webinar
+
+ChatGPT and the Future of Customer Service
+
+Explore more CXA products.
+
+AI-powered products designed to plan, coordinate, and execute real customer work across the entire customer journey.
+
+Talkdesk Autopilot
+
+AI-powered virtual agent
+
+Talkdesk Navigator
+
+AI-powered routing
+
+Agentic Outbound
+
+Proactive Outbound Engagement
+
+Talkdesk Identity
+
+Biometric authentication and automated compliance
+
+Interaction Analytics
+
+Live and historical reporting
+
+Talkdesk Quality Management
+
+Call evaluations, coaching
+
+Knowledge Creator
+
+Dynamic knowledge creation
+
+Automation Flows
+
+Cross-system workflow orchestration
+
+Talkdesk Voyager
+
+Long-horizon journey orchestration
+
+CXA Operations Center
+
+Human-supervised AI performance
+
+Let us help you create customer experience magic with the power of AI.
+
+Request a demo to see how AI can boost results for your business.
+
+Email  *
+Email *
+
+First Name  *
+First Name *
+
+Last Name  *
+Last Name *
+
+Job Title  *
+Job Title *
+
+Company Name  *
+Company Name *
+
+Phone Number  *
+Phone Number *
+
+Comments or Questions
+Comments or Questions
+
+What prompted you to reach out to Talkdesk today?  *
+What prompted you to reach out to Talkdesk today? *
+
+Submit
+
+OUR PLATFORM
+
+- Platform Overview
+- Data Cloud
+- Multi-agent Orchestration
+- The virtuous cycle
+- Pilot Use Cases
+NEW
+
+- Security & Compliance
+- Systems status
+- Innovations Hub
+NEW
+
+- Integrations
+- Pricing
+
+CONTACT CENTER SOLUTIONS
+
+- Talkdesk for Contact Centers
+- AppConnect
+- Integrations
+- Talkdesk Embedded 
+- Demos
+
+PRODUCTS
+
+- Autopilot 
+- Navigator
+- Copilot
+- Identity
+- Agentic Outbound
+- Omnichannel Engagement
+- Workforce Engagement
+- Business Intelligence
+- Studio
+- Employee Collaboration
+- Interaction & Quality Analytics
+- Quality Management
+- Automation Flows
+- Talkdesk Voyager
+NEW
+
+- CXA Operations Center
+
+INDUSTRIES
+
+- Financial Services
+- Insurance
+- Healthcare
+- Life Sciences
+NEW
+
+- Retail
+- Consumer Goods
+- Government & Education
+- Utilities
+- Travel & Hospitality
+- Commercial & Residential Services
+
+RESOURCES
+
+- Webinars & Events
+- Blog
+- Training & Documentation
+- Talkdesk Academy
+- Check Talkdesk Availability
+- Developers
+- CXA Maturity calculator
+NEW
+
+- Calculate your ROI
+
+CUSTOMERS
+
+- Customer Stories
+- Talkdesk Community
+- CX Innovators Awards
+- Talkdesk Titans
+
+COMPANY
+
+- About Us
+- Leadership
+- Newsroom
+- Awards & Recognition
+- Contact Sales
+- Careers
+
+PARTNERS
+
+- Overview
+- Find a Partner
+- Become a Partner
+- Portal Log in
+
+OUR PLATFORM
+
+- Platform Overview
+- Data Cloud
+- Multi-agent Orchestration
+- The virtuous cycle
+- Pilot Use Cases
+NEW
+
+- Security & Compliance
+- Systems status
+- Innovations Hub
+NEW
+
+- Integrations
+- Pricing
+
+CONTACT CENTER SOLUTIONS
+
+- Talkdesk for Contact Centers
+- AppConnect
+- Integrations
+- Talkdesk Embedded 
+- Demos
+
+PRODUCTS
+
+- Autopilot 
+- Navigator
+- Copilot
+- Identity
+- Agentic Outbound
+- Omnichannel Engagement
+- Workforce Engagement
+- Business Intelligence
+- Studio
+- Employee Collaboration
+- Interaction & Quality Analytics
+- Quality Management
+- Automation Flows
+- Talkdesk Voyager
+NEW
+
+- CXA Operations Center
+
+INDUSTRIES
+
+- Financial Services
+- Insurance
+- Healthcare
+- Life Sciences
+NEW
+
+- Retail
+- Consumer Goods
+- Government & Education
+- Utilities
+- Travel & Hospitality
+- Commercial & Residential Services
+
+RESOURCES
+
+- Webinars & Events
+- Blog
+- Training & Documentation
+- Talkdesk Academy
+- Check Talkdesk Availability
+- Developers
+- CXA Maturity calculator
+NEW
+
+- Calculate your ROI
+
+CUSTOMERS
+
+- Customer Stories
+- Talkdesk Community
+- CX Innovators Awards
+- Talkdesk Titans
+
+COMPANY
+
+- About Us
+- Leadership
+- Newsroom
+- Awards & Recognition
+- Contact Sales
+- Careers
+
+PARTNERS
+
+- Overview
+- Find a Partner
+- Become a Partner
+- Portal Log in
+
+Meet your AI agents.
+
+Legal
+
+Privacy Notice
+
+Cookie Settings
+
+© 2026 Talkdesk
+
+=== Embedded Next.js Data ===
+{
+  "props": {
+    "pageProps": {
+      "smartling_translate": "es-es&de-de&fr-fr&it-it&pt-pt&pt-br",
+      "layout": {
+        "menus": {
+          "header": {
+            "menu": [
+              {
+                "type": "dropdown",
+                "variant": null,
+                "icon": null,
+                "text": "Platform",
+                "data": [
+                  {
+                    "name": "menu_side_cards",
+                    "data": {
+                      "label": {
+                        "text": "TALKDESK PLATFORM",
+                        "href": null,
+                        "target": null
+                      },
+                      "cards": [
+                        {
+                          "label": {
+                            "text": null,
+                            "href": null,
+                            "target": null
+                          },
+                          "title": {
+                            "text": "Platform Overview",
+                            "href": "/hybrid-workforce/",
+                            "target": "_self"
+                          },
+                          "image": null,
+                          "content": "<p class=\"text text--14\">Unify your AI and human workforces</p>\n"
+                        }
+                      ],
+                      "links": [
+                        {
+                          "link": {
+                            "text": "Data Cloud",
+                            "href": "/customer-experience-automation/data-cloud/",
+                            "target": "_self"
+                          },
+                          "icon": null
+                        },
+                        {
+                          "link": {
+                            "text": "Multi-agent orchestration",
+                            "href": "/customer-experience-automation/multi-agent-orchestration/",
+                            "target": "_self"
+                          },
+                          "icon": null
+                        },
+                        {
+                          "link": {
+                            "text": "Integrations",
+                            "href": "/contact-center-platform/integrations/",
+                            "target": "_self"
+                          },
+                          "icon": null
+                        },
+                        {
+                          "link": {
+                            "text": "Innovation Hub",
+                            "href": "/innovations/",
+                            "target": "_self"
+                          },
+                          "icon": null
+                        },
+                        {
+                          "link": {
+                            "text": "Trust & Security",
+                            "href": "/contact-center-platform/security-compliance/certifications-standards/",
+                            "target": "_self"
+                          },
+                          "icon": null
+                        }
+                      ],
+                      "ctas": []
+                    }
+                  },
+                  {
+                    "name": "menu_side_column",
+                    "data": {
+                      "label": {
+                        "text": "HYBRID WORKFORCE SOLUTIONS",
+                        "href": null,
+                        "target": null
+                      },
+                      "items": [
+                        {
+                          "label": {
+                            "text": null,
+                            "href": null,
+                            "target": null
+                          },
+                          "title": {
+                            "text": "Talkdesk CXA",
+                            "href": "/customer-experience-automation/",
+                            "target": "_self"
+                          },
+                          "image": null,
+                          "content": "<p class=\"text text--14\">Automate customer journeys with your AI workforce</p>\n",
+                          "ctas": null
+                        },
+                        {
+                          "label": {
+                            "text": null,
+                            "href": null,
+                            "target": null
+                          },
+                          "title": {
+                            "text": "Talkdesk CCaaS",
+                            "href": "/cloud-contact-center/",
+                            "target": "_self"
+                          },
+                          "image": null,
+                          "content": "<p class=\"text text--14\">Equip your human workforce to deliver great CX</p>\n",
+                          "ctas": null
+                        }
+                      ],
+                      "links": []
+                    }
+                  }
+                ],
+                "link": 

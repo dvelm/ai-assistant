@@ -1,0 +1,371 @@
+- About
+
+-
+
+Who we are
+
+-
+
+Our expertise
+
+-
+
+Our work
+
+-
+
+Open Source
+
+-
+
+Our ecosystem
+
+- Services
+
+-
+
+Guide
+
+-
+
+Train
+
+-
+
+Build
+
+-
+
+Integrate
+
+-
+
+Optimize
+
+-
+
+Maintain
+
+- Industries
+
+-
+
+Automotive
+
+-
+
+Digital TV
+
+-
+
+Silicon
+
+-
+
+OEM
+
+-
+
+VR/AR
+
+- News & Blog
+
+- Careers
+
+- Contact
+
+- About
+
+- Services
+
+- Industries
+
+- News & Blog
+
+- Careers
+
+- Contact
+
+- +44 (0)1223 362967
+
+- +1 514 667 2499
+
+- contact@collabora.com
+
+- Home
+- News & Blog
+- News
+
+Introducing Aavaaz: Self-hosted, production-ready transcription with Whisper
+
+Aaron Boxer
+November 23, 2026
+
+Share this post:
+
+Reading time:
+
+OpenAI's Whisper is an accurate and fast offline transcription model that can run efficiently on both GPU and CPU. To get real-time transcription, we built WhisperLive . But what if you need to scale efficiently to a large number of users? What if you need features that only large SaaS transcription providers seem to offer, such as access control, redaction, notifications, speaker names, or a plugin architecture for post-processing?
+
+To fill these gaps we created Aavaaz . It builds on our real-time Whisper transcription server to provide features that a real deployment needs. It's Open Source under the MPL 2.0 license and you can easily host it yourself.
+
+Getting audio in
+
+There are two ways in: live audio streams can be sent over a WebSocket with sub-second latency, from a microphone, a file, or an RTSP/HLS stream. Recorded files go through a REST API that matches OpenAI's /v1/audio/transcriptions endpoint, so code written for OpenAI just needs a new base URL. The REST API can also stream segments back as server-sent events.
+
+Stereo and multi-channel files can be split per channel and merged back into one timeline, which is handy for call recordings with an agent on one side and a customer on the other.
+
+Aavaaz does automatic language detection, and its responses include the language code and confidence level.
+
+```
+curl http://localhost:8000/v1/audio/transcriptions -F file =@bonjour.wav
+
+```
+
+```
+{"text": "Bonjour, je voudrais réserver une table pour deux." ,
+"language": "fr" , "language_probability": 0.98 }
+
+```
+
+Behind a single API you can choose one of three backends:
+
+- Faster Whisper is the default. It runs on CPU or GPU with int8 or float16 quantization and accepts custom models.
+
+- TensorRT-LLM gets the most throughput out of NVIDIA GPUs, using int4 or int8 weight-only engines.
+
+- OpenVINO runs inference on Intel CPUs.
+
+So you can build against Faster Whisper on your laptop and move to a TensorRT server later without changing a single line of client code.
+
+Getting started:
+
+```
+pip install "aavaaz[whisper]"
+aavaaz serve --port 9090 --backend faster_whisper --model small
+
+```
+
+This starts the WebSocket server on port 9090 and the REST API on port 8000. Then connect from Python with  WhisperLive's streaming client, which the whisper extra installs:
+
+```
+from whisper_live.client import TranscriptionClient
+
+client = TranscriptionClient( "localhost" , 9090 , model= "small" ,
+word_timestamps= True , enable_diarization= True )
+client( "audio.wav" ) # transcribe a file
+client() # transcribe from your microphone
+
+```
+
+Making the transcript worth reading
+
+Aavaaz can enhance raw Whisper output by running each segment through a post-processing pipeline. Every step is a plugin; they run in a fixed priority order, and you can turn them on and off or write your own. If a plugin throws, the segment still goes out, so one broken step never interrupts the transcription pipeline.
+
+Who said what.  Speaker diarization uses pyannote.audio embeddings and clusters voices as the audio arrives, so you get SPEAKER_00 and SPEAKER_01 live. Enroll a few voice clips, over REST or in the WebSocket handshake, and you get "Alice" and "Bob" instead.
+
+When they said it.  Every segment can carry per-word timestamps and confidence scores, which is what you need for subtitles or for jumping to a specific moment in a recording.
+
+With both turned on and Alice enrolled, a segment looks like this:
+
+```
+{"start": "12.480" , "end": "13.620" , "text": " Hello Bob." , "completed": true,
+"speaker": "Alice" ,
+"words": [{"word": " Hello" , "start": "12.480" , "end": "12.900" , "probability": 0.9871 },
+{"word": " Bob." , "start": "12.960" , "end": "13.620" , "probability": 0.9512 }]}
+
+```
+
+Getting the words right. Hotwords boost recognition of terms Whisper rarely gets right, such as product names, acronyms, or drug names. Find and replace fixes the words Whisper still gets wrong, such as turning "cube ernestes" into "Kubernetes", with plain text or regex rules. For noisy audio there's noise reduction, with a near-field mode for steady background hum and a far-field mode for noise that changes, such as a noisy room.
+
+```
+in: we deploy on cube ernestes
+out: we deploy on Kubernetes
+```
+
+Making it readable.  Smart formatting capitalizes sentences, turns "twenty one" into 21, formats dates, times, currency, and percentages, and tidies up punctuation. Filler word removal drops the ums, uhs, and "you know"s. Its aggressive mode also takes out borderline words such as "like" and "actually". Utterance detection finds where one thought ends and the next begins, and auto-paragraphs group those sentences into paragraphs at pauses and speaker changes.
+
+```
+in: i paid fifty dollars on may second. that's ten percent off
+out: I paid $50 on May 2nd. That's 10% off
+
+in: um we should uh you know like actually ship it on Friday
+out: We should like actually ship it on Friday
+out: We should ship it on Friday (aggressive)
+
+```
+
+Keeping it clean.  PII redaction strips Social Security numbers, credit card numbers, phone numbers, email addresses, and IP addresses before the transcript leaves the server. The profanity filter masks words partially (d\*\*n), fully (\*\*\*\*), or removes them, and you can add your own words to the list.
+
+```
+in: call me at 555-123-4567, my social is 123-45-6789
+out: call me at [PHONE_REDACTED], my social is [SSN_REDACTED]
+
+in: this damn printer is crap
+out: this d**n printer is c**p
+```
+
+Understanding it. Audio intelligence tags each segment with sentiment, keywords, and entities such as dates, times, amounts of money, percentages, and URLs, and adds a summary and highlights for the whole transcript at the end of a stream or file. Auto-highlights picks out key phrases by scoring n-grams across the transcript. Auto-chapters splits long recordings into sections at pauses, each with a keyword title and a short summary.
+
+```
+{"text": "The refund of $50 on March 3 was a terrible experience for the customer" ,
+"sentiment": {"label": "negative" , "score": - 0.477 },
+"entities": {"date": [ "March 3" ], "money": [ "$50" ]}}
+
+```
+
+Most of these features simply require setting a flag on aavaaz serve :
+
+```
+aavaaz serve --model large-v3 --backend faster_whisper \
+--enable-diarization --word-timestamps --smart-format \
+--pii-redaction --profanity-filter --filler-removal \
+--noise-reduction far_field --intelligence --paragraphs --chapters \
+--hotwords "Aavaaz,WhisperLive,TensorRT,OpenVINO" \
+--replace "cube ernestes" Kubernetes \
+--api-key "replace-me" --metrics-port 9091
+
+```
+
+Running it for real
+
+This is the part that turns a demo into a service, and it's where most roll-your-own Whisper servers struggle.
+
+Authentication. API keys protect both the REST and WebSocket endpoints, and a connection without a valid key is rejected before any GPU memory is allocated for it. Aavaaz also comes with an account management API for running it as a multi-tenant service, which handles accounts, API keys, usage, and billing. For single sign-on, it accepts JWTs from Keycloak , Cognito , Auth0 , or Okta through a JWKS URL (RS256), or HS256 with a shared secret, alongside its own API keys.
+
+Sharing the GPU.  Batch inference collects audio from several sessions into one GPU call, with a configurable batch size and collection window. When the batch queue backs up, new clients wait instead of slowing down everyone already connected, and the number of new clients admitted per second is capped. REST requests get per-IP rate limiting that answers with HTTP 429, and you can cap concurrent WebSocket clients and how long each one stays connected.
+
+Watching it.   Prometheus metrics cover active connections, transcription latency histograms, audio processed, segments emitted, and REST request counts, so you can put it on the same dashboards as everything else you run.
+
+Keeping track. Transcripts stored by the account management API are searchable by language, model, tags, and time range, and you can attach your own key-value tags to any of them. A usage API reports requests, audio minutes, characters, and cost per user, broken down by day, model, and language. For GDPR requests you can export everything stored for a user as JSON, delete a single transcript, or erase all of a user's transcripts and usage.
+
+Getting results out.  Webhooks deliver finished transcripts and retry with exponential backoff.
+
+Clients for whatever you're building
+
+Aavaaz has a Python SDK with REST and WebSocket clients, a JavaScript and TypeScript SDK with REST, SSE streaming and WebSocket support for Node.js and browsers, and a small Go client for transcription and health checks. From WhisperLive you also get Chrome and Firefox extensions that transcribe the audio of any browser tab, and a native Swift client for iOS.
+
+Running it anywhere
+
+Aavaaz runs on hardware ranging from a Raspberry Pi to a GPU cluster or the cloud:
+
+- Docker.  Aavaaz ships CUDA GPU and CPU images. OpenVINO and TensorRT images come from WhisperLive.
+
+- Scaling out.  Run several GPUs behind nginx or HAProxy with sticky WebSocket sessions, using the included Helm chart and the Docker Compose setup in the scaling guide.
+
+- AWS with Terraform.  One command sets up a VPC, a load balancer, ECS with GPUs, and CloudWatch.
+
+- AWS Lambda.  Batch transcription triggered by an S3 upload or a POST through API Gateway, with transcripts written back to S3. No servers, and you pay per request.
+
+- Modal.  On-demand GPU transcription that scales to zero when idle. It uses a T4 by default, and switching to an A10G or A100 is a one-word change.
+
+- Edge devices. Raspberry Pi, NVIDIA Jetson, and other ARM64 boards, with a guide to which model fits which device class.
+
+And if the stock models don't transcribe your domain well enough, there's a script and a guide for fine-tuning Whisper on your own medical, legal, or accented speech data and serving the result as a custom model.
+
+Why self-host at all?
+
+Recordings of calls and meetings are often the most sensitive data an organization has. Sending all of them to someone else's API isn't always an option. With Aavaaz the audio can stay on premises, and the code can be customized.
+
+This makes it a good fit for call centers, meeting assistants, medical transcription, media indexing, and accessibility tools, or any product that needs speech recognition without handing over its recordings. It also means the Open Source community can share one platform for the work around Whisper, instead of every team writing its own authentication, scaling, and post-processing again.
+
+Try it
+
+The Aavaaz demo has two parts: live transcription and file transcription.
+
+Live transcription runs Whisper large-v3 on a Modal T4 GPU. To try it, pick a language or leave it on auto-detect, hit the button, and start talking. The first request can take 10 to 20 seconds while the GPU starts up. Live audio is transcribed in memory and thrown away; nothing is stored.
+
+File transcription runs Whisper small on AWS Lambda . You can drop in WAV, MP3, FLAC, OGG, M4A, or MOV files up to five minutes and 50 MB, or record straight from the page. Uploaded audio is deleted after transcription, and the transcript is deleted once you've seen it, or after one day.
+
+Throw a recording at it with a few speakers and some jargon from your field. Then run Aavaaz locally, add that jargon as hotwords, and turn on diarization and redaction to see the difference. If it handles part of your speech workflow, tell us what hardware you ran it on and how it went, open an issue for the first thing that breaks, or send a pull request with a new backend or plugin.
+
+Aavaaz is on GitHub now. If you need help with a private deployment, fine-tuning a model, or adding speech recognition to an existing product, get in touch!
+
+Related Posts
+
+The power of APIs: The unsung hero of AI interface
+
+Breaking language barriers 2.0: Moving closer towards fully reliable, production-ready Hindi ASR
+
+Breaking language barriers: Fine-tuning Whisper for Hindi
+
+Related Posts
+
+The power of APIs: The unsung hero of AI interface
+
+Breaking language barriers 2.0: Moving closer towards fully reliable, production-ready Hindi ASR
+
+Breaking language barriers: Fine-tuning Whisper for Hindi
+
+-
+
+ 
+
+Search the newsroom
+
+Search
+
+Latest News & Events
+
+Collabora and Ericsson team up to push for open remote offloading standards
+
+03/12/2026
+
+As founding members of the new Khronos Remote Offloading APIs Exploratory Forum, Collabora and Ericsson are working toward open, interoperable…
+
+Unpacking OpenXR at UnitedXR Europe
+
+01/12/2026
+
+Next week we're heading to Brussels for UnitedXR Europe! Join Frédéric Plourde on December 8 as he dives into the latest OpenXR developments…
+
+Introducing Aavaaz: Self-hosted, production-ready transcription with Whisper
+
+23/11/2026
+
+Aavaaz brings the features of commercial transcription services to your own servers: real-time Whisper transcription, speaker names, PII…
+
+About Collabora
+
+Whether writing a line of code or shaping a longer-term strategic software development plan, we'll help you navigate the ever-evolving world of Open Source.
+
+한국어 버전의 Collabora.com 보기
+
+Acesse Collabora.com em Português
+
+Learn more
+
+- Who we are
+
+- Services
+
+- Our expertise
+
+- Industries
+
+- Our work
+
+- Careers
+
+- Open Source
+
+Collabora on LinkedIn
+Collabora on YouTube
+Collabora on Mastodon
+Collabora on Bluesky
+Collabora on Facebook
+Collabora RSS Feed
+
++44 1223 362967
+
++1 514 667 2499
+
+contact@collabora.com
+
+Our website only uses a strictly necessary session cookie provided by our CMS system. To find out more please follow this link .
+
+Collabora Limited © 2005-2026. All rights reserved. Privacy Notice . Sitemap .
+
+-
+
+-

@@ -1,0 +1,563 @@
+New AssemblyAI-STT-3.7: Next-generation transcription models.
+Learn more about AssemblyAI-STT-3.7  →
+
+New AssemblyAI-TTS-1: Text-to-speech for voice agents.
+Learn more about AssemblyAI-TTS-1  →
+
+Partner Run AssemblyAI in your own AWS account with SageMaker.
+Learn more about AssemblyAI on Amazon SageMaker AI  →
+
+x
+
+Close menu
+
+Products
+
+platform
+Platform overview
+Models, APIs, and infrastructure in one place. Build voice into any product, on any stack.
+
+transcribe
+
+Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API
+
+understand
+
+Speech Understanding API Guardrails and Safety LLM Gateway
+
+interact
+
+Dictation API Text-to-Speech API new
+
+apps
+
+Blurt
+
+inference
+
+Self Hosted Voice AI Cloud
+
+Solutions
+
+use cases
+
+Voice Agents AI Notetakers Call Analytics Healthcare Dictation Agent Assist
+
+segments
+
+Enterprise The Voice AI platform enterprises trust at scale Startups Start building with $50 in free credits Partners Integrate, resell, or build on AssemblyAI
+
+languages
+
+All 99 languages →
+
+Customers
+
+customers
+All customer stories
+Top Voice AI companies are building with Assembly.
+
+customers
+
+All Stories Zoom Siro
+
+Developers
+
+benchmark
+Voice Standard Bench
+Pick the right LLM for your transcripts. Every LLM Gateway model, scored on real voice tasks for performance, cost and speed.
+
+resources
+
+Documentation API Reference Cookbooks Support Changelog Status
+
+Resources
+
+Latest Release
+Text-to-Speech API
+Our first text-to-speech model, AssemblyAI-TTS-1, is built for voice agents, on live calls. It sounds natural, responds fast, and keeps callers on the line.
+
+resources
+
+Blog Partners Research Benchmarks Security
+
+Playground Pricing
+Contact us
+
+Get started Log in
+
+Products Solutions Customers Developers Resources Playground Pricing
+
+Contact us
+
+Log in Get started
+
+Get started
+
+platform
+Platform overview
+
+Models, APIs, and infrastructure in one place. Build voice into any product, on any stack.
+
+transcribe
+
+Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API
+
+understand
+
+Speech Understanding API Guardrails and Safety LLM Gateway
+
+interact
+
+Dictation API Text-to-Speech API new
+
+apps
+
+Blurt
+
+inference
+
+Self Hosted Voice AI Cloud
+
+use cases
+
+Voice Agents AI Notetakers Call Analytics Healthcare Dictation Agent Assist
+
+segments
+
+Enterprise The Voice AI platform enterprises trust at scale Startups Start building with $50 in free credits Partners Integrate, resell, or build on AssemblyAI
+
+languages
+
+All 99 languages →
+
+customers
+All customer stories
+Top Voice AI companies are building with Assembly.
+
+See all stories
+
+Zoom leverages AssemblyAI to help advance its AI research and development.
+Read the story
+
+Siro achieves a 90% reduction in customer complaints and support tickets.
+Watch the video
+
+benchmark
+Voice Standard Bench
+
+Pick the right LLM for your transcripts. Every LLM Gateway model, scored on real voice tasks for performance, cost and speed.
+
+resources
+
+Documentation API Reference Cookbooks Support Changelog Status
+
+Latest Release
+Text-to-Speech API
+
+Our first text-to-speech model, AssemblyAI-TTS-1, is built for voice agents, on live calls. It sounds natural, responds fast, and keeps callers on the line.
+
+Learn more
+
+resources
+
+Blog Partners Research Benchmarks Security
+
+Close menu
+
+Products
+
+platform
+Platform overview
+Models, APIs, and infrastructure in one place. Build voice into any product, on any stack.
+
+transcribe
+
+Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API
+
+understand
+
+Speech Understanding API Guardrails and Safety LLM Gateway
+
+interact
+
+Dictation API Text-to-Speech API new
+
+apps
+
+Blurt
+
+inference
+
+Self Hosted Voice AI Cloud
+
+Solutions
+
+use cases
+
+Voice Agents AI Notetakers Call Analytics Healthcare Dictation Agent Assist
+
+segments
+
+Enterprise The Voice AI platform enterprises trust at scale Startups Start building with $50 in free credits Partners Integrate, resell, or build on AssemblyAI
+
+languages
+
+All 99 languages →
+
+Customers
+
+customers
+All customer stories
+Top Voice AI companies are building with Assembly.
+
+customers
+
+All Stories Zoom Siro
+
+Developers
+
+benchmark
+Voice Standard Bench
+Pick the right LLM for your transcripts. Every LLM Gateway model, scored on real voice tasks for performance, cost and speed.
+
+resources
+
+Documentation API Reference Cookbooks Support Changelog Status
+
+Resources
+
+Latest Release
+Text-to-Speech API
+Our first text-to-speech model, AssemblyAI-TTS-1, is built for voice agents, on live calls. It sounds natural, responds fast, and keeps callers on the line.
+
+resources
+
+Blog Partners Research Benchmarks Security
+
+Playground Pricing
+Contact us
+
+Get started Log in
+
+Products Solutions Customers Developers Resources Playground Pricing
+
+Contact us
+
+Log in Get started
+
+Get started
+
+platform
+Platform overview
+
+Models, APIs, and infrastructure in one place. Build voice into any product, on any stack.
+
+transcribe
+
+Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API
+
+understand
+
+Speech Understanding API Guardrails and Safety LLM Gateway
+
+interact
+
+Dictation API Text-to-Speech API new
+
+apps
+
+Blurt
+
+inference
+
+Self Hosted Voice AI Cloud
+
+use cases
+
+Voice Agents AI Notetakers Call Analytics Healthcare Dictation Agent Assist
+
+segments
+
+Enterprise The Voice AI platform enterprises trust at scale Startups Start building with $50 in free credits Partners Integrate, resell, or build on AssemblyAI
+
+languages
+
+All 99 languages →
+
+customers
+All customer stories
+Top Voice AI companies are building with Assembly.
+
+See all stories
+
+Zoom leverages AssemblyAI to help advance its AI research and development.
+Read the story
+
+Siro achieves a 90% reduction in customer complaints and support tickets.
+Watch the video
+
+benchmark
+Voice Standard Bench
+
+Pick the right LLM for your transcripts. Every LLM Gateway model, scored on real voice tasks for performance, cost and speed.
+
+resources
+
+Documentation API Reference Cookbooks Support Changelog Status
+
+Latest Release
+Text-to-Speech API
+
+Our first text-to-speech model, AssemblyAI-TTS-1, is built for voice agents, on live calls. It sounds natural, responds fast, and keeps callers on the line.
+
+Learn more
+
+resources
+
+Blog Partners Research Benchmarks Security
+
+Solutions
+
+Voice agents for real-time agent assist
+
+Give your human agents live transcription, real-time coaching prompts, and automatic escalation detection — all powered by the most accurate Realtime Speech-to-Text API in the market.
+
+Get started free Talk to sales
+
+Agent assist panel
+
+Live
+
+Customer
+"I've been waiting two weeks for my refund and nobody can tell me where it is."
+
+Suggested response
+Acknowledge frustration. Pull up order #, check refund status in billing system.
+
+Agent
+"I completely understand. Let me pull up your account right now..."
+
+Escalation detected
+Keywords: "cancel" , "supervisor" — compliance script recommended.
+
+The problem
+
+Agents fly blind on every call until it's too late
+
+Contact center agents handle dozens of calls per shift with no real-time visibility. Supervisors spot-check a fraction; compliance violations and escalation opportunities are caught after the fact, if at all. Traditional QA is post-hoc — by the time you flag a churn signal or a missed cross-sell, the customer is gone. AssemblyAI gives every agent a live coach: real-time transcript, AI-generated suggestions, and automatic keyword detection on 100% of calls.
+
+Built for real-time contact center operations
+
+Latency 307 ms
+Median time to final transcript on Universal-3.6 Pro Realtime (Pipecat open benchmark).
+
+Languages 32
+Native code switching across 32 languages on AssemblyAI-STT-3.7-Realtime.
+
+Coverage 100%
+Of calls analyzed in real time — no more random spot-checks.
+
+Keyterms 100
+Domain-specific keyterms boosted dynamically per session.
+
+Two ways to build
+
+Pick the setup that fits your agent assist stack
+Put an AI tier-1 agent on the full AssemblyAI voice stack, or drop best-in-class streaming STT into the agent desktop you already run.
+
+Recommended
+
+Full AssemblyAI voice stack
+
+AssemblyAI-STT-3.7-Realtime listens, LLM Gateway reasons, and the Text-to-Speech API speaks — an AI tier-1 agent that triages and warm-transfers complex calls to your human team with full context.
+
+Best for
+
+- Tier-1 triage with warm escalation to human agents
+- Tool calls for CRM lookup, ticket creation, and handoff
+- Built-in keyterm prompting for compliance triggers
+- Natural voices from a library of 4,000+, about 90 ms time to first audio
+
+$0.30/hr — STT, plus Text-to-Speech at $15 per 1M characters
+
+Get started for free Free tier available · No credit card required
+
+Bring Your Own Stack
+
+AssemblyAI-STT-3.7-Realtime STT API
+
+The live transcript layer for your agent desktop. Works natively with LiveKit, Pipecat, Vapi, and Twilio — speaker labels, dynamic keyterms, and PII redaction baked in.
+
+Best for
+
+- Teams running their own LLM and agent desktop
+- 307 ms median time to final transcript for instant suggestions
+- Native speaker labels for agent/customer separation
+- Dynamic keyterms — update mid-call as topics shift
+- Inline PII redaction before data hits the agent screen
+
+$0.30/hr — transcription only, unlimited streams
+
+View integration docs No concurrency caps · Autoscaling included
+
+One pipeline turns every call into a coaching opportunity
+
+check_circle
+Live transcription with speaker labels
+AssemblyAI-STT-3.7-Realtime transcribes agent and customer turns in real time with built-in diarization, so coaching prompts are always anchored to the right speaker.
+
+check_circle
+AI-generated suggestions during the call
+Pipe finalized turns into the LLM Gateway (25+ models) for real-time response suggestions, objection handling, and next-best-action prompts.
+
+check_circle
+Escalation and compliance keyword detection
+Boost compliance triggers and escalation phrases through keyterm prompting. Update keyterms mid-call as the conversation evolves.
+
+check_circle
+PII-safe agent surface
+Stream PII redaction inline so the agent assist UI never displays raw card numbers, SSNs, or other sensitive data.
+
+support_agent Agent assist pipeline
+
+🎙️ Capture live call audio
+
+↓
+
+📝 Transcribe + diarize in real time
+
+↓
+
+🧠 Generate coaching suggestions
+
+↓
+
+🚨 Flag escalations + compliance
+
+Quickstart
+
+Build a real-time agent assist tool in minutes
+
+AssemblyAI-STT-3.7-Realtime — live transcript for agent desktop
+
+```
+# AssemblyAI-STT-3.7-Realtime: live transcript for an agent assist desktop
+import asyncio, json, websockets
+from urllib.parse import urlencode
+
+API_KEY = "YOUR_API_KEY"
+
+params = urlencode({
+"sample_rate": 16000,
+"speech_model": "assemblyai-stt-3-7-realtime",
+"keyterms_prompt": json.dumps([
+"cancel", "supervisor", "refund",
+"order #", "account number",
+]),
+"speaker_labels": "true", # diarize agent vs. caller
+"redact_pii": "true", # mask PII before it hits the UI
+"redact_pii_policies": json.dumps([
+"credit_card_number", "us_social_security_number",
+"date_of_birth", "phone_number", "email_address",
+]),
+"redact_pii_sub": "entity_name", # e.g. [CREDIT_CARD_NUMBER]
+})
+
+async def stream_agent_assist(audio_iter):
+url = f"wss://streaming.assemblyai.com/v3/ws?{params}"
+async with websockets.connect(
+url, additional_headers={"Authorization": API_KEY},
+) as ws:
+async def send_audio():
+async for chunk in audio_iter:
+await ws.send(chunk)
+asyncio.create_task(send_audio())
+async for raw in ws:
+evt = json.loads(raw)
+if evt.get("type") == "Turn" and evt.get("end_of_turn"):
+# finalized, PII-redacted turn — pipe to LLM Gateway for coaching
+push_to_coach(evt["transcript"], evt.get("speaker_label"))
+
+```
+Want an AI tier-1 agent in front of your human team? Pair this transcript with LLM Gateway and the Text-to-Speech API .
+
+Try in Playground View full docs
+
+bolt
+
+Low-latency streaming for instant suggestions
+Universal-3.6 Pro Realtime delivers a 307 ms median time to final transcript on Pipecat's open STT benchmark, so coaching prompts appear before the agent has to think — not after the moment has passed.
+
+tune
+
+Dynamic keyterms for evolving calls
+Push a new keyterm list with UpdateConfiguration mid-call when the conversation shifts from menu items to payment terms — context biasing adapts in real time.
+
+shield
+
+Inline PII redaction on every turn
+Redact card numbers, SSNs, dates of birth, and other sensitive data before they ever hit the agent's screen. SOC 2 Type 2 certified; BAA available for regulated workloads.
+
+Teams shipping agent assist on AssemblyAI
+
+100% coverage of agent messages
+Calls are and will remain a pertinent part of the customer service journey. Customer service isn't moving entirely to chatbots or chat interactions.
+Dr. Shane Lynn, CEO — EdgeTier
+
+Read more
+
+26%+ improvement in agent performance
+Real-time transcription and speaker diarization power Jiminny's conversation intelligence platform — helping sales agents at the exact moment the conversation happens, with a 51% increase in customer satisfaction and a 15% higher win rate.
+Jiminny
+
+Read more
+
+Frequently asked questions
+
+What is the best speech-to-text API for real-time agent assist? expand_more
+AssemblyAI's Universal-3.6 Pro Realtime is the leading speech-to-text API for real-time agent assist — a 307 ms median time to final transcript (Pipecat open benchmark), native speaker diarization for agent/customer separation, and dynamic keyterm prompting for compliance triggers. Universal-3.6 Pro Realtime at $0.45/hr drops directly into existing agent desktops via WebSocket. For teams that also want an AI tier-1 agent in front of their human team, pair Universal-3.6 Pro Realtime with LLM Gateway and the Text-to-Speech API to triage callers in a natural voice and warm-transfer complex calls with full context.
+
+How do I build a real-time agent assist tool that suggests responses during a call? expand_more
+Stream live caller audio into AssemblyAI-STT-3.7-Realtime via WebSocket. For each end-of-turn event, pipe the finalized transcript into the LLM Gateway (25+ models across Claude, GPT, and Gemini) with a system prompt for response suggestions, next-best-action, or objection handling. Render the suggestion in the agent desktop. Speaker diarization separates agent and customer turns automatically so the LLM only generates suggestions on customer turns. Use dynamic keyterms (UpdateConfiguration) to boost product names and compliance phrases as the conversation evolves.
+
+Can speech-to-text detect escalation or compliance keywords in real time? expand_more
+Yes. Pass escalation triggers ("cancel", "supervisor", "lawyer") and compliance phrases as keyterms_prompt — AssemblyAI-STT-3.7-Realtime boosts recognition of those terms in real time. When the model emits a finalized turn containing a tracked keyterm, your agent assist UI can surface a coaching prompt, compliance script, or supervisor alert. Keyterms are capped at 100 per session with each term up to 50 characters; update the list mid-call with UpdateConfiguration as the conversation evolves.
+
+How do I separate agent and customer audio in a single call? expand_more
+AssemblyAI-STT-3.7-Realtime includes native speaker diarization — turn on speaker_labels and each finalized turn includes a speaker label so you can route agent turns and customer turns to different downstream logic. For contact centers using Twilio Media Streams or a SIP trunk, run separate WebSockets for the inbound (customer) and outbound (agent) legs — that gives you channel separation in addition to speaker labels, which is the cleanest pattern for agent assist UIs.
+
+How do I prevent PII like credit card numbers from showing on the agent's screen? expand_more
+Enable inline PII redaction on AssemblyAI-STT-3.7-Realtime — credit card numbers, SSNs, dates of birth, phone numbers, and other PII categories are masked in the transcript before it reaches your agent desktop. Combine with keyterm prompting to boost the words around the PII (e.g., "card number", "social") so the redactor catches every instance even on noisy audio. AssemblyAI is SOC 2 Type 2 certified and offers a Business Associate Addendum (BAA) for customers processing PHI.
+
+What integrations work with existing contact center platforms for agent assist? expand_more
+AssemblyAI-STT-3.7-Realtime integrates with standard WebSocket clients and works directly with Twilio Media Streams, Twilio SIP, LiveKit Agents, Pipecat, and Vapi — the same orchestrators contact center platforms already run. For LiveKit-based agent assist desktops, drop in livekit-plugins-assemblyai (under 10 lines of code). To put an AI tier-1 agent in front of your human team, the Text-to-Speech API has reference implementations for LiveKit and Pipecat alongside AssemblyAI-STT-3.7-Realtime and LLM Gateway.
+
+Build real-time agent assist today
+Free tier, no credit card. From live transcript to AI coaching prompts in an afternoon.
+
+Get started free
+
+Unlock the power of
+Voice AI
+
+Get started Contact us
+
+Platform Product overview Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API Speech Understanding API Dictation API Text-to-Speech API Guardrails LLM Gateway Features Playground Try it out! Pricing
+
+Solutions Enterprise Startups Conversation Intelligence Healthcare Contact Centers Voice Agents AI Notetakers Languages
+
+Use Cases Brand & Media Monitoring Captioning Content Repurposing Compliance Monitoring Dictation EdTech Sales + Revenue Intelligence Transcription Services
+
+Developers Documentation API Reference Cookbooks Support Status Changelog Reddit Twitter Discord
+
+Company About Security Careers Newsroom Media kit Customers Blog Contact Sales
+
+Research Overview Universal Universal-Streaming Benchmark
+
+Robots pricing.md models.md
+
+Articles Best speech-to-text APIs & AI models AI-powered audio/video summaries What is Automatic Speech Recognition? Using AI to summarize meeting transcripts What is speech-to-text? What are AI voice agents? What is conversation intelligence?
+
+© 2026 AssemblyAI Inc.
+Terms of Service Privacy Policy Trust Center Subprocessors Do not sell my Personal Information

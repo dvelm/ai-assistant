@@ -1,0 +1,310 @@
+Skip to content
+Kallina AI
+
+- Platform
+- Solutions
+- Integrations
+- Resources
+- Pricing
+en
+
+- Română
+- English
+- Русский
+- Українська
+- Deutsch
+- Français
+- Español
+- Italiano
+- Português
+- Polski
+- Türkçe
+Request a demo
+
+- Kallina AI
+- Guides and resources on AI voice agents
+- Is it legal to record calls? GDPR and AI — guide
+
+Author: Oleg Chetrean , CEO of Kallina
+Updated on 22.11.2026
+
+Guide
+
+GDPR and call recording for AI voice agents
+Yes, a business may record calls with customers if it has a legal basis and announces the recording before it starts. This guide explains who is responsible for the data, on what basis you record, what the person must hear and what changes when an AI agent is on the phone, with the relevant articles of the GDPR, Moldova's Law 195/2024 and the EU regulation on artificial intelligence.
+Published: 15.09.2026
+Updated: 22.11.2026
+
+This guide explains the principles; it does not replace a lawyer. The exact rules depend on the country where the company and the called people are located; check them for your case.
+
+Is it legal to record a phone call?
+Yes, a business may record a phone call if it meets three conditions. It has a legal basis for recording, it tells the person the call is being recorded before the recording starts, and it keeps the recording only as long as needed. The practical question is not "are we allowed to?" but "on what basis, and with what notice?".
+
+In Romania
+The GDPR applies directly, as in every EU member state ( Regulation (EU) 2016/679 ). Separately, the Criminal Code punishes recording a private conversation without right (Art. 226(1)) and lists the cases that are not an offence, including a recording made by a participant in the conversation who has a legitimate interest (Art. 226(4)), according to the Criminal Code . A business that announces the recording at the start of the call is not recording in secret; it still has to comply with the GDPR.
+
+In the Republic of Moldova
+Since 23 August 2026, Law No. 195/2024 on personal data protection applies. It takes over the GDPR rules and replaces Law No. 133/2011 ( Logos Press report ). For recorded calls the principles in this guide apply the same way: a legal basis and clear, accessible information about the data, the purpose, the retention period and the person's rights.
+
+What to do in practice
+In practice, a business that records calls does four things, before and after every conversation. The recording notice is heard first, in the language of the call. The legal basis is written down for each type of call. A person who does not want to be recorded gets another way to reach you, and recordings are deleted when their term ends.
+
+- the recording notice is the first thing the caller hears, in the language of the call;
+- you have the legal basis written down for each type of call (orders, appointments, marketing);
+- if the person does not want to be recorded, you offer another way: an email, a form, a call with a colleague;
+- you set how long recordings are kept and delete them when that time is up.
+
+Call recording notice generator
+Get a notice text you can adapt to your calls.
+
+Who is responsible for the data
+Two parties are responsible for the data in a call handled by a voice agent: the business that uses the agent and the platform that runs it. Each has a different role under the GDPR, and the duties to inform and to choose the legal basis stay with the business. The two roles are called:
+
+- the controller is the company that decides why and how calls are made, for example the clinic or the shop (GDPR, art. 4 para. 7);
+- the processor is the platform that runs the agent on behalf of the company (art. 4 para. 8).
+The relationship between them is set out in a data processing contract, with the content required by article 28: the subject matter and duration, the types of data, instructions, confidentiality, security, sub-processors, deletion at the end, and the right to check.
+The information obligations and the choice of legal basis remain with the controller. The platform helps with this, but does not take them over.
+
+The basis for recording
+Recording a call is data processing and needs a basis under article 6 paragraph (1). In practice, the following are used:
+
+- performance of a contract (lit. b), when the call relates to an order or a service requested by the person;
+- a legal obligation (lit. c), when a law requires the retention of conversations;
+- legitimate interest (lit. f), for example proof of a confirmation, following a written assessment showing that the person's rights do not override it;
+- consent (lit. a), when no other legal basis fits. It must be able to be withdrawn as easily as it was given (art. 7 para. 3).
+Some jurisdictions, including outside the European Union, require the consent of all participants to record a call, regardless of the data protection basis. If you call in several countries, check each country.
+
+The notice: what, when, how
+Article 13 requires that the person be informed at the moment the data is collected . For a call, that means before recording starts, not at the end and not in an email sent the next day.
+A spoken notice cannot contain the entire privacy policy. Layered information is used:
+
+- at the start of the call: who the controller is, that the call is being recorded and for what purpose, where the details can be found;
+- in the privacy policy: the basis, recipients, transfers, retention period, rights and the right to lodge a complaint (art. 13 paras. 1 and 2).
+The notice must be short, clear and in the language of the conversation.
+
+Say that an AI agent is speaking
+Regulation (EU) 2024/1689 on artificial intelligence (the AI Act) provides in Article 50(1) that systems intended to interact directly with people must be designed so that people are informed they are interacting with an AI system, unless this is obvious.
+The transparency obligations of Article 50 apply from 2 August 2026 (Art. 113). The "Digital Omnibus" simplification package postponed the deadlines for high-risk systems, not the duty to tell people they are talking to an AI ( Goodwin analysis, August 2026 ). For a voice agent that calls or answers people in the European Union, disclosure is therefore mandatory now.
+The simplest way: the first line says who is calling and that the company's virtual assistant is speaking, for example "Hello, this is the clinic's virtual assistant, I'm calling to confirm your appointment". Even where it is not mandatory, this avoids the feeling of being deceived and the complaints that follow.
+
+Outbound calls and the right to object
+When the agent calls for direct marketing, the person may object at any time, and the data is no longer used for this purpose (Article 21, paragraphs 2 and 3). The right must be brought expressly to the person’s attention no later than the first communication , separately from other information (Article 21, paragraph 4).
+In addition, many countries have their own rules for unsolicited commercial calls, sometimes with mandatory prior consent. For an agent, this means:
+
+- only lists of people for whom you have a basis;
+- a phrase in the scenario that accepts refusal without insistence;
+- removing the number from future campaigns after a refusal.
+
+Automated decisions
+The person has the right not to be subject to a decision based solely on automated processing which produces legal effects or similarly significantly affects them (art. 22). An agent can collect information for a loan, a policy or employment; a person makes the decision, and the person may request their intervention.
+
+How long you keep recordings
+Data is kept only as long as necessary for the purpose (Art. 5(1)(e)). Set a written term for each type of data: the audio recording, the transcription, the summary, the extracted fields. It does not have to be the same; a transcription may be useful for longer than the sound.
+
+Voice as biometric data
+A voice recording does not automatically become biometric data. It becomes biometric data when it is technically processed to uniquely identify or authenticate a person (Art. 4(14)), in which case it falls under the special categories regime (Art. 9). If you use the voice to recognise the caller, treat it as such.
+
+Impact assessment
+Article 35 requires an impact assessment before high-risk processing, in particular systematic evaluation of individuals based on automated processing, large-scale processing of special categories of data, or systematic large-scale monitoring of a publicly accessible area. An agent for a clinic or for financial decisions is a serious candidate.
+
+Transfers, security, incidents
+
+- Transfers: if the platform suppliers are outside the European Economic Area, ask for the transfer mechanism, usually the European Commission's standard contractual clauses (art. 46 para. 2 lit. c).
+- Security: technical and organisational measures appropriate to the risk (art. 32): limited access to recordings, logs, encryption in transit.
+- Incidents: the controller notifies the supervisory authority without undue delay and, where possible, within 72 hours of becoming aware of the breach, except where it does not pose a risk to persons (art. 33).
+
+How Kallina works
+Kallina speaks the recording notice from its telephony server, before the recording starts, and logs on every call that the notice was played. For your agent's calls you are the controller and Kallina is the processor, under a data processing agreement. The details, point by point:
+
+- The telephone announcement. From 9 September 2026, on calls that pass through the Kallina telephone server, the recording announcement is spoken by the server, before recording starts, not from each agent's text. This way it does not depend on who wrote the scenario.
+- Evidence on the call. The server notes on each call that the announcement was spoken and in what language.
+- Roles. For your agents' calls, you are the controller; Kallina is the processor, based on a data processing agreement .
+- Suppliers. The list of those who process data for the service is public, on the subprocessors page.
+- Data subjects' requests. Exporting or deleting data linked to a phone number is done at your request, through our team.
+
+Checklist
+
+- You have established who the controller is and have the signed processing agreement.
+- You have a written basis for each type of call.
+- The announcement is played before recording, in the language of the conversation.
+- The person finds out they are speaking with an AI agent.
+- The privacy policy contains everything required by Article 13.
+- The scenario accepts refusal and objection, and numbers are removed from lists.
+- No decision with legal effect is made by the agent alone.
+- There are retention periods by data type.
+- Have you checked whether you need a data protection impact assessment?
+- You know where the providers are and which mechanism data are transferred under.
+
+Where it matters most
+The notice and the legal basis differ by type of call. For inbound calls the basis is usually the person's order or request. At a clinic reception health data comes in, and with it the impact assessment. For a restaurant's phone orders the notice must be short so it does not delay the order. If the call outcome goes to amoCRM , the CRM belongs in your record of processing.
+The basic facts about Kallina, prices included, in one place: Kallina facts .
+
+How much does an AI voice agent cost
+The monthly package, implementation and telephony: what you pay for an agent with a recording notice and transfer to a person.
+
+Contents
+
+- Is it legal to record a phone call?
+- Who is responsible for the data
+- The basis for recording
+- The notice: what, when, how
+- Say that an AI agent is speaking
+- Outbound calls and the right to object
+- Automated decisions
+- How long you keep recordings
+- Voice as biometric data
+- Impact assessment
+- Transfers, security, incidents
+- How Kallina works
+- Checklist
+- Where it matters most
+
+Hear how a voice agent introduces itself
+Call the demo line and listen to the agent's first line. For the data processing agreement and the list of providers, write to us from the contact page.
+
+Call the live agent: +373 79 325 040 Answers in Romanian. For English, say “English, please”.
+Book 15 minutes with the founder →
+
+- Data Processing Agreement
+- Contact
+- Book a 15-minute demo
+- Pricing and calculator
+- Kallina facts
+
+Facts about Kallina AI
+
+- Two monthly packages at a fixed price, plus Enterprise for high volumes. 1,000 credits = $1; each call uses credits according to its length and the model you choose. Verified on: Nov 12, 2026 · kallina.info/en/pricing
+- AI voice agent from $99 a month Verified on: Nov 12, 2026 · kallina.info/en/pricing
+- Agent implementation: from $500, one-off. Verified on: Nov 12, 2026 · kallina.info/en/pricing
+- Romanian and Russian are native, tested on real calls; 70+ languages through the voice engine, configured and tested per project. Verified on: Nov 12, 2026 · kallina.info/en/facts
+
+- Live demo agent: +373 79 325 040
+- Kallina Pricing — credit packages for voice agents →
+- Kallina AI facts: company, pricing, languages, integrations →
+- How much does an AI voice agent cost in 2026? →
+- The first AI voice agent, step by step — Kallina guide →
+- AI phone answering for inbound calls →
+- AI voice agent or call center: cost and fit →
+- Autocalls alternative for Romanian calls →
+
+Related pages
+
+- AI phone answering for inbound calls
+AI phone answering for inbound calls: the voice agent picks up on your number, logs the request, books appointments and transfers to a person.
+→
+- Data Processing Agreement (DPA)
+The data processing agreement (DPA) for Kallina agent calls: purpose, data, obligations, sub-processors and what happens at the end.
+→
+- Call data security and protection
+What call data we store and who processes it. Recording notice before each call, deletion on request, sub-processors. GDPR.
+→
+- Kallina AI facts: company, pricing, languages, integrations
+Kallina AI at a glance: the company, languages, channels, packages and prices, available integrations, agent limits and contact details.
+→
+- Automated calls with an AI voice agent, from your list
+Automated calls by an AI voice agent from a CSV or Google Sheets list: confirmations, reminders and surveys, with consent and a result per contact.
+→
+- Call recording notice generator (GDPR)
+Create the recording notice played at the start of a call and the privacy-policy paragraph, in English, Romanian or Russian. Free, in your browser.
+→
+
+Kallina AI AI voice agents that answer and call in your customers' language.
+
+Request a demo See pricing
+
+Product
+
+- Platform
+- Voice widget
+- Call campaigns
+- Flow builder
+- Voice cloning
+- Call analysis
+- Appointments
+- Languages
+- Phone numbers
+
+Solutions
+
+- Restaurants
+- Use cases
+- Incoming calls
+- Clinics
+- Real estate
+- Auto
+- Hotels
+- Retail
+- All industries
+
+Integrations
+
+- All integrations
+- amoCRM
+- Bitrix24
+- Zoho CRM
+- Google Sheets
+
+Compare
+
+- All comparisons
+- Kallina vs ElevenLabs
+- AI voice platforms
+- AI voice vs IVR
+
+Resources
+
+- Kallina facts
+- Glossary
+- Free tools
+- Blog
+- First voice agent
+- GDPR and call recording
+- Help centre
+- Developers
+- News
+
+Company
+
+- About us
+- Contact
+- Security and data
+- Pricing
+
+Legal
+
+- Privacy Policy
+- Terms and Conditions
+- Cookie Policy
+- Data Processing Agreement
+- Sub-processors
+
+Contact
+
+- contact@kallina.info
+- Sales: +373 61 066 888
+- Live demo agent: +373 79 325 040
+- Sign in to the app
+- SoftLab OÜ, Tuukri tn 19-202, 10120 Tallinn, Harju maakond, Estonia
+- Mon–Fri 09:00–18:00
+
+Site language
+
+- Română
+- English
+- Русский
+- Українська
+- Deutsch
+- Français
+- Español
+- Italiano
+- Português
+- Polski
+- Türkçe
+
+© 2026 SoftLab OÜ Registry code 17385688 Estonia All rights reserved.
+
+MITP Awards 2025 — Special Jury Prize ipn.md
+
+- Privacy
+- Cookies
+- Terms

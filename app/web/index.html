@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="it" data-accent="emerald">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Copilota Live</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2310b981'/><path d='M8 19V13M13 23V9M18 21V11M23 18V14' stroke='%23071210' stroke-width='2.6' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 14v-4M7.5 18V6M12 21V3M16.5 17V7M21 14v-4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.6 4"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-7 16-2.4-6.6L4 12Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg><use href="#i-wave"/></svg></div>
+      <div class="brand-text">
+        <h1>Copilota <span>Live</span></h1>
+        <p data-i18n="tagline">assistente in tempo reale per il call center</p>
+      </div>
+    </div>
+
+    <div class="pills">
+      <div class="pill" id="pill-audio"><i class="dot"></i><span data-i18n="audio">Audio</span><b id="pill-audio-val">off</b></div>
+      <div class="pill" id="pill-asr"><i class="dot"></i><span data-i18n="engine">Motore</span><b id="pill-asr-val">idle</b></div>
+      <div class="pill" id="pill-llm"><i class="dot"></i><span>LLM</span><b id="pill-llm-val">demo</b></div>
+    </div>
+
+    <div class="top-actions">
+      <div class="segmented" id="lang-switch" role="group" aria-label="Language">
+        <button data-lang="it" class="active">IT</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="btn ghost" id="btn-settings" title="Impostazioni (Ctrl+,)">
+        <svg><use href="#i-settings"/></svg><span data-i18n="settings">Impostazioni</span>
+      </button>
+      <button class="btn primary" id="btn-toggle">
+        <svg><use href="#i-play"/></svg><span data-i18n="start">Avvia</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <section class="panel transcript-panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <svg class="ico"><use href="#i-mic"/></svg>
+          <h2 data-i18n="transcript">Trascrizione</h2>
+          <span class="live-badge" id="live-badge"><i></i><span data-i18n="live">live</span></span>
+        </div>
+        <div class="panel-tools">
+          <span class="muted" id="model-chip">small · int8</span>
+          <button class="icon-btn" id="btn-clear" title="Svuota"><svg><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+
+      <div class="wave-wrap">
+        <canvas id="wave" height="86"></canvas>
+        <div class="wave-legend">
+          <span id="level-db">−∞ dB</span>
+          <span id="source-label">microfono</span>
+        </div>
+      </div>
+
+      <div class="transcript" id="transcript">
+        <div class="empty" id="transcript-empty">
+          <svg><use href="#i-wave"/></svg>
+          <p data-i18n="empty_transcript">Premi Avvia e parla: la trascrizione compare qui, parola per parola.</p>
+        </div>
+        <div class="partial" id="partial" hidden>
+          <span class="cursor-text" id="partial-text"></span><span class="caret"></span>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <span><b id="stat-segments">0</b> <span data-i18n="segments">turni</span></span>
+        <span><b id="stat-words">0</b> <span data-i18n="words">parole</span></span>
+        <span><b id="stat-latency">—</b> <span data-i18n="latency">latenza</span></span>
+        <span><b id="stat-rtf">—</b> RTF</span>
+      </div>
+    </section>
+
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical"></div>
+
+    <section class="panel suggest-panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <svg class="ico violet"><use href="#i-spark"/></svg>
+          <h2 data-i18n="suggestions">Suggerimenti</h2>
+        </div>
+        <div class="panel-tools">
+          <span class="muted" id="llm-chip">demo</span>
+        </div>
+      </div>
+
+      <div class="banner" id="llm-banner" hidden>
+        <div>
+          <strong data-i18n="demo_mode">Modalità demo</strong>
+          <p data-i18n="demo_hint">Nessuna API key: i suggerimenti sono generati localmente. Aggiungi una chiave per usare un LLM.</p>
+        </div>
+        <button class="btn tiny" id="banner-open" data-i18n="add_key">Aggiungi chiave</button>
+      </div>
+
+      <div class="suggestions" id="suggestions">
+        <div class="empty" id="suggestions-empty">
+          <svg><use href="#i-spark"/></svg>
+          <p data-i18n="empty_suggestions">Quando il cliente fa una domanda, qui arriva cosa dire e cosa fare.</p>
+        </div>
+      </div>
+
+      <div class="askbar">
+        <input id="ask-input" type="text" autocomplete="off" placeholder="Chiedi tu qualcosa… (Ctrl+Spazio)" data-i18n-ph="ask_ph" />
+        <button class="btn primary icon" id="btn-ask" title="Invia"><svg><use href="#i-send"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div class="left">
+      <span class="conn" id="conn"><i></i><span id="conn-label">connessione…</span></span>
+      <span class="sep"></span>
+      <span id="status-text">pronto</span>
+    </div>
+    <div class="right">
+      <span id="device-label">—</span>
+      <span class="sep"></span>
+      <span id="clock">--:--</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 data-i18n="settings">Impostazioni</h2>
+        <p data-i18n="settings_sub">Tutto si applica subito, niente riavvii.</p>
+      </div>
+      <button class="icon-btn" id="drawer-close"><svg><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="audio" data-i18n="tab_audio">Audio</button>
+      <button class="tab" data-tab="model" data-i18n="tab_model">Modello</button>
+      <button class="tab" data-tab="docs" data-i18n="tab_docs">Documenti</button>
+      <button class="tab" data-tab="llm">LLM</button>
+      <button class="tab" data-tab="providers" data-i18n="tab_providers">Provider</button>
+      <button class="tab" data-tab="ui" data-i18n="tab_ui">Interfaccia</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- AUDIO -->
+      <section class="tab-page active" data-page="audio">
+        <label class="field">
+          <span data-i18n="source">Sorgente</span>
+          <div class="segmented wide" id="f-source">
+            <button data-value="mic" data-i18n="src_mic">Microfono</button>
+            <button data-value="system" data-i18n="src_sys">Audio di sistema</button>
+            <button data-value="both" data-i18n="src_both">Entrambi</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span data-i18n="input_device">Dispositivo di ingresso</span>
+          <div class="row">
+            <select id="f-input_device"></select>
+            <button class="icon-btn" id="btn-refresh-devices" title="Aggiorna"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span data-i18n="system_device">Audio di sistema (loopback)</span>
+          <select id="f-system_device"></select>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="gain">Guadagno</span> <b id="v-gain">0 dB</b></span>
+          <input type="range" id="f-gain_db" min="-12" max="24" step="1" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="vad">Rilevamento voce</span>
+          <select id="f-vad_backend">
+            <option value="auto">Auto (Silero → WebRTC → energia)</option>
+            <option value="silero">Silero VAD</option>
+            <option value="energy">Solo energia</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="vad_sens">Sensibilità VAD</span> <b id="v-vad">0.50</b></span>
+          <input type="range" id="f-vad_threshold" min="0.05" max="0.95" step="0.05" />
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="end_silence">Silenzio di fine turno</span> <b id="v-end">550 ms</b></span>
+          <input type="range" id="f-end_silence_ms" min="200" max="2000" step="50" />
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="min_speech">Parlato minimo</span> <b id="v-min">250 ms</b></span>
+          <input type="range" id="f-min_speech_ms" min="80" max="1500" step="10" />
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="max_seg">Turno massimo</span> <b id="v-max">20 s</b></span>
+          <input type="range" id="f-max_segment_s" min="5" max="28" step="1" />
+        </label>
+      </section>
+
+      <!-- MODEL -->
+      <section class="tab-page" data-page="model">
+        <label class="field">
+          <span data-i18n="asr_model">Modello di trascrizione</span>
+          <select id="f-model"></select>
+          <small data-i18n="model_hint">Il primo uso scarica il modello (75 MB – 1,6 GB). Su CPU int8, `small` è il compromesso consigliato.</small>
+        </label>
+
+        <div class="grid2">
+          <label class="field">
+            <span data-i18n="device">Dispositivo</span>
+            <select id="f-device">
+              <option value="cpu">CPU</option>
+              <option value="cuda">GPU (CUDA)</option>
+              <option value="auto">Auto</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="compute">Precisione</span>
+            <select id="f-compute_type">
+              <option value="int8">int8 (CPU)</option>
+              <option value="float16">float16 (GPU)</option>
+              <option value="int8_float16">int8_float16</option>
+              <option value="auto">Auto</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span data-i18n="language">Lingua</span>
+          <select id="f-language">
+            <option value="it">Italiano</option>
+            <option value="en">English</option>
+            <option value="auto">Auto</option>
+          </select>
+        </label>
+
+        <div class="grid2">
+          <label class="field">
+            <span><span data-i18n="threads">Thread CPU</span></span>
+            <input type="number" id="f-cpu_threads" min="1" max="64" step="1" />
+          </label>
+          <label class="field">
+            <span><span data-i18n="beam">Beam finale</span></span>
+            <input type="number" id="f-beam_final" min="1" max="5" step="1" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span><span data-i18n="partial_interval">Intervallo parziali</span> <b id="v-partial">800 ms</b></span>
+          <input type="range" id="f-partial_interval_ms" min="300" max="3000" step="50" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="hotwords">Termini di dominio (hotwords)</span>
+          <input type="text" id="f-hotwords" placeholder="es. pratica, IBAN, nome prodotto" />
+          <small data-i18n="hotwords_hint">Nomi prodotto, codici, sigle: migliorano la trascrizione senza fine-tuning.</small>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="f-filter_hallucinations" />
+          <span data-i18n="filter_hall">Filtra le frasi allucinate sul silenzio</span>
+        </label>
+      </section>
+
+      <!-- DOCUMENTI + WEB -->
+      <section class="tab-page" data-page="docs">
+        <label class="field">
+          <span data-i18n="docs_folder">Cartella documentazione</span>
+          <div class="row">
+            <input type="text" id="f-docs_folder" spellcheck="false" placeholder="docs" />
+            <button class="btn tiny" id="btn-reindex" title="Reindicizza">
+              <svg><use href="#i-refresh"/></svg><span data-i18n="reindex">Reindicizza</span>
+            </button>
+          </div>
+          <small data-i18n="docs_hint">Metti i file (PDF, Markdown, TXT, HTML) nella cartella: vengono letti solo in locale e usati come fonte primaria.</small>
+          <div class="docs-stats" id="docs-stats">—</div>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="f-docs_enabled" />
+          <span data-i18n="docs_enabled">Usa la documentazione nei suggerimenti</span>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="docs_k">Passaggi usati</span> <b id="v-docs-k">4</b></span>
+          <input type="range" id="f-docs_top_k" min="1" max="10" step="1" />
+        </label>
+
+        <div class="divider"></div>
+
+        <label class="field">
+          <span data-i18n="web_mode">Ricerca web</span>
+          <select id="f-web_search_mode">
+            <option value="fallback" data-i18n="web_fallback">Solo se i documenti non bastano</option>
+            <option value="always" data-i18n="web_always">Sempre, a ogni suggerimento</option>
+            <option value="off" data-i18n="web_off">Mai</option>
+          </select>
+          <small data-i18n="web_hint">Prima Tavily, poi Brave come fallback automatico.</small>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="web_max">Risultati web</span> <b id="v-web-max">4</b></span>
+          <input type="range" id="f-web_search_max_results" min="1" max="8" step="1" />
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="f-web_fast_answer" />
+          <span data-i18n="web_fast">Risposta immediata dai frammenti, poi verifica sulle pagine</span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="f-deep_fetch_enabled" />
+          <span data-i18n="deep_fetch">Scarica le pagine citate per confermare o correggere</span>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="deep_pages">Pagine da verificare</span> <b id="v-deep-pages">3</b></span>
+          <input type="range" id="f-deep_fetch_pages" min="1" max="5" step="1" />
+        </label>
+
+        <label class="field">
+          <span>Tavily API key</span>
+          <input type="password" id="f-tavily_api_key" autocomplete="off" placeholder="tvly-…" />
+          <small id="tavily-hint" data-i18n="tavily_hint">Salvata in data/secrets.json, mai rimandata al browser.</small>
+        </label>
+
+        <label class="field">
+          <span>Brave API key</span>
+          <input type="password" id="f-brave_api_key" autocomplete="off" placeholder="BSA…" />
+          <small id="brave-hint" data-i18n="brave_hint">Usata solo se Tavily fallisce o non ha chiave.</small>
+        </label>
+
+        <div class="test-row">
+          <button class="btn" id="btn-test-web"><svg><use href="#i-spark"/></svg><span data-i18n="test_web">Testa ricerca web</span></button>
+          <span class="test-result" id="web-test-result"></span>
+        </div>
+      </section>
+
+      <!-- LLM -->
+      <section class="tab-page" data-page="llm">
+        <div class="active-model" id="active-model-box">
+          <div>
+            <span class="muted" data-i18n="active_model">Modello attivo</span>
+            <b id="active-model-name">—</b>
+            <small id="active-model-provider"></small>
+          </div>
+          <button class="btn tiny" id="btn-goto-providers" data-i18n="manage">Gestisci</button>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span><span data-i18n="temperature">Temperatura</span> <b id="v-temp">0.3</b></span>
+            <input type="range" id="f-llm_temperature" min="0" max="1.2" step="0.05" />
+          </label>
+          <label class="field">
+            <span data-i18n="max_tokens">Max token</span>
+            <input type="number" id="f-llm_max_tokens" min="40" max="2000" step="10" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span data-i18n="trigger">Quando suggerire</span>
+          <select id="f-llm_trigger">
+            <option value="question" data-i18n="trig_q">Solo quando il cliente fa una domanda</option>
+            <option value="every" data-i18n="trig_e">A ogni turno concluso</option>
+            <option value="manual" data-i18n="trig_m">Solo su richiesta (Ctrl+Spazio)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="debounce">Attesa dopo il turno</span> <b id="v-debounce">700 ms</b></span>
+          <input type="range" id="f-llm_debounce_ms" min="0" max="4000" step="50" />
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="ctx">Righe di contesto</span> <b id="v-ctx">8</b></span>
+          <input type="range" id="f-llm_context_lines" min="2" max="40" step="1" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="sys_prompt">Prompt di sistema</span>
+          <textarea id="f-llm_system_prompt" rows="9" spellcheck="false"></textarea>
+        </label>
+
+        <div class="test-row">
+          <button class="btn" id="btn-test-llm"><svg><use href="#i-spark"/></svg><span data-i18n="test_llm">Testa connessione</span></button>
+          <span class="test-result" id="llm-test-result"></span>
+        </div>
+      </section>
+
+      <!-- PROVIDER E MODELLI -->
+      <section class="tab-page" data-page="providers">
+        <label class="field">
+          <span data-i18n="active_model">Modello attivo</span>
+          <select id="f-active_model"></select>
+          <small id="active-model-hint"></small>
+        </label>
+
+        <div class="divider"></div>
+
+        <div class="registry-head">
+          <strong data-i18n="providers">Provider</strong>
+          <span class="muted" id="registry-count"></span>
+        </div>
+        <div id="provider-list" class="registry-list"></div>
+
+        <details class="registry-form" id="provider-form-wrap">
+          <summary id="provider-form-title" data-i18n="add_provider">Aggiungi provider</summary>
+          <input type="hidden" id="rp-id" />
+          <label class="field">
+            <span data-i18n="name">Nome</span>
+            <input type="text" id="rp-label" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span data-i18n="protocol">Protocollo</span>
+            <select id="rp-protocol">
+              <option value="openai">OpenAI-compatibile</option>
+              <option value="anthropic">Anthropic-compatibile</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Base URL</span>
+            <input type="text" id="rp-base_url" spellcheck="false" placeholder="https://…/v1" />
+          </label>
+          <label class="field">
+            <span>API key</span>
+            <input type="password" id="rp-api_key" autocomplete="off" placeholder="lascia vuoto per non cambiarla" />
+            <small data-i18n="key_hint">Salvata in locale in data/secrets.json. Non viene mai rimandata al browser.</small>
+          </label>
+          <label class="field">
+            <span data-i18n="extra_headers">Header extra (JSON)</span>
+            <input type="text" id="rp-extra_headers" spellcheck="false" placeholder='{"X-Titolo": "valore"}' />
+          </label>
+          <label class="check">
+            <input type="checkbox" id="rp-needs_key" />
+            <span data-i18n="needs_key">Richiede una chiave API</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="rp-supports_reasoning_toggle" />
+            <span data-i18n="reasoning_toggle">Supporta il parametro reasoning on/off</span>
+          </label>
+          <div class="row">
+            <button class="btn primary" id="btn-save-provider" data-i18n="save_provider">Salva provider</button>
+            <button class="btn ghost" id="btn-cancel-provider" data-i18n="cancel">Annulla</button>
+          </div>
+        </details>
+
+        <div class="divider"></div>
+
+        <div class="registry-head">
+          <strong data-i18n="models">Modelli</strong>
+          <span class="muted" id="model-count"></span>
+        </div>
+        <div id="model-list" class="registry-list"></div>
+
+        <details class="registry-form" id="model-form-wrap">
+          <summary id="model-form-title" data-i18n="add_model">Aggiungi modello</summary>
+          <input type="hidden" id="rm-key" />
+          <label class="field">
+            <span data-i18n="provider">Provider</span>
+            <select id="rm-provider"></select>
+          </label>
+          <label class="field">
+            <span>ID modello</span>
+            <div class="row">
+              <input type="text" id="rm-id" list="model-id-options" spellcheck="false" placeholder="es. nvidia/nemotron-3.5-super-vl:free" />
+              <button class="btn tiny" id="btn-discover-models" data-i18n="discover">Scopri</button>
+            </div>
+            <datalist id="model-id-options"></datalist>
+            <small id="discover-hint"></small>
+          </label>
+          <label class="field">
+            <span data-i18n="label">Etichetta</span>
+            <input type="text" id="rm-label" autocomplete="off" />
+          </label>
+          <div class="grid2">
+            <label class="field">
+              <span>Reasoning</span>
+              <select id="rm-reasoning">
+                <option value="auto">auto (default del modello)</option>
+                <option value="off">off (risposta più veloce)</option>
+                <option value="on">on (ragiona prima)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Max token <small>(0 = globale)</small></span>
+              <input type="number" id="rm-max_tokens" min="0" max="200000" step="100" />
+            </label>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="rm-free" />
+            <span data-i18n="free_model">Modello gratuito</span>
+          </label>
+          <div class="row">
+            <button class="btn primary" id="btn-save-model" data-i18n="save_model">Salva modello</button>
+            <button class="btn ghost" id="btn-cancel-model" data-i18n="cancel">Annulla</button>
+          </div>
+        </details>
+      </section>
+
+      <!-- UI -->
+      <section class="tab-page" data-page="ui">
+        <label class="field">
+          <span data-i18n="ui_lang">Lingua interfaccia</span>
+          <select id="f-ui_language">
+            <option value="it">Italiano</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="accent">Colore</span>
+          <div class="accents" id="f-accent">
+            <button data-value="emerald" class="sw emerald"></button>
+            <button data-value="violet" class="sw violet"></button>
+            <button data-value="cyan" class="sw cyan"></button>
+            <button data-value="amber" class="sw amber"></button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span><span data-i18n="font_scale">Dimensione testo</span> <b id="v-font">100%</b></span>
+          <input type="range" id="f-font_scale" min="0.8" max="1.4" step="0.05" />
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="f-show_partial" />
+          <span data-i18n="show_partial">Mostra il testo parziale mentre parlo</span>
+        </label>
+
+        <div class="field">
+          <span class="muted" data-i18n="demo_box">Prova senza microfono</span>
+          <div class="row">
+            <button class="btn" data-demo="it">Demo IT</button>
+            <button class="btn" data-demo="en">Demo EN</button>
+          </div>
+          <small data-i18n="demo_box_hint">Riproduce un WAV di prova attraverso la pipeline completa (VAD → ASR → suggerimento).</small>
+        </div>
+      </section>
+    </div>
+
+    <div class="drawer-foot">
+      <button class="btn ghost" id="btn-reset-settings" data-i18n="restore">Ripristina</button>
+      <button class="btn primary" id="btn-save" data-i18n="save">Salva</button>
+    </div>
+  </aside>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

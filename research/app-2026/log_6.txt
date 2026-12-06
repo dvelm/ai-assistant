@@ -1,0 +1,29 @@
+Platform: Windows (AMD64)
+Fetching: https://vaagmodo.com/insights/scaling-live-transcription-whisper-24-streams/
+Output directory: vaagmodo.com_insights_scaling-live-transcription-whisper-24-streams
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] curl: SUCCESS - Quality: 100
+    -> Content looks good
+
+[2/?] http: SUCCESS - Quality: 100
+    -> Content looks good
+
+============================================================
+SUMMARY
+============================================================
+  curl_fetch          : OK   (quality: 100)
+  http_fetch          : OK   (quality: 100)
+  Cleaned content is much smaller than raw; retrying with minimal clean...
+
+Best content saved: vaagmodo.com_insights_scaling-live-transcription-whisper-24-streams\best_content.txt
+  Raw: 59,853 chars -> Cleaned: 15,275 chars (74% reduction)
+
+Cleaned up 3 raw file(s): vaagmodo.com_insights_scaling-live-transcription-whisper-24-streams__http.txt, vaagmodo.com_insights_scaling-live-transcription-whisper-24-streams__curl.txt, fetch_report.json
+
+============================================================
+OUTPUT
+============================================================
+  vaagmodo.com_insights_scaling-live-transcription-whisper-24-streams/best_content.txt  <- Your documentation
+RESULT_JSON: {"url": "https://vaagmodo.com/insights/scaling-live-transcription-whisper-24-streams/", "status": "ok", "quality": 100, "methods": [{"method": "curl_fetch", "success": true, "quality": 100}, {"method": "http_fetch", "success": true, "quality": 100}], "file": "vaagmodo.com_insights_scaling-live-transcription-whisper-24-streams\\best_content.txt"}

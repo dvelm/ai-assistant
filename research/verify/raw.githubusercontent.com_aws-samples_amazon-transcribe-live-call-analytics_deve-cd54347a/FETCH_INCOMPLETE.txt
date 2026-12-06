@@ -1,0 +1,34 @@
+======================================================================
+DEEP-FETCH: INCOMPLETE FETCH - content was NOT fully retrieved
+======================================================================
+URL:    https://raw.githubusercontent.com/aws-samples/amazon-transcribe-live-call-analytics/develop/LICENSE
+Reason: best quality 20 is below --min-quality 70 (partial text saved, not the full page)
+
+Methods tried:
+  [FAIL] curl_fetch             quality=0   curl failed (exit 22): 
+  [FAIL] http_fetch             quality=0   HTTP error: 404 Client Error: Not Found for url: https://raw.githubusercontent.com/aws-samples/amazon-transcribe-live-call-analytics/develop/LICENSE
+  [OK  ] chrome_mcp_fetch       quality=20  
+  [OK  ] playwright_fetch       quality=20  
+  [FAIL] gtranslate_fetch       quality=0   translate.goog returned HTTP 404
+  [FAIL] wayback_fetch          quality=0   HTTP error: 404 Client Error: NOT FOUND for url: https://web.archive.org/web/2id_/https://raw.githubusercontent.com/aws-samples/amazon-transcribe-live-call-analytics/develop/LICENSE
+  [FAIL] archive_today_fetch    quality=0   archive.md: timed out
+
+--- ACTION FOR THE AGENT, IN ORDER ---
+1. Try the documented site workarounds (SKILL.md > Known Site Workarounds):
+   legacy/mobile subdomain (old., m., i.), .rss/.atom feed, site JSON API,
+   AMP version, translate.goog proxy, --methods mcp, --methods reader.
+2. Use any OTHER method you know works for this site (your own
+   chrome-devtools MCP tools, a direct API/endpoint, a login-free view).
+3. ONLY if all of the above failed, ask the user to paste the content
+   with the message below. Never present the fetched fragment as complete.
+
+--- MESSAGE TO SEND THE USER (copy/paste) ---
+I could not fully fetch this page automatically: https://raw.githubusercontent.com/aws-samples/amazon-transcribe-live-call-analytics/develop/LICENSE
+Reason: best quality 20 is below --min-quality 70 (partial text saved, not the full page)
+Methods tried: curl_fetch, http_fetch, chrome_mcp_fetch, playwright_fetch, gtranslate_fetch, wayback_fetch, archive_today_fetch
+
+Could you please open the link, select the page content (Ctrl+A / Cmd+A),
+copy it and paste it here? If it is long, paste it in parts (1/2, 2/2, ...).
+If the page needs a login, paste the visible article text (no credentials).
+======================================================================
+Saved report: research\verify\raw.githubusercontent.com_aws-samples_amazon-transcribe-live-call-analytics_deve-cd54347a\FETCH_INCOMPLETE.txt

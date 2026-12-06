@@ -1,0 +1,29 @@
+Platform: Windows (AMD64)
+Fetching: https://github.com/KoljaB/RealtimeSTT
+Output directory: github.com_KoljaB_RealtimeSTT
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] curl: SUCCESS - Quality: 100
+    -> Bot-detection keywords present but content is substantial; likely a real page
+
+[2/?] http: SUCCESS - Quality: 100
+    -> Bot-detection keywords present but content is substantial; likely a real page
+
+============================================================
+SUMMARY
+============================================================
+  curl_fetch          : OK   (quality: 100)
+  http_fetch          : OK   (quality: 100)
+  Cleaned content is much smaller than raw; retrying with minimal clean...
+
+Best content saved: github.com_KoljaB_RealtimeSTT\best_content.txt
+  Raw: 346,131 chars -> Cleaned: 17,402 chars (95% reduction)
+
+Cleaned up 3 raw file(s): github.com_KoljaB_RealtimeSTT_http.txt, github.com_KoljaB_RealtimeSTT_curl.txt, fetch_report.json
+
+============================================================
+OUTPUT
+============================================================
+  github.com_KoljaB_RealtimeSTT/best_content.txt  <- Your documentation
+RESULT_JSON: {"url": "https://github.com/KoljaB/RealtimeSTT", "status": "ok", "quality": 100, "methods": [{"method": "curl_fetch", "success": true, "quality": 100}, {"method": "http_fetch", "success": true, "quality": 100}], "file": "github.com_KoljaB_RealtimeSTT\\best_content.txt"}

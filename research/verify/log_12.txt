@@ -1,0 +1,28 @@
+Platform: Windows (AMD64)
+Fetching: https://api.github.com/repos/aws-samples/amazon-transcribe-live-call-analytics/license
+Output directory: research\verify\api.github.com_repos_aws-samples_amazon-transcribe-live-call-analytics_license
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] curl: SUCCESS - Quality: 100
+    -> Content looks good
+
+[2/?] http: SUCCESS - Quality: 100
+    -> Content looks good
+
+============================================================
+SUMMARY
+============================================================
+  curl_fetch          : OK   (quality: 100)
+  http_fetch          : OK   (quality: 100)
+
+Best content saved: research\verify\api.github.com_repos_aws-samples_amazon-transcribe-live-call-analytics_license\best_content.txt
+  Raw: 2,042 chars -> Cleaned: 1,979 chars (3% reduction)
+
+Cleaned up 3 raw file(s): api.github.com_repos_aws-samples_amazon-transcribe-live-call-analytics_license_http.txt, api.github.com_repos_aws-samples_amazon-transcribe-live-call-analytics_license_curl.txt, fetch_report.json
+
+============================================================
+OUTPUT
+============================================================
+  research\verify\api.github.com_repos_aws-samples_amazon-transcribe-live-call-analytics_license/best_content.txt  <- Your documentation
+RESULT_JSON: {"url": "https://api.github.com/repos/aws-samples/amazon-transcribe-live-call-analytics/license", "status": "ok", "quality": 100, "methods": [{"method": "curl_fetch", "success": true, "quality": 100}, {"method": "http_fetch", "success": true, "quality": 100}], "file": "research\\verify\\api.github.com_repos_aws-samples_amazon-transcribe-live-call-analytics_license\\best_content.txt"}

@@ -1,0 +1,4 @@
+https://raw.githubusercontent.com/IBM/agent-assist/main/README.md
+https://raw.githubusercontent.com/aws-samples/amazon-transcribe-live-call-analytics/develop/LICENSE
+https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/languages
+https://www.balto.ai/faq/

@@ -1,0 +1,87 @@
+Platform: Windows (AMD64)
+Fetching: https://raw.githubusercontent.com/IBM/agent-assist/main/README.md
+Output directory: research\verify\raw.githubusercontent.com_IBM_agent-assist_main_README.md
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] curl: FAILED - Quality: 0
+    -> Empty content
+
+[2/?] http: FAILED - Quality: 0
+    -> Empty content
+
+[3/?] Trying Chrome DevTools MCP (JS rendering)...
+  Using NON-HEADLESS mode by default to bypass bot detection
+  Initializing MCP connection...
+  Navigating to https://raw.githubusercontent.com/IBM/agent-assist/main/README.md...
+  Using browser page 2.
+  Waiting for page content to load...
+  Waiting... (14 chars so far)
+  Waiting... (14 chars so far)
+  Waiting... (14 chars so far)
+  Extracting 14 chars of content...
+  Result: SUCCESS - Quality: 20
+
+[4/?] MCP failed - trying Playwright (JS rendering)...
+  Result: SUCCESS - Quality: 20
+
+[5/?] Trying Google Translate proxy (translate.goog)...
+  Result: FAILED - Quality: 0
+
+[6/?] Trying Wayback Machine (archive rescue)...
+  Result: FAILED - Quality: 0
+
+[7/?] Trying Archive.today (archive rescue)...
+  Result: FAILED - Quality: 0
+
+============================================================
+SUMMARY
+============================================================
+  curl_fetch          : FAIL (quality: 0)
+  http_fetch          : FAIL (quality: 0)
+  chrome_mcp_fetch    : OK   (quality: 20)
+  playwright_fetch    : OK   (quality: 20)
+  gtranslate_fetch    : FAIL (quality: 0)
+  wayback_fetch       : FAIL (quality: 0)
+  archive_today_fetch : FAIL (quality: 0)
+
+Best content saved: research\verify\raw.githubusercontent.com_IBM_agent-assist_main_README.md\best_content.txt
+  Raw: 14 chars -> Cleaned: 22 chars (-57% reduction)
+
+Cleaned up 6 raw file(s): raw.githubusercontent.com_IBM_agent-assist_main_README.md_mcp.txt, raw.githubusercontent.com_IBM_agent-assist_main_README.md_mcp_html.txt, raw.githubusercontent.com_IBM_agent-assist_main_README.md_playwright.html, raw.githubusercontent.com_IBM_agent-assist_main_README.md_screenshot.png, mcp_stderr.log, fetch_report.json
+RESULT_JSON: {"url": "https://raw.githubusercontent.com/IBM/agent-assist/main/README.md", "status": "partial", "quality": 20, "methods": [{"method": "curl_fetch", "success": false, "quality": 0}, {"method": "http_fetch", "success": false, "quality": 0}, {"method": "chrome_mcp_fetch", "success": true, "quality": 20}, {"method": "playwright_fetch", "success": true, "quality": 20}, {"method": "gtranslate_fetch", "success": false, "quality": 0}, {"method": "wayback_fetch", "success": false, "quality": 0}, {"method": "archive_today_fetch", "success": false, "quality": 0}], "file": "research\\verify\\raw.githubusercontent.com_IBM_agent-assist_main_README.md\\best_content.txt"}
+
+======================================================================
+DEEP-FETCH: INCOMPLETE FETCH - content was NOT fully retrieved
+======================================================================
+URL:    https://raw.githubusercontent.com/IBM/agent-assist/main/README.md
+Reason: best quality 20 is below --min-quality 70 (partial text saved, not the full page)
+
+Methods tried:
+  [FAIL] curl_fetch             quality=0   curl failed (exit 22): 
+  [FAIL] http_fetch             quality=0   HTTP error: 404 Client Error: Not Found for url: https://raw.githubusercontent.com/IBM/agent-assist/main/README.md
+  [OK  ] chrome_mcp_fetch       quality=20  
+  [OK  ] playwright_fetch       quality=20  
+  [FAIL] gtranslate_fetch       quality=0   translate.goog returned HTTP 404
+  [FAIL] wayback_fetch          quality=0   HTTP error: 429 Client Error: Too Many Requests for url: https://web.archive.org/web/2id_/https://raw.githubusercontent.com/IBM/agent-assist/main/README.md
+  [FAIL] archive_today_fetch    quality=0   archive.md: timed out
+
+--- ACTION FOR THE AGENT, IN ORDER ---
+1. Try the documented site workarounds (SKILL.md > Known Site Workarounds):
+   legacy/mobile subdomain (old., m., i.), .rss/.atom feed, site JSON API,
+   AMP version, translate.goog proxy, --methods mcp, --methods reader.
+2. Use any OTHER method you know works for this site (your own
+   chrome-devtools MCP tools, a direct API/endpoint, a login-free view).
+3. ONLY if all of the above failed, ask the user to paste the content
+   with the message below. Never present the fetched fragment as complete.
+
+--- MESSAGE TO SEND THE USER (copy/paste) ---
+I could not fully fetch this page automatically: https://raw.githubusercontent.com/IBM/agent-assist/main/README.md
+Reason: best quality 20 is below --min-quality 70 (partial text saved, not the full page)
+Methods tried: curl_fetch, http_fetch, chrome_mcp_fetch, playwright_fetch, gtranslate_fetch, wayback_fetch, archive_today_fetch
+
+Could you please open the link, select the page content (Ctrl+A / Cmd+A),
+copy it and paste it here? If it is long, paste it in parts (1/2, 2/2, ...).
+If the page needs a login, paste the visible article text (no credentials).
+======================================================================
+Saved report: research\verify\raw.githubusercontent.com_IBM_agent-assist_main_README.md\FETCH_INCOMPLETE.txt

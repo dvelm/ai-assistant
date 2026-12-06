@@ -1,0 +1,55 @@
+Platform: Windows (AMD64)
+Fetching: https://api.github.com/repos/IBM/agent-assist
+Output directory: research\verify\api.github.com_repos_IBM_agent-assist
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] curl: FAILED - Quality: 0
+    -> Empty content
+
+[2/?] http: FAILED - Quality: 0
+    -> Empty content
+
+============================================================
+SUMMARY
+============================================================
+  curl_fetch          : FAIL (quality: 0)
+  http_fetch          : FAIL (quality: 0)
+
+No content extracted successfully.
+
+Errors encountered:
+  curl_fetch: curl failed (exit 22): 
+  http_fetch: HTTP error: 404 Client Error: Not Found for url: https://api.github.com/repos/IBM/agent-assist
+  Cleaned up 1 raw file(s): fetch_report.json
+RESULT_JSON: {"url": "https://api.github.com/repos/IBM/agent-assist", "status": "failed", "quality": 0, "methods": [{"method": "curl_fetch", "success": false, "quality": 0}, {"method": "http_fetch", "success": false, "quality": 0}], "file": "research\\verify\\api.github.com_repos_IBM_agent-assist\\best_content.txt"}
+
+======================================================================
+DEEP-FETCH: INCOMPLETE FETCH - content was NOT fully retrieved
+======================================================================
+URL:    https://api.github.com/repos/IBM/agent-assist
+Reason: no method returned usable content
+
+Methods tried:
+  [FAIL] curl_fetch             quality=0   curl failed (exit 22): 
+  [FAIL] http_fetch             quality=0   HTTP error: 404 Client Error: Not Found for url: https://api.github.com/repos/IBM/agent-assist
+
+--- ACTION FOR THE AGENT, IN ORDER ---
+1. Try the documented site workarounds (SKILL.md > Known Site Workarounds):
+   legacy/mobile subdomain (old., m., i.), .rss/.atom feed, site JSON API,
+   AMP version, translate.goog proxy, --methods mcp, --methods reader.
+2. Use any OTHER method you know works for this site (your own
+   chrome-devtools MCP tools, a direct API/endpoint, a login-free view).
+3. ONLY if all of the above failed, ask the user to paste the content
+   with the message below. Never present the fetched fragment as complete.
+
+--- MESSAGE TO SEND THE USER (copy/paste) ---
+I could not fully fetch this page automatically: https://api.github.com/repos/IBM/agent-assist
+Reason: no method returned usable content
+Methods tried: curl_fetch, http_fetch
+
+Could you please open the link, select the page content (Ctrl+A / Cmd+A),
+copy it and paste it here? If it is long, paste it in parts (1/2, 2/2, ...).
+If the page needs a login, paste the visible article text (no credentials).
+======================================================================
+Saved report: research\verify\api.github.com_repos_IBM_agent-assist\FETCH_INCOMPLETE.txt

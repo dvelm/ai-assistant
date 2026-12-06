@@ -1,0 +1,2518 @@
+Skip to main content
+
+Documentation
+
+close
+
+- Get Started
+
+-
+
+Get Started with Google Cloud
+
+-
+
+Product List
+
+-
+
+Cloud Customer Care
+
+- Featured Products
+
+-
+
+Agent Platform
+
+-
+
+Apigee API Management
+
+-
+
+BigQuery
+
+-
+
+Compute Engine
+
+-
+
+Cloud CDN
+
+-
+
+Cloud Run
+
+-
+
+Cloud Storage
+
+-
+
+Cloud SQL
+
+-
+
+Gemini Enterprise
+
+-
+
+Google Kubernetes Engine
+
+-
+
+Looker
+
+- Cross-product Tools
+
+-
+
+Access and resources management
+
+-
+
+Costs and usage management
+
+-
+
+Infrastructure as code
+
+-
+
+SDK, languages, frameworks, and tools
+
+- Technology Areas
+
+-
+
+AI and ML
+
+-
+
+Application development
+
+-
+
+Application hosting
+
+-
+
+Compute
+
+-
+
+Data analytics and pipelines
+
+-
+
+Databases
+
+-
+
+Distributed, hybrid, and multicloud
+
+-
+
+Industry solutions
+
+-
+
+Migration
+
+-
+
+Networking
+
+-
+
+Observability and monitoring
+
+-
+
+Security
+
+-
+
+Storage
+
+/
+
+Console
+
+-
+English
+
+-
+Deutsch
+
+-
+Español – América Latina
+
+-
+Français
+
+-
+Indonesia
+
+-
+Italiano
+
+-
+Português – Brasil
+
+-
+עברית
+
+-
+中文 – 简体
+
+-
+中文 – 繁體
+
+-
+日本語
+
+-
+한국어
+
+Sign in
+
+-
+
+Gemini for CX
+
+-
+
+Agent Assist
+
+Start free
+
+CX Agent Studio
+
+Agent Assist
+
+CX Insights
+
+Commerce agents
+
+AI Commerce Search
+
+-
+
+Documentation
+
+-
+
+More
+
+-
+
+CX Agent Studio
+
+-
+
+Agent Assist
+
+-
+
+CX Insights
+
+-
+
+Commerce agents
+
+-
+
+AI Commerce Search
+
+-
+
+Console
+
+-
+
+Agent Assist
+
+- Introduction
+
+- Sales overview
+
+- Agent Assist console
+
+- Send feedback
+
+-
+
+Concepts
+
+- All concepts
+
+- Agent Assist basics
+
+- Agent Assist integrations
+
+- Cloud logging field definitions
+
+-
+
+Handoff a conversation
+
+- CX Agent Studio
+- Dialogflow CX
+- Dialogflow ES
+
+-
+
+Features
+
+- All features
+
+-
+
+AI Coach
+
+- Overview
+- Create and configure a generator
+- Tool integration for AI coach
+- Open API and Integration Connectors tools
+- OpenAPI tool for Datastore
+- Best practices
+
+-
+
+Build your own GenAI assist
+
+- Build your own assist
+- Build your own assist extension
+
+-
+
+Companion agent
+
+- Overview
+- Basics
+- Setup guide
+- Tools
+- Best practices
+- Multi-step workflows overview
+- Multi-step workflows setup guide
+
+-
+
+Live translation
+
+- Sequential audio translation overview
+- Sequential audio translation user guide
+
+-
+
+Knowledge assist
+
+- Generative knowledge assist
+- Proactive generative knowledge assist
+- Knowledge assist filters
+- Skip PubSub notifications for empty suggestions
+- Troubleshoot knowledge assist features
+- Best practices
+
+- Sentiment analysis
+
+- Smart Reply
+
+-
+
+Summarization
+
+- Summarization with custom sections user guide
+- Summarization with custom sections best practices
+- Automatic evaluation metrics
+- Automatic evaluation user guide
+- Automatic evaluation best practices
+
+-
+
+Supervisor assist
+
+- Overview
+- User guide: Human agents
+- User guide: Virtual agents
+
+-
+
+Transcription
+
+- Gemini Transcribe Live
+- PubSub intermediate transcription
+- Transcription with Chirp 3
+- Voice Transcription
+
+-
+
+How-to guides
+
+- All how-to guides
+
+- Enable Cloud Pub/Sub notifications
+
+- Enable CMEK
+
+- Enable real-time entity extraction
+
+-
+
+Implement Agent Assist using pre-built modules
+
+- UI modules overview
+- Implement UI modules and connectors
+- Custom events and custom UI module connectors
+- UI module events
+-
+
+UI modules
+
+- Companion agent
+- Container V1
+- Container V2
+- Knowledge assist
+- Generative knowledge assist
+- Smart reply
+- Summarization
+- Transcript
+
+-
+
+Agent desktop integration
+
+- Backend modules basics
+- Integrate backend modules with your system
+-
+
+Genesys Cloud integration
+
+- Deploy the application server
+- AudioHook voice integration
+- Configuration for chat integration
+- Test chat integration
+
+-
+
+LivePerson integration
+
+- Basics
+- Deploy the application server
+- Deploy the proxy server
+
+-
+
+Open source Salesforce integration
+
+- Overview
+- Salesforce chat integration
+- Salesforce voice integration with Twilio Flex
+- Salesforce voice integration with NiCE CXone
+
+-
+
+Salesforce integration
+
+- Required resources
+- Setup guide
+- Chat integration
+- Voice with Five9 Fusion
+- Voice with Genesys CX Cloud
+- Voice with NiCE CXone
+- Voice with Twilio Flex
+
+-
+
+Twilio integration
+
+- Twilio basics
+- Deploy Twilio Flex
+- Twilio SIPREC integration
+
+- Set up Speech-to-Text model adaptation
+
+-
+
+Streaming
+
+- Bidirectional API
+- Extended streaming
+
+- Upload conversation data
+
+-
+
+Tutorials
+
+- All tutorials
+
+- Create a conversation profile
+
+-
+
+Train an AI model
+
+- Train a smart reply model
+
+-
+
+Upload data
+
+- Overview
+- Conversation datasets
+- Knowledge bases
+
+- Use the Agent Assist simulator
+
+-
+
+Virtual Agent Assist
+
+- Overview
+- User guide
+
+-
+
+Deprecations
+
+- Article suggestion
+
+- FAQ Assist
+
+- Knowledge documents best practices
+
+-
+
+Smart Compose
+
+- Overview
+- Best practices
+- Create a Smart Compose model using the Console
+- Test Smart Compose results using the simulator
+
+- Train a custom knowledge suggestion model
+
+- Train a summarization custom model for chat
+
+-
+
+Reference
+
+- All APIs & references
+
+- API usage overview
+
+-
+
+Client libraries
+
+- Overview
+- C++
+- C#
+- Go
+- Java
+- Node.js
+- PHP
+- Python
+- Ruby
+
+-
+
+REST API
+
+- REST overview
+- V2 overview
+-
+
+V2 reference
+
+-
+
+REST Resources
+
+-
+
+projects
+
+- Overview
+- deleteAgent
+- getAgent
+- setAgent
+
+-
+
+projects.agent
+
+- Overview
+- export
+- getFulfillment
+- getValidationResult
+- import
+- restore
+- search
+- train
+- updateFulfillment
+
+-
+
+projects.agent.entityTypes
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.entityTypes.entities
+
+- Overview
+- batchCreate
+- batchDelete
+- batchUpdate
+
+-
+
+projects.agent.environments
+
+- Overview
+- create
+- delete
+- get
+- getHistory
+- list
+- patch
+
+-
+
+projects.agent.environments.intents
+
+- Overview
+- list
+
+-
+
+projects.agent.environments.users.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.agent.environments.users.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.environments.users.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.intents
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.knowledgeBases
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.knowledgeBases.documents
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+- reload
+
+-
+
+projects.agent.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.agent.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.versions
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.answerRecords
+
+- Overview
+- list
+- patch
+
+-
+
+projects.conversationDatasets
+
+- Overview
+- get
+- importConversationData
+- list
+
+-
+
+projects.conversationModels
+
+- Overview
+- create
+- delete
+- deploy
+- get
+- list
+- undeploy
+
+-
+
+projects.conversationModels.evaluations
+
+- Overview
+- get
+- list
+
+-
+
+projects.conversationProfiles
+
+- Overview
+- clearSuggestionFeatureConfig
+- create
+- delete
+- get
+- list
+- patch
+- setSuggestionFeatureConfig
+
+-
+
+projects.conversations
+
+- Overview
+- complete
+- create
+- get
+- list
+
+-
+
+projects.conversations.messages
+
+- Overview
+- list
+
+-
+
+projects.conversations.participants
+
+- Overview
+- analyzeContent
+- create
+- get
+- list
+- patch
+
+-
+
+projects.conversations.participants.suggestions
+
+- Overview
+- suggestArticles
+- suggestFaqAnswers
+- suggestKnowledgeAssist
+- suggestSmartReplies
+
+-
+
+projects.conversations.suggestions
+
+- Overview
+- generate
+- searchKnowledge
+- suggestConversationSummary
+
+-
+
+projects.generators
+
+- Overview
+- create
+- list
+
+-
+
+projects.knowledgeBases
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.knowledgeBases.documents
+
+- Overview
+- create
+- delete
+- export
+- get
+- import
+- list
+- patch
+- reload
+
+-
+
+projects.locations
+
+- Overview
+- deleteAgent
+- get
+- getAgent
+- getEncryptionSpec
+- list
+- setAgent
+
+-
+
+projects.locations.agent
+
+- Overview
+- export
+- getFulfillment
+- getValidationResult
+- import
+- restore
+- search
+- train
+- updateFulfillment
+
+-
+
+projects.locations.agent.entityTypes
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.entityTypes.entities
+
+- Overview
+- batchCreate
+- batchDelete
+- batchUpdate
+
+-
+
+projects.locations.agent.environments
+
+- Overview
+- create
+- delete
+- get
+- getHistory
+- list
+- patch
+
+-
+
+projects.locations.agent.environments.intents
+
+- Overview
+- list
+
+-
+
+projects.locations.agent.environments.users.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.locations.agent.environments.users.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.environments.users.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.intents
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.locations.agent.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.versions
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.answerRecords
+
+- Overview
+- list
+- patch
+
+-
+
+projects.locations.companionAgents
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.conversationDatasets
+
+- Overview
+- create
+- delete
+- get
+- importConversationData
+- list
+
+-
+
+projects.locations.conversationModels
+
+- Overview
+- create
+- delete
+- deploy
+- get
+- list
+- undeploy
+
+-
+
+projects.locations.conversationModels.evaluations
+
+- Overview
+- create
+- get
+- list
+
+-
+
+projects.locations.conversationProfiles
+
+- Overview
+- clearSuggestionFeatureConfig
+- create
+- delete
+- get
+- list
+- patch
+- setSuggestionFeatureConfig
+
+-
+
+projects.locations.conversations
+
+- Overview
+- complete
+- create
+- get
+- ingestContextReferences
+- list
+
+-
+
+projects.locations.conversations.messages
+
+- Overview
+- list
+
+-
+
+projects.locations.conversations.participants
+
+- Overview
+- analyzeContent
+- create
+- get
+- list
+- patch
+
+-
+
+projects.locations.conversations.participants.suggestions
+
+- Overview
+- suggestArticles
+- suggestFaqAnswers
+- suggestKnowledgeAssist
+- suggestSmartReplies
+
+-
+
+projects.locations.conversations.suggestions
+
+- Overview
+- generate
+- searchKnowledge
+- suggestConversationSummary
+
+-
+
+projects.locations.encryptionSpec
+
+- Overview
+- initialize
+
+-
+
+projects.locations.generators
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.generators.evaluations
+
+- Overview
+- create
+- delete
+- get
+- list
+
+-
+
+projects.locations.knowledgeBases
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.knowledgeBases.documents
+
+- Overview
+- create
+- delete
+- export
+- get
+- import
+- list
+- patch
+- reload
+
+-
+
+projects.locations.operations
+
+- Overview
+- cancel
+- get
+- list
+
+-
+
+projects.locations.sipTrunks
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.statelessSuggestion
+
+- Overview
+- generate
+
+-
+
+projects.locations.suggestions
+
+- Overview
+- generateStatelessSummary
+- searchKnowledge
+
+-
+
+projects.locations.tools
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.operations
+
+- Overview
+- cancel
+- get
+- list
+
+-
+
+projects.suggestions
+
+- Overview
+- generateStatelessSummary
+- searchKnowledge
+
+-
+
+Types
+
+- Agent
+- AnalyzeContentResponse
+- AnswerRecord
+- ArticleAnswer
+- AssistQueryParameters
+- AudioInput
+- BatchUpdateEntityTypesResponse
+- BatchUpdateIntentsResponse
+- CesToolSpec
+- ClearSuggestionFeatureConfigOperationMetadata
+- CompanionSuggestion
+- ConfirmationRequirement
+- ConversationEvent
+- CreateConversationDatasetOperationMetadata
+- CreateConversationModelEvaluationOperationMetadata
+- CreateConversationModelOperationMetadata
+- DatastoreResponseReason
+- DeleteConversationDatasetOperationMetadata
+- DeleteConversationModelOperationMetadata
+- DeployConversationModelOperationMetadata
+- DetectIntentResponse
+- EncryptionSpec
+- Entity
+- EntityTypeBatch
+- EnvironmentHistory
+- EventInput
+- ExportAgentResponse
+- ExportOperationMetadata
+- FaqAnswer
+- GcsDestination
+- GenerateStatelessSummaryResponse
+- GenerateSuggestionsResponse
+- GroundingMetadata
+- HumanAgentAssistantEvent
+- ImportConversationDataOperationMetadata
+- ImportConversationDataOperationResponse
+- ImportDocumentTemplate
+- ImportDocumentsResponse
+- IngestedContextReferenceDebugInfo
+- InitializeEncryptionSpecMetadata
+- InputAudioConfig
+- InputDataset
+- IntentBatch
+- IntentView
+- KnowledgeOperationMetadata
+- ListAnswerRecordsResponse
+- ListContextsResponse
+- ListConversationDatasetsResponse
+- ListConversationModelEvaluationsResponse
+- ListConversationModelsResponse
+- ListConversationProfilesResponse
+- ListConversationsResponse
+- ListDocumentsResponse
+- ListEntityTypesResponse
+- ListEnvironmentsResponse
+- ListGeneratorsResponse
+- ListIntentsResponse
+- ListKnowledgeBasesResponse
+- ListMessagesResponse
+- ListOperationsResponse
+- ListParticipantsResponse
+- ListSessionEntityTypesResponse
+- ListVersionsResponse
+- Message
+- MessageEntry
+- MessageType
+- MinimalConversation
+- OriginalDetectIntentRequest
+- OutputAudioConfig
+- ParameterOverride
+- QueryInput
+- QueryParameters
+- QueryResult
+- QuerySource
+- ResponseMessage
+- SearchAgentsResponse
+- SearchConfig
+- SearchKnowledgeResponse
+- SentimentAnalysisResult
+- ServiceLatency
+- SetSuggestionFeatureConfigOperationMetadata
+- State
+- Status
+- SuggestArticlesResponse
+- SuggestConversationSummaryResponse
+- SuggestFaqAnswersResponse
+- SuggestKnowledgeAssistResponse
+- SuggestSmartRepliesResponse
+- SuggestionInput
+- SummarySection
+- SynthesizeSpeechConfig
+- TextInput
+- ToolCallSuggestion
+- ToolsetTool
+- TriggerEvent
+- Type
+- UndeployConversationModelOperationMetadata
+- ValidationResult
+- WebhookRequest
+- WebhookResponse
+
+- V2Beta1 overview
+-
+
+V2Beta1 reference
+
+-
+
+REST Resources
+
+-
+
+projects
+
+- Overview
+- deleteAgent
+- getAgent
+- setAgent
+
+-
+
+projects.agent
+
+- Overview
+- export
+- getFulfillment
+- getValidationResult
+- import
+- restore
+- search
+- train
+- updateFulfillment
+
+-
+
+projects.agent.entityTypes
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.entityTypes.entities
+
+- Overview
+- batchCreate
+- batchDelete
+- batchUpdate
+
+-
+
+projects.agent.environments
+
+- Overview
+- create
+- delete
+- get
+- getHistory
+- list
+- patch
+
+-
+
+projects.agent.environments.intents
+
+- Overview
+- list
+
+-
+
+projects.agent.environments.users.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.agent.environments.users.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.environments.users.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.intents
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.knowledgeBases
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.knowledgeBases.documents
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+- reload
+
+-
+
+projects.agent.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.agent.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.agent.versions
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.answerRecords
+
+- Overview
+- get
+- list
+- patch
+
+-
+
+projects.conversationProfiles
+
+- Overview
+- clearSuggestionFeatureConfig
+- create
+- delete
+- get
+- list
+- patch
+- setSuggestionFeatureConfig
+
+-
+
+projects.conversations
+
+- Overview
+- complete
+- create
+- get
+- list
+
+-
+
+projects.conversations.messages
+
+- Overview
+- batchCreate
+- list
+
+-
+
+projects.conversations.participants
+
+- Overview
+- analyzeContent
+- create
+- get
+- list
+- patch
+
+-
+
+projects.conversations.participants.suggestions
+
+- Overview
+- compile
+- list
+- suggestArticles
+- suggestFaqAnswers
+- suggestKnowledgeAssist
+- suggestSmartReplies
+
+-
+
+projects.conversations.suggestions
+
+- Overview
+- generate
+- searchKnowledge
+- suggestConversationSummary
+
+-
+
+projects.generators
+
+- Overview
+- create
+- list
+
+-
+
+projects.knowledgeBases
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.knowledgeBases.documents
+
+- Overview
+- create
+- delete
+- get
+- import
+- list
+- patch
+- reload
+
+-
+
+projects.locations
+
+- Overview
+- deleteAgent
+- get
+- getAgent
+- getEncryptionSpec
+- list
+- setAgent
+
+-
+
+projects.locations.agent
+
+- Overview
+- export
+- getFulfillment
+- getValidationResult
+- import
+- restore
+- search
+- train
+- updateFulfillment
+
+-
+
+projects.locations.agent.entityTypes
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.entityTypes.entities
+
+- Overview
+- batchCreate
+- batchDelete
+- batchUpdate
+
+-
+
+projects.locations.agent.environments
+
+- Overview
+- create
+- delete
+- get
+- getHistory
+- list
+- patch
+
+-
+
+projects.locations.agent.environments.intents
+
+- Overview
+- list
+
+-
+
+projects.locations.agent.environments.users.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.locations.agent.environments.users.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.environments.users.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.intents
+
+- Overview
+- batchDelete
+- batchUpdate
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.sessions
+
+- Overview
+- deleteContexts
+- detectIntent
+
+-
+
+projects.locations.agent.sessions.contexts
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.sessions.entityTypes
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.agent.versions
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.answerRecords
+
+- Overview
+- get
+- list
+- patch
+
+-
+
+projects.locations.companionAgents
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.conversationProfiles
+
+- Overview
+- clearSuggestionFeatureConfig
+- create
+- delete
+- get
+- list
+- patch
+- setSuggestionFeatureConfig
+
+-
+
+projects.locations.conversations
+
+- Overview
+- complete
+- create
+- get
+- ingestContextReferences
+- list
+
+-
+
+projects.locations.conversations.messages
+
+- Overview
+- batchCreate
+- list
+
+-
+
+projects.locations.conversations.participants
+
+- Overview
+- analyzeContent
+- create
+- get
+- list
+- patch
+
+-
+
+projects.locations.conversations.participants.suggestions
+
+- Overview
+- suggestArticles
+- suggestFaqAnswers
+- suggestKnowledgeAssist
+- suggestSmartReplies
+
+-
+
+projects.locations.conversations.suggestions
+
+- Overview
+- generate
+- searchKnowledge
+- suggestConversationSummary
+
+-
+
+projects.locations.encryptionSpec
+
+- Overview
+- initialize
+
+-
+
+projects.locations.generators
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.generators.evaluations
+
+- Overview
+- create
+- delete
+- get
+- list
+
+-
+
+projects.locations.knowledgeBases
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.knowledgeBases.documents
+
+- Overview
+- create
+- delete
+- get
+- import
+- list
+- patch
+- reload
+
+-
+
+projects.locations.operations
+
+- Overview
+- cancel
+- get
+- list
+
+-
+
+projects.locations.phoneNumbers
+
+- Overview
+- delete
+- list
+- patch
+- undelete
+
+-
+
+projects.locations.sipTrunks
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.locations.statelessSuggestion
+
+- Overview
+- generate
+
+-
+
+projects.locations.suggestions
+
+- Overview
+- generateStatelessSummary
+- searchKnowledge
+
+-
+
+projects.locations.tools
+
+- Overview
+- create
+- delete
+- get
+- list
+- patch
+
+-
+
+projects.operations
+
+- Overview
+- cancel
+- get
+- list
+
+-
+
+projects.phoneNumbers
+
+- Overview
+- delete
+- list
+- patch
+- undelete
+
+-
+
+projects.suggestions
+
+- Overview
+- generateStatelessSummary
+- searchKnowledge
+
+-
+
+Types
+
+- Agent
+- AgentCoachingInstruction
+- AnalyzeContentResponse
+- AssistQueryParameters
+- AudioInput
+- BatchCreateMessagesResponse
+- BatchUpdateEntityTypesResponse
+- BatchUpdateIntentsResponse
+- CesToolSpec
+- ClearSuggestionFeatureConfigOperationMetadata
+- ConfirmationRequirement
+- ConversationEvent
+- CreateMessageRequest
+- DatastoreResponseReason
+- DetectIntentResponse
+- EncryptionSpec
+- Entity
+- EntityTypeBatch
+- EnvironmentHistory
+- EventInput
+- ExportAgentResponse
+- ExportOperationMetadata
+- GcsSource
+- GcsSources
+- GenerateStatelessSummaryResponse
+- GenerateSuggestionsResponse
+- GeneratorSuggestion
+- GuidanceInstruction
+- HumanAgentAssistantEvent
+- ImportDocumentTemplate
+- ImportDocumentsResponse
+- IngestedContextReferenceDebugInfo
+- InitializeEncryptionSpecMetadata
+- InputAudioConfig
+- IntentBatch
+- IntentInput
+- IntentView
+- KnowledgeOperationMetadata
+- ListAnswerRecordsResponse
+- ListContextsResponse
+- ListConversationProfilesResponse
+- ListConversationsResponse
+- ListDocumentsResponse
+- ListEntityTypesResponse
+- ListEnvironmentsResponse
+- ListGeneratorsResponse
+- ListIntentsResponse
+- ListKnowledgeBasesResponse
+- ListMessagesResponse
+- ListOperationsResponse
+- ListParticipantsResponse
+- ListPhoneNumbersResponse
+- ListSessionEntityTypesResponse
+- ListVersionsResponse
+- Message
+- MessageEntry
+- MessageType
+- MinimalConversation
+- OriginalDetectIntentRequest
+- OutputAudioConfig
+- ParameterOverride
+- Platform
+- QueryInput
+- QueryParameters
+- QuerySource
+- ResponseMessage
+- SearchAgentsResponse
+- SearchConfig
+- SearchKnowledgeResponse
+- ServiceLatency
+- SetSuggestionFeatureConfigOperationMetadata
+- State
+- Status
+- SuggestArticlesResponse
+- SuggestConversationSummaryResponse
+- SuggestFaqAnswersResponse
+- SuggestKnowledgeAssistResponse
+- SuggestSmartRepliesResponse
+- Suggestion
+- SuggestionInput
+- SummarySection
+- SynthesizeSpeechConfig
+- TextInput
+- ToolCallInfo
+- ToolsetTool
+- TriggerEvent
+- Type
+- ValidationResult
+- WebhookRequest
+- WebhookResponse
+
+-
+
+RPC API
+
+- Overview
+-
+
+google.cloud.dialogflow.cx.v3
+
+-
+
+google.cloud.dialogflow.cx.v3beta1
+
+- google.cloud.dialogflow.v2
+- google.cloud.dialogflow.v2beta1
+-
+
+google.cloud.dialogflow.v3alpha1
+
+- google.cloud.location
+- google.longrunning
+- google.rpc
+- google.type
+
+-
+
+Support
+
+- Get support
+
+- Troubleshooting API and services latency spike
+
+-
+
+Resources
+
+- Release notes
+
+- Language support
+
+- Regionalization and data residency
+
+- Pricing
+
+- Quotas
+
+- Data redaction and retention
+
+- Deprecations
+
+-
+
+Get Started
+
+-
+
+Get Started with Google Cloud
+
+-
+
+Product List
+
+-
+
+Cloud Customer Care
+
+-
+
+Featured Products
+
+-
+
+Agent Platform
+
+-
+
+Apigee API Management
+
+-
+
+BigQuery
+
+-
+
+Compute Engine
+
+-
+
+Cloud CDN
+
+-
+
+Cloud Run
+
+-
+
+Cloud Storage
+
+-
+
+Cloud SQL
+
+-
+
+Gemini Enterprise
+
+-
+
+Google Kubernetes Engine
+
+-
+
+Looker
+
+-
+
+Cross-product Tools
+
+-
+
+Access and resources management
+
+-
+
+Costs and usage management
+
+-
+
+Infrastructure as code
+
+-
+
+SDK, languages, frameworks, and tools
+
+-
+
+Technology Areas
+
+-
+
+AI and ML
+
+-
+
+Application development
+
+-
+
+Application hosting
+
+-
+
+Compute
+
+-
+
+Data analytics and pipelines
+
+-
+
+Databases
+
+-
+
+Distributed, hybrid, and multicloud
+
+-
+
+Industry solutions
+
+-
+
+Migration
+
+-
+
+Networking
+
+-
+
+Observability and monitoring
+
+-
+
+Security
+
+-
+
+Storage
+
+-
+
+Home
+
+-
+
+Documentation
+
+-
+
+AI and ML
+
+-
+
+Gemini for CX
+
+-
+
+Agent Assist
+
+Send feedback
+
+Language support
+
+Stay organized with collections
+
+Save and categorize content based on your preferences.
+
+Agent Assist supports the following languages for
+Smart reply , Transcription , Summarization with custom sections , Generative knowledge assist , FAQ Assist , Sentiment analysis , Article suggestion , Build your own generative AI assist , Companion agent and AI coach .
+
+| Language name | BCP-47 | Smart reply | Transcription | Summarization with custom sections | (Proactive) Generative knowledge assist | FAQ assist | Sentiment analysis | Article suggestion | Build your own assist | AI coach | Companion agent |
+| ----------------------- | ------ | ----------- | ------------- | ---------------------------------- | --------------------------------------- | ---------- | ------------------ | ------------------ | --------------------- | -------- | --------------- |
+| Arabic | ar | | | | | | | | | | |
+| Bengali | bn | | | | | | | | | | |
+| Bulgarian | bg | | | | | | | | | | |
+| Chinese (Simplified) | zh-cn | | | | | | | | | | |
+| Chinese (Traditional) | zh-tw | | | | | | | | | | |
+| Croatian | hr | | | | | | | | | | |
+| Czech | cs | | | | | | | | | | |
+| Danish | da | | | | | | | | | | |
+| Dutch | nl | | | | | | | | | | |
+| English (Australia) | en-AU | | | | | | | | | | |
+| English (Great Britain) | en-GB | | | | | | | | | | |
+| English (United States) | en-US | | | | | | | | | | |
+| Estonian | et | | | | | | | | | | |
+| Finnish | fi | | | | | | | | | | |
+| French (Canada) | fr-CA | | | | | | | | | | |
+| French (France) | fr-FR | | | | | | | | | | |
+| German | de | | | | | | | | | | |
+| Greek | el | | | | | | | | | | |
+| Hebrew | iw | | | | | | | | | | |
+| Hindi | hi | | | | | | | | | | |
+| Hungarian | hu | | | | | | | | | | |
+| Indonesian | id | | | | | | | | | | |
+| Italian | it | | | | | | | | | | |
+| Japanese | ja | | | | | | | | | | |
+| Korean | ko | | | | | | | | | | |
+| Latvian | lv | | | | | | | | | | |
+| Lithuanian | lt | | | | | | | | | | |
+| Norwegian | no | | | | | | | | | | |
+| Polish | pl | | | | | | | | | | |
+| Portuguese (Brazil) | pt-BR | | | | | | | | | | |
+| Portuguese (Portugal) | pt-PT | | | | | | | | | | |
+| Romanian | ro | | | | | | | | | | |
+| Russian | ru | | | | | | | | | | |
+| Serbian | sr | | | | | | | | | | |
+| Slovak | sk | | | | | | | | | | |
+| Slovenian | sl | | | | | | | | | | |
+| Spanish (Spain) | es-ES | | | | | | | | | | |
+| Spanish (United States) | es-US | | | | | | | | | | |
+| Swahili | sw | | | | | | | | | | |
+| Swedish | sv | | | | | | | | | | |
+| Thai | th | | | | | | | | | | |
+| Turkish | tr | | | | | | | | | | |
+| Ukrainian | uk | | | | | | | | | | |
+| Vietnamese | vi | | | | | | | | | | |
+
+Send feedback
+
+Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License , and code samples are licensed under the Apache 2.0 License . For details, see the Google Developers Site Policies . Java is a registered trademark of Oracle and/or its affiliates.
+
+Last updated 2026-12-03 UTC.
+
+Need to tell us more?
+
+[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-03 UTC."],[],[]]
+
+-
+
+Products and pricing
+
+-
+
+See all products
+
+-
+
+Google Cloud pricing
+
+-
+
+Google Cloud Marketplace
+
+-
+
+Contact sales
+
+-
+
+Support
+
+-
+
+Community forums
+
+-
+
+Support
+
+-
+
+Release Notes
+
+-
+
+System status
+
+-
+
+Resources
+
+-
+
+GitHub
+
+-
+
+Getting Started with Google Cloud
+
+-
+
+Code samples
+
+-
+
+Cloud Architecture Center
+
+-
+
+Training and Certification
+
+-
+
+Builders Hub
+
+-
+
+Engage
+
+-
+
+Blog
+
+-
+
+Events
+
+-
+
+X (Twitter)
+
+-
+
+Google Cloud on YouTube
+
+-
+
+Google Cloud Tech on YouTube
+
+-
+
+Android
+
+-
+
+Chrome
+
+-
+
+Firebase
+
+-
+
+Google AI
+
+-
+
+About Google
+
+-
+
+Privacy
+
+-
+
+Site terms
+
+-
+
+Google Cloud terms
+
+-
+
+Manage cookies
+
+-
+
+Our third decade of climate action: join us
+
+-
+
+Sign up for the Google Cloud newsletter
+
+Subscribe
+
+-
+English
+
+-
+Deutsch
+
+-
+Español – América Latina
+
+-
+Français
+
+-
+Indonesia
+
+-
+Italiano
+
+-
+Português – Brasil
+
+-
+עברית
+
+-
+中文 – 简体
+
+-
+中文 – 繁體
+
+-
+日本語
+
+-
+한국어

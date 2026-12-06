@@ -1,0 +1,240 @@
+Product
+
+Solutions
+Resources About
+Schedule Demo To App Toggle theme Toggle menu
+
+LIVE Dana Whitfield · Gold 00:00
+
+Matching caller · loading context
+
+00:00
+
+Ringing
+
+Codd AI Apps · Call Assistant
+
+It's listening.
+So your reps can.
+Codd Call Assistant is real-time agent assist for live calls. It hears the conversation as it happens and puts the next right thing to say on your rep's screen, grounded in this customer's actual history, your approved policies and your certified business metrics.
+
+Answer the call Request early access
+Scroll to follow one illustrative call, start to finish. Names, numbers and policies are fictional.
+
+Incoming call
+
++1 (704) 555-0192 · ringing
+
+- Caller matched Dana Whitfield · Northwind Logistics
+- Account Gold plan · customer since 2019
+- Open ticket #48213 · billing
+- Last call Summary from 12 days ago
+- Account health Active usage ↓ 18% (certified metric)
+
+Ready before the rep says hello.
+
+00:07
+
+Customer
+
+Customer
+“I was charged twice for my renewal. Again. ”
+
+● Billing dispute Call Assistant
+▍ I can see both charges from March 3. I'll reverse the duplicate right now. You'll see it back on your card in 3 to 5 business days.
+
+Billing history Refund policy §2.1 Within policy
+
+The answer is ready when the customer stops talking.
+
+Call Assistant transcribes both sides of the call as it happens. When the customer finishes a thought, it pulls what matters (their charges, the open ticket, the refund policy) and drafts one to three short sentences the rep can say out loud.
+No searching three tabs while the customer waits. Our design target is under two seconds from the end of the customer's sentence to the first words of the suggestion.
+
+00:52
+
+Customer
+
+Customer
+“Honestly, I'm starting to look at other options.”
+
+● Cancellation risk Call Assistant
+▍ Her team's active usage is down 18% since the plan change in January. Ask what changed for her team before offering anything.
+
+Active usage · certified metric Retention playbook v4 Certified metric
+
+Not a help article. Your numbers.
+
+Most agent-assist tools retrieve a knowledge-base article. Call Assistant also reads this customer's real numbers, from the same governed semantic layer Codd AI uses for analytics, so a rep and a dashboard are working from the same definition.
+So when it says “usage is down,” usage means exactly what your business has certified it means, not whatever a model guessed from a column name.
+Read how a contextual semantic layer works in The CDO's Guide
+
+01:40
+
+Customer
+
+Customer
+“Okay, the card ends in ”
+
+● Transcription paused Call Assistant
+▍ Payment step detected. Transcription is paused: card details are not captured, stored or sent to the model while payment is taken.
+
+Payment pause PII redaction
+
+Some things it should never hear.
+
+- Transcription pauses while card details are read out, so they don't reach a transcript or a model.
+- Personal details are redacted before anything is sent to the model, and transcripts follow your retention rules.
+- Designed to follow your call-disclosure and recording-consent configuration, which varies by jurisdiction.
+
+02:18
+
+Rep
+
+Rep
+“Let me see what I can do on price for you.”
+
+● Policy check Call Assistant
+▍ Credits over one month need manager approval. You can offer the loyalty rate now: 12% off for 12 months, no approval needed.
+
+Credit policy §4 Loyalty rate · approved offer Approved alternative
+
+It won't make promises you can't keep.
+
+Call Assistant only suggests refunds, discounts and deadlines that exist in your approved policies and offers, and every suggestion shows where it came from.
+Reps rate each suggestion with a thumbs up or down. That feedback, and whether they actually used it, keeps tuning what Call Assistant says and when it speaks up.
+
+03:24
+
+Call ended
+
+The call ends.
+The memory doesn't.
+Before the rep picks up the next call, Call Assistant writes a summary back to your CRM. It becomes part of the history the next rep sees the moment Dana calls again.
+
+Call summary 03:24 · Saved to CRM
+▍ Duplicate renewal charge from March 3 reversed (3 to 5 business days). Customer mentioned looking at alternatives after a drop in team usage since the January plan change. Offered loyalty rate (12% off for 12 months); accepted. Follow-up: usage check-in scheduled for 30 days.
+
+Ticket #48213 closed Retention risk: flagged Follow-up task created
+
+Replay the call
+
+Everything you just watched, feature by feature.
+Each feature is tagged with the moment it showed up. Tap a timestamp to jump back to it.
+
+00:00
+
+Context before hello
+Matches the caller and loads their account, open tickets and last call summary while the phone is still ringing.
+
+00:07
+
+Live two-sided transcript
+Transcribes the customer and the rep separately as they speak, tuned to your product names and jargon.
+
+00:07
+
+Speaks up at the right moment
+Suggests when the customer finishes a thought or a key moment comes up, not on every word, so reps aren’t distracted.
+
+00:07
+
+Next best thing to say
+One to three short sentences the rep can say out loud, plus the next action to take, streamed onto the screen.
+
+00:52
+
+Moment detection
+Flags questions, objections, cancellation risk and compliance moments as they happen in the conversation.
+
+00:52
+
+Grounded in certified metrics
+Uses governed metrics from the Codd semantic layer, so “usage” or “revenue” means what your business certified.
+
+00:07
+
+Your playbooks, with sources
+Draws on approved policies, scripts and objection guides, and shows the source behind every suggestion.
+
+01:40
+
+Payment pause and redaction
+Pauses transcription while card details are taken and redacts personal details before anything reaches the model.
+
+02:18
+
+Policy guardrails
+Only suggests refunds, credits and offers that exist in your approved policies, and points to the approved alternative.
+
+02:18
+
+Rep feedback loop
+Reps rate suggestions with a thumbs up or down. Their feedback tunes what Call Assistant says and when.
+
+03:24
+
+Automatic call summary
+Writes a summary, outcome and follow-ups back to your CRM, ready for the next rep who takes the call.
+
+00:00
+
+Side panel next to the call
+Suggestions, live transcript and key customer facts in one panel beside the call, in the tools your reps already use.
+
+Where it sits
+
+Your phone system
+Streams live call audio from RingCentral (RingCX Call Streaming or RingEX Supervise), with each side of the call kept separate.
+
+Your data and knowledge
+Customer history and open tickets from your CRM, approved policies, scripts and objection guides, and certified metrics from Codd's governed semantic layer.
+
+→
+
+Call Assistant
+Transcribes the call, decides when to speak up, and drafts suggestions grounded in your data, knowledge and policies.
+
+→
+
+Your rep and your CRM
+Suggestions appear in a side panel next to the call. Summaries are written back to the customer record.
+
+Incoming
+
+The next call is
+already ringing.
+Call Assistant is one of the new Codd AI Apps. We're opening early access to a small group of sales, support and contact-center teams on RingCentral. Bring your CRM and the policies you already have; Codd supplies the semantic layer.
+Request early access
+
+Empowering businesses with intelligent, context-aware analytics.
+
+Proud member of
+
+Proud sponsor of
+
+Quick Links
+
+- Platform
+- About
+- Resources
+- Blog
+- Compare
+- Glossary
+- FAQ
+- Terms of Service
+- Privacy Policy
+
+Contact
+Send us a message
+
+Our Locations
+
+525 North Tryon Street, Suite 1600
+Charlotte, NC 28202
+USA
+
+Follow Us
+
+X (formerly Twitter) LinkedIn
+
+© 2026 Codd AI , All rights reserved.

@@ -1,0 +1,9 @@
+https://raw.githubusercontent.com/rb5015/ConvoSeer/main/README.md
+https://raw.githubusercontent.com/talberthoule/backchannel/master/README.md
+https://raw.githubusercontent.com/collabora/WhisperLive/main/README.md
+https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/main/README.md
+https://raw.githubusercontent.com/hwdsl2/scribecrate/main/README.md
+https://raw.githubusercontent.com/afeef/zabt-ai/main/README.md
+https://raw.githubusercontent.com/eatusc-personal/hap-voice/main/README.md
+https://raw.githubusercontent.com/KoljaB/RealtimeSTT/master/README.md
+https://raw.githubusercontent.com/aws-samples/amazon-transcribe-live-call-analytics/develop/README.md

@@ -1,0 +1,29 @@
+Platform: Windows (AMD64)
+Fetching: https://www.ibm.com/new/announcements/introducing-agent-assist-in-watsonx-orchestrate-to-transform-contact-center-performance
+Output directory: research\verify\www.ibm.com_new_announcements_introducing-agent-assist-in-watsonx-orchestrate-to-bfb842e9
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] http: SUCCESS - Quality: 100
+    -> Content looks good
+
+[2/?] curl: SUCCESS - Quality: 100
+    -> Content looks good
+
+============================================================
+SUMMARY
+============================================================
+  http_fetch          : OK   (quality: 100)
+  curl_fetch          : OK   (quality: 100)
+  Cleaned content is much smaller than raw; retrying with minimal clean...
+
+Best content saved: research\verify\www.ibm.com_new_announcements_introducing-agent-assist-in-watsonx-orchestrate-to-bfb842e9\best_content.txt
+  Raw: 105,186 chars -> Cleaned: 4,847 chars (95% reduction)
+
+Cleaned up 3 raw file(s): www.ibm.com_new_announcements_introducing-agent-assist-in-watsonx-orchestrate-to-transform-contact-c_http.txt, www.ibm.com_new_announcements_introducing-agent-assist-in-watsonx-orchestrate-to-transform-contact-c_curl.txt, fetch_report.json
+
+============================================================
+OUTPUT
+============================================================
+  research\verify\www.ibm.com_new_announcements_introducing-agent-assist-in-watsonx-orchestrate-to-bfb842e9/best_content.txt  <- Your documentation
+RESULT_JSON: {"url": "https://www.ibm.com/new/announcements/introducing-agent-assist-in-watsonx-orchestrate-to-transform-contact-center-performance", "status": "ok", "quality": 100, "methods": [{"method": "http_fetch", "success": true, "quality": 100}, {"method": "curl_fetch", "success": true, "quality": 100}], "file": "research\\verify\\www.ibm.com_new_announcements_introducing-agent-assist-in-watsonx-orchestrate-to-bfb842e9\\best_content.txt"}

@@ -1,0 +1,491 @@
+Skip to content
+
+faster-whisper's Batched Pipeline, Measured: Speed, Word Error Rate and Timestamps on a CPU
+
+2026-11-19
+27 min read
+Last reviewed: 2026-11-19
+
+faster-whisper, whisper, speech-to-text, benchmark, ai, homelab, sysadmin
+
+Share
+f
+X
+in
+
+r/
+Y
+
+Advertisement
+
+Contents
+
+- The short answer
+
+- Do you actually need the batched pipeline?
+
+- What the batched pipeline changes, from the source
+
+- What the project’s own numbers say
+
+- Test setup
+
+- The PyAV 19 break you will hit first
+
+- Results: speed
+
+- Results: memory
+
+- Results: word error rate
+
+- Results: noisy audio
+
+- Results: timestamps
+
+- Results: segment length, the one that breaks subtitles
+
+- Silence and invented text
+
+- Picking batch_size and threads on a CPU
+
+- A configuration to start from
+
+- How to rerun this on your own audio
+
+- Symptoms and causes
+
+- What I did not test
+
+- TL;DR
+
+- Related
+
+faster-whisper ships two ways to transcribe a file. WhisperModel.transcribe() walks the audio in 30-second windows, one after another, feeding each window the text of the previous one. BatchedInferencePipeline.transcribe() cuts the audio into speech chunks with a voice activity detector, then decodes several chunks at once as a batch. The project’s README advertises the batched path as a drop-in replacement, and its GPU benchmark shows a 13-minute file dropping from 1m03s to 17s. That is a big enough number that people switch without asking what else changed.
+
+Quite a lot changed, it turns out, and most of it is in the defaults rather than the batching. This guide reads what the batched path does differently in the faster-whisper 1.2.1 source, then measures it: speed, peak memory, word error rate, word timestamp drift and segment length, on clean and noisy long-form audio, on a small CPU box of the kind most homelabs actually run Whisper on. It also covers a dependency break that stopped every run cold on a fresh install in November 2026, before a single word got transcribed.
+
+The short answer
+
+On a 2-vCPU VM with int8 models, batching bought 1.5x to 1.6x throughput for base and 1.4x for small (at batch_size=2 , because small at 4 was OOM-killed in 2 GB). That is short of the 2x the README shows for small on a 12700K with 8 threads, and nowhere near its GPU numbers. Batching cost roughly 1.5x to 2x the RAM for base . Pooled word error rate on clean read speech went from 4.04% to 4.54% for base and from 2.75% to 4.32% for small . Most of small ’s penalty was one 18-word sentence that the batched run simply did not output. Word timestamps drifted a little (median first-word error 0.10 to 0.16 s sequential vs 0.13 to 0.37 s batched). The change most likely to bite you first is not accuracy: with default settings the batched pipeline returns one segment per ~30 s chunk. Anything that consumes segment.start and segment.end (subtitles, search hits, “jump to this line”) then gets 25 to 47 second segments instead of 2 to 10 second ones.
+
+My default: batch for bulk transcription where you keep the text, stay sequential (with VAD) for subtitles and anything timestamp-driven , and if you batch, pass word_timestamps=True and rebuild your own short segments from the words.
+
+Do you actually need the batched pipeline?
+
+Be honest about the bottleneck before changing code paths.
+
+- If you transcribe a few voice memos or meetings a day , the sequential path on base or small already runs several times faster than real time on a modest CPU. Saving 10 to 30 seconds on a 4-minute file (what batching saved here) is not worth the segment and memory changes below.
+
+- If you have a backlog (a podcast archive, a family video library, the subtitle backlog from whisper batch subtitles for a whole Jellyfin library ), throughput matters and batching is worth testing, ideally on a GPU, where the gap is largest.
+
+- If the box is memory-tight (a 2 GB VM, a Pi, a container capped by a cgroup limit), the batched path’s extra RAM is the deciding factor, not speed. Measure peak RSS first.
+
+- If you run Whisper behind something else (Wyoming for Home Assistant, Bazarr, an OpenAI-compatible server), check which path that server uses before tuning anything; you may not control it. The Wyoming voice walkthrough and the whisper.cpp server guide cover those layers.
+
+What the batched pipeline changes, from the source
+
+The batched path is not “the same decode, several at a time”. Reading faster_whisper/transcribe.py in 1.2.1, these are the differences that matter, with the defaults as shipped:
+
+| Behaviour | WhisperModel.transcribe() | BatchedInferencePipeline.transcribe() |
+| ------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| vad_filter default | False | True (and required: without VAD or clip_timestamps , audio over 30 s raises RuntimeError ) |
+| How audio is split | sliding 30 s windows that follow the model’s own timestamps | Silero VAD speech regions, min_silence_duration_ms=160 , max_speech_duration_s=30 , packed into chunks of up to 30 s |
+| without_timestamps default | False | True |
+| condition_on_previous_text | honoured (default True ) | forced to False , whatever you pass |
+| Temperature fallback | tries 0.0, 0.2, … 1.0 when a window fails the compression or log-prob checks | only the first temperature in your list is used |
+| hallucination_silence_threshold | honoured | forced to None |
+| batch_size | n/a | default 8 |
+Three of these deserve a sentence each.
+
+No previous-text conditioning. Each chunk is decoded independently. This is the main reason batching is possible at all (chunk 5 cannot wait for chunk 4’s text), and it is also, on paper, a quality trade in both directions: conditioning helps with consistent spelling of names across a long file and hurts when one bad window poisons the next. The repetition and hallucination guide measured the poisoning side; the batched path cannot loop across chunks, but it also cannot carry context.
+
+No temperature fallback. Sequential mode retries a window at higher temperature when the output looks like a loop or is low-confidence. Batched mode decodes once at the first temperature in the list (0.0 by default) and moves on. On clean speech that rarely matters. On hard audio, it removes a safety net.
+
+One segment per chunk. With without_timestamps=True , the model never emits its timestamp tokens, so each 30 s chunk becomes one Segment . The segment start and end come from the VAD chunk boundaries. This is the change that silently breaks subtitle pipelines.
+
+What the project’s own numbers say
+
+Published numbers, all measured by the project, not by me:
+
+- The README’s CPU table ( small , 13 minutes of audio, Intel Core i7-12700K, 8 threads): int8 sequential 1m42s and 1477 MB RAM; int8 batch_size=8 51s and 3608 MB. That is 2x faster for 2.4x the memory. fp32 went from 2m37s to 1m06s (2.4x) and 2257 MB to 4230 MB.
+
+- The README’s GPU table ( large-v2 , RTX 3070 Ti 8 GB): fp16 sequential 1m03s, batched 17s (3.7x), VRAM 4525 MB to 6090 MB.
+
+- The pull request that added batching ( SYSTRAN/faster-whisper#856 , merged July 2024) reported, for medium on a YouTube-Commons subset: sequential 5.6x real time on CPU and WER 14.6; batched 14.6x and WER 13.1. On an internal 84-minute set: WER 6.1 sequential vs 6.5 batched.
+
+So the project’s position is “faster, with WER about the same, sometimes better”. The README’s CPU run used 8 threads and the PR’s used medium ; neither matches a 2-core box running base or small . What follows checks that on a small box, and adds the two things the published tables don’t report: timestamps and segment length.
+
+Test setup
+
+- Host: a throwaway Debian 13 KVM guest, 2 vCPU on an Intel Core i7-10700 host (AVX2), 2 GB RAM, no swap. Python 3.13.5.
+
+- Software: faster-whisper 1.2.1, ctranslate2 4.9.0, onnxruntime 1.32.0 (Silero VAD), tokenizers 0.23.3, jiwer 4.0.0 for scoring, and PyAV pinned to 18.1.0 (see the next section).
+
+- Models: base and small (multilingual, downloaded by faster-whisper), compute_type="int8" , cpu_threads=2 , language="en" , beam size 5 (the default in both paths).
+
+- Audio: LibriSpeech test-clean . Three speaker-chapters were stitched into long-form files of about 241 s each (723 s total, 1,783 reference words), every utterance separated by 0.6 s of silence. Two of the three files also got a 15 s stretch of very quiet noise in the middle, to see whether either path invents words in a gap. A second set mixed white noise into all three files at 5 dB SNR.
+
+- Modes: seq (sequential, defaults, no VAD), seqvad (sequential with vad_filter=True , so the VAD is the same on both sides), batch at batch_size=4 and 8 (for small , 2 and 1 after 4 ran out of memory). Each run is a fresh Python process so peak RSS ( ru_maxrss ) is per configuration. Timed runs include word timestamps unless noted; two extra base runs on file A turned them off to see the default segment output. One run per configuration per file.
+
+Scoring: lowercase, strip punctuation, split hyphens, then word error rate with jiwer against the LibriSpeech transcript. For timing, the hypothesis words are aligned to the reference; for each utterance whose first word matched, I took the absolute difference between that word’s start time and the known utterance start in the stitched file (and the same for the last word and utterance end). LibriSpeech utterances carry a little leading and trailing silence, so the absolute numbers include that offset, and the end error in particular sits around 0.5 s for every mode. Compare modes against each other, not against zero.
+
+Twelve minutes of read audiobook speech per condition is a small set. A difference of a handful of words on one file is the size of noise; see benchmark statistics: when a difference is actually real for why I report per-file numbers and not just a pooled percentage. And this is a VM, so steal time is possible; benchmarking inside VMs covers that caveat.
+
+The PyAV 19 break you will hit first
+
+On a fresh pip install faster-whisper in November 2026, pip resolved av 19.0.2 (faster-whisper 1.2.1 only requires av>=11 ). Every transcription, sequential or batched, then failed while decoding the file:
+
+```
+File ".../faster_whisper/audio.py", line 46, in decode_audio
+with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+
+```
+
+PyAV 19.0.2 rejects the metadata_errors keyword that faster-whisper 1.2.1 passes. Pinning an older PyAV fixed it; I checked 18.1.0 and 17.1.0, both decoded the test file:
+
+```
+pip install 'faster-whisper==1.2.1' 'av==18.1.0'
+
+```
+
+Two ways around it if you cannot pin: decode the audio yourself (soundfile, ffmpeg into a 16 kHz mono float32 numpy array) and pass the array instead of a path, which skips decode_audio entirely; or wait for a faster-whisper release that drops the argument (I did not check the project’s main branch). Either way, pin the whole environment. A transcription service that worked yesterday and fails on a rebuild today is a classic way these setups break, and the pinned-tags update routine applies just as much to a Python venv as to a container. While you are in that venv, check it for malicious .pth files ; AI tooling pulls in a lot of packages.
+
+Results: speed
+
+Per-file wall time for transcription (model load excluded), word timestamps on, base :
+
+| File | seq | seqvad | batch 4 | batch 8 |
+| --------- | ------------- | ------------- | -------------- | -------------- |
+| A (241 s) | 32.8 s (7.3x) | 35.2 s (6.8x) | 20.0 s (12.0x) | 20.8 s (11.6x) |
+| B (241 s) | 30.2 s (8.0x) | 32.0 s (7.5x) | 20.0 s (12.1x) | 20.6 s (11.7x) |
+| C (242 s) | 28.8 s (8.4x) | 30.7 s (7.9x) | 21.4 s (11.3x) | 14.7 s (16.4x) |
+| All 723 s | 91.8 s (7.9x) | 97.9 s (7.4x) | 61.4 s (11.8x) | 56.1 s (12.9x) |
+And small . The planned batch 4 and 8 runs did not happen: the first one, small at batch_size=4 , was killed by the kernel OOM killer at 1.85 GB of anonymous memory on this 2 GB VM, so the comparison uses batch_size=2 (and one batch_size=1 run on file A):
+
+| File | seq | seqvad | batch 1 | batch 2 |
+| --------- | -------------- | ------------- | ------------- | -------------- |
+| A (241 s) | 93.7 s (2.6x) | 96.8 s (2.5x) | 69.0 s (3.5x) | 63.7 s (3.8x) |
+| B (241 s) | 89.8 s (2.7x) | not run | not run | 73.0 s (3.3x) |
+| C (242 s) | 90.8 s (2.7x) | not run | not run | 57.5 s (4.2x) |
+| All 723 s | 274.3 s (2.6x) | | | 194.2 s (3.7x) |
+Read across the rows:
+
+- Batching gave 1.5x (batch 4) to 1.6x (batch 8) on base , and 1.4x (batch 2) on small , with two threads. The 16.4x on file C at batch 8 is an outlier against batch 4 on the same file and against batch 8 on the other two; I would not plan around it. Per-file batched times also wandered more than sequential ones (57.5 to 73.0 s for small ), so treat single runs as rough.
+
+- batch_size=1 was still faster than sequential for small on file A (69.0 s vs 93.7 s) and produced exactly the same words as batch_size=2 . So a good part of the CPU speedup here does not come from batching at all; it comes from whatever else the batched path does differently (VAD chunking, no context, a single decode attempt per chunk). I did not isolate which of those is responsible.
+
+- batch 4 vs batch 8 made little difference on two cores. My reading is that two threads run out of parallel work to absorb before the batch fills, so the larger batch mostly cost memory here. On a GPU, or a CPU with 8 or more threads, the curve is different (the README’s CPU numbers were with 8 threads).
+
+- VAD costs a little in sequential mode (about 6%): the Silero model runs over the whole file first. It is the fair comparison for batching, since the batched path always runs it.
+
+- Word timestamps were nearly free on base : file A took 32.6 s sequential and 19.7 s at batch 8 without them, against 32.8 s and 20.8 s with them.
+
+Results: memory
+
+Peak RSS per process, model load included:
+
+| Mode | base | small |
+| ------- | --------------- | ------------------------------------------------------- |
+| seq | 524 to 687 MB | 1333 to 1441 MB |
+| seqvad | 669 to 754 MB | 1372 MB (file A) |
+| batch 1 | not run | 1265 MB (file A) |
+| batch 2 | not run | 1468 to 1567 MB |
+| batch 4 | 998 to 1014 MB | OOM-killed (1.85 GB anon RSS at kill, 2 GB VM, no swap) |
+| batch 8 | 1298 to 1313 MB | not attempted |
+For base , batch 4 needed about 1.5x the sequential RSS and batch 8 about 2x. For small , each step up in batch size added memory fast enough that batch 4 did not fit in a 2 GB guest that holds a 1.4 GB sequential run comfortably. The README’s CPU table shows the same shape at a larger scale ( small int8: 1477 MB sequential, 3608 MB at batch 8). I have not traced exactly which buffers grow; the batch’s audio features and encoder outputs are the obvious candidates, but that is an inference, not something I measured.
+
+The OOM kill had a second effect worth knowing. The test chain ran as a systemd-run transient unit, and when the kernel killed one Python child, systemd’s default OOMPolicy=stop stopped the entire unit, so every queued run after it was lost too:
+
+```
+fwbench3.service: A process of this unit has been killed by the OOM killer.
+fwbench3.service: Killing process 8728 (python) with signal SIGKILL.
+fwbench3.service: Failed with result 'oom-kill'.
+
+```
+
+Rerunning the remaining jobs with -p OOMPolicy=continue let a failed job fail alone. If you run a transcription queue as a systemd service, set that, and set MemoryMax= so the kill lands on the transcriber rather than on whatever else the box runs. ( cgroup v2 and systemd slices covers MemoryMax= ; the Immich ML container guide is the same problem in a different app).
+
+Results: word error rate
+
+Clean audio, word errors (substitutions + deletions + insertions) and WER per file:
+
+| Model, file (ref words) | seq | seqvad | batch 4 | batch 8 |
+| ----------------------- | ---------- | ---------- | ---------- | ---------- |
+| base, A (670) | 23 (3.43%) | 23 (3.43%) | 23 (3.43%) | 23 (3.43%) |
+| base, B (564) | 16 (2.84%) | 16 (2.84%) | 17 (3.01%) | 17 (3.01%) |
+| base, C (549) | 33 (6.01%) | 38 (6.92%) | 41 (7.47%) | 41 (7.47%) |
+| base, pooled (1,783) | 72 (4.04%) | 77 (4.32%) | 81 (4.54%) | 81 (4.54%) |
+For small the batched column is batch_size=2 (and batch_size=1 on file A gave the identical 38 errors):
+
+| Model, file (ref words) | seq | seqvad | batch 2 |
+| ----------------------- | ---------- | ---------- | ---------- |
+| small, A (670) | 16 (2.39%) | 16 (2.39%) | 38 (5.67%) |
+| small, B (564) | 11 (1.95%) | not run | 16 (2.84%) |
+| small, C (549) | 22 (4.01%) | not run | 23 (4.19%) |
+| small, pooled (1,783) | 49 (2.75%) | | 77 (4.32%) |
+What this shows, and what it does not:
+
+- Batch size did not change the words. batch 4 and batch 8 matched on every base file, and batch 1 and batch 2 matched on small file A. Batch size is a throughput and memory knob; the output depends on how the audio was chunked, not how many chunks ran together.
+
+- The big small number is one lost sentence. On file A, the batched run had 18 deletions against 1 sequential, and all 18 were one utterance in a row (“halloa what’s this holmes held it out on his open palm in the glare of the electric light”, starting at 216.0 s). The batched output’s seventh segment ended at 218.7 s and the eighth started at 225.9 s; the sentence in between is simply not in the transcript. Same at batch size 1. Sequential mode, with and without VAD, transcribed it. I can’t tell you from these runs why that chunk’s decode stopped early; the absence of a temperature fallback is a plausible reason, since sequential mode retries a window that looks bad, but I did not prove it.
+
+- On base file C, most of the batched penalty is already there with VAD alone (33 errors seq, 38 seqvad, 41 batched). Splitting at VAD boundaries costs a few words on that speaker; dropping context costs a few more. On files A and B the base differences are zero and one word.
+
+- This does not contradict the PR’s “WER about the same” in general , and it does not confirm “batched is better” either. Without the dropped sentence, small batched would have been within a few words of sequential. But a transcript that silently loses a whole sentence is a different kind of error from a misheard word: nothing in the output tells you it happened. Check transcripts for long gaps between consecutive words if completeness matters:
+
+```
+def word_gaps(segments, min_gap_s=4.0):
+"""List suspicious holes between consecutive words (needs word_timestamps=True)."""
+words = [w for s in segments for w in s.words]
+return [(a.end, b.start) for a, b in zip(words, words[1:])
+if b.start - a.end > min_gap_s]
+
+```
+
+On file A’s batched small output, the segments either side of the missing sentence end at 218.7 s and start at 225.9 s, a 7.2 s hole, so a 4 s threshold would catch it; it would also flag the deliberate 15 s gap, which is the point: a flag means “listen to this span”, not “something is lost”. I did not run this function against the saved outputs, only reasoned from the segment times, so tune min_gap_s on your own material. Re-running only the flagged spans through the sequential path is cheap.
+Advertisement
+
+Results: noisy audio
+
+With white noise mixed in at 5 dB SNR, the decoder has to work harder, and this is where losing temperature fallback and context should show if it is going to. base , sequential vs batch 4:
+
+| File | seq errors (WER) | seq del | batch 4 errors (WER) | batch 4 del |
+| -------------- | ---------------- | ------- | -------------------- | ----------- |
+| A + noise | 43 (6.42%) | 6 | 45 (6.72%) | 4 |
+| B + noise | 73 (12.94%) | 10 | 98 (17.38%) | 47 |
+| C + noise | 122 (22.22%) | 18 | 111 (20.22%) | 15 |
+| Pooled (1,783) | 238 (13.35%) | 34 | 254 (14.25%) | 66 |
+Speed held up under noise: 93.1 s total sequential, 66.8 s batched, 1.4x.
+
+The pooled number moved by less than a point, and the batched run was actually better on file C (fewer insertions: 9 against 19). The story is again in the deletions. On file B, the batched run dropped 37 words in two runs from the utterances starting at 158.3 s (“he could secure an engine of smoother running and more exactly governed…” and “realized that he would find it almost impossible to give a steady light mister edison”), inside the chunk spanning 142.1 to 172.9 s. Sequential mode had no deletion run of three or more words anywhere on that file. Twice now, on different files, models and conditions, the failure mode of the batched path was not more misheard words but a missing stretch of text.
+
+small was not run on the noisy set; with the clean-set times it would have pushed the test past its time budget.
+
+Results: timestamps
+
+Median absolute error between the hypothesis word time and the known utterance boundary (first word vs utterance start, last word vs utterance end), base , word timestamps on:
+
+| File | seq start | batch start | seq end | batch end |
+| ---- | --------- | ----------- | ------- | --------- |
+| A | 0.155 s | 0.180 s | 0.48 s | 0.49 s |
+| B | 0.117 s | 0.270 s | 0.48 s | 0.48 s |
+| C | 0.155 s | 0.325 s | 0.545 s | 0.585 s |
+The 90th-percentile start errors moved the same way (0.29/0.31/0.42 s sequential, 0.37/0.39/0.49 s batched). The end error is dominated by LibriSpeech’s trailing silence and barely moves. The start times are worse in batched mode by 25 to 170 ms at the median. For search (“play from this word”) that is invisible. For karaoke-style word highlighting, or for cutting audio at word boundaries, it is noticeable but not a reason to change mode on its own. If you need tight word timing, a forced aligner is the right tool anyway; WhisperX and pyannote does that step.
+
+small showed the same direction, a little wider: median start error 0.100, 0.123 and 0.135 s sequential against 0.130, 0.285 and 0.365 s at batch 2. End errors stayed between 0.50 and 0.58 s in both modes.
+
+Results: segment length, the one that breaks subtitles
+
+This is the difference that shows up in production first. Segments returned per file, with median and longest segment duration, base :
+
+| File | seq segments (median, max) | batch segments (median, max) |
+| ---- | -------------------------- | ---------------------------- |
+| A | 58 (3.0 s, 5.5 s) | 8 (28.5 s, 47.0 s) |
+| B | 36 (6.4 s, 9.1 s) | 9 (26.1 s, 29.0 s) |
+| C | 45 (4.5 s, 9.7 s) | 8 (31.0 s, 42.9 s) |
+small gave the same shape: 78, 53 and 57 sequential segments (median 2.2 to 4.6 s, longest 6.8 s) against 8, 9 and 8 batched (median 26.1 to 31.0 s, longest 47.2 s).
+
+Two things to notice.
+
+Segments over 30 seconds exist. On files A and C, one batched segment ran 47.0 s and 42.9 s. Both span the 15 s quiet gap. My reading of the source is that the VAD drops the gap from the audio that is decoded, collect_chunks packs the speech on either side into one chunk of up to 30 s, and the segment’s start and end are mapped back to the original timeline, so the segment covers the gap. On file A it ran from 122.8 s to 169.8 s, with the gap at 150 to 165 s. The sequential modes never produced a segment that spanned the gap.
+
+This is with word timestamps on. With them off (the batched default), file A gave 8 segments, median 29.3 s, max 47.8 s, and no word list to rebuild from. A subtitle file built from that is unreadable: one cue holding 80 to 100 words on screen for half a minute. Sequential mode without word timestamps on the same file gave 60 segments, median 3.7 s; that is what most subtitle tools assume they are getting.
+
+If you batch and need subtitles, there are two workable routes:
+
+- Turn word timestamps on and resegment yourself. Split on sentence punctuation, gaps over ~0.5 s between words, or a maximum cue length (42 characters per line, two lines and about 6 to 7 s per cue is a common subtitle guideline). The function below does that.
+
+- Pass without_timestamps=False . This lets the model emit timestamp tokens inside each chunk, which should give shorter segments. I did not test this setting, so I can’t tell you how its segments or speed compare.
+
+```
+def resegment(segments, max_s=6.0, max_chars=84, gap_s=0.5):
+"""Rebuild short cues from word timestamps (needs word_timestamps=True)."""
+cues, cur = [], []
+def flush():
+if cur:
+cues.append((cur[0].start, cur[-1].end, "".join(w.word for w in cur).strip()))
+cur.clear()
+for seg in segments:
+for w in seg.words:
+if cur and (w.start - cur[-1].end > gap_s
+or w.end - cur[0].start > max_s
+or len("".join(x.word for x in cur)) + len(w.word) > max_chars):
+flush()
+cur.append(w)
+if w.word.rstrip().endswith((".", "?", "!")):
+flush()
+flush()
+return cues
+
+```
+
+That helper was not part of the measured runs; I only checked it against hand-built word objects (a sentence end, a 1.3 s pause and a 6 s word each started a new cue as intended). Test it on your own output before you trust it with a library.
+
+Silence and invented text
+
+Neither mode produced a single word inside the 15 s gap (files A and C; file B’s chapter was long enough that its gap fell after the 240 s cut), in any run, on either model, clean or with noise mixed over the gap. A 15 s gap of quiet or white noise is a mild test; the repetition guide used music beds, silence and hiss to provoke invented lines. A clean result here also means this test cannot tell you whether the batched path’s lack of temperature fallback makes hallucination worse on hard material; it did not come up here. Untested beyond this.
+
+Picking batch_size and threads on a CPU
+
+- On 2 cores, use batch_size=4 for base and 2 for small . For base , 4 gave the same output as 8 for about 300 MB less RAM per process and nearly the same speed. For small in 2 GB, 4 did not fit at all. Check peak RSS for your model before you pick a number from a README.
+
+- Set cpu_threads explicitly. faster-whisper’s default is 0 , which leaves the choice to CTranslate2; give it the cores you actually want it to use. The README’s 8-thread 12700K run got about 2x from batching on small ; this 2-thread VM got less. I did not run a thread sweep, so I can’t give you the curve.
+
+- Run one batched worker per small box and queue the rest. Each process carries its own copy of the model plus the batch buffers, so memory adds up per worker, and two workers share the same cores. I did not measure two concurrent workers; this is arithmetic from the single-process numbers above.
+
+- On a GPU , the README’s numbers are the reference, and batching there is a much bigger win (3.7x on its RTX 3070 Ti). I had no GPU host for this test. Size batch_size to the VRAM you have left after the model; the GPU budget guide has the arithmetic for sharing one card.
+
+- On a CPU without AVX2 , int8 behaves differently; see speech on a CPU without AVX before assuming any of these ratios carry over.
+
+A configuration to start from
+
+For a bulk transcription job on a small CPU box where the text is the product:
+
+```
+from faster_whisper import WhisperModel, BatchedInferencePipeline
+
+model = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
+pipe = BatchedInferencePipeline(model=model)
+segments, info = pipe.transcribe(
+"episode.mp3",
+batch_size=2, # small at 4 needed more than 2 GB (tested with 2 threads); size to your RAM
+language="en", # skip detection when you know it
+word_timestamps=True, # keep the per-word times so you can resegment
+)
+words = [w for s in segments for w in s.words]
+
+```
+
+For subtitles, or anything that uses segment times directly:
+
+```
+segments, info = model.transcribe(
+"episode.mkv",
+vad_filter=True,
+language="en",
+word_timestamps=True,
+)
+
+```
+
+Keep the venv pinned ( faster-whisper==1.2.1 , av==18.1.0 , ctranslate2==4.9.0 were the tested set) and record the model and mode next to the output, so you know which path produced a transcript when you compare them later.
+
+How to rerun this on your own audio
+
+The method transfers to any audio you have reference text for, which is the only honest way to pick a mode for your material: twenty minutes of your own podcasts or meetings with a hand-checked transcript is worth more than any table here.
+
+- Build a reference set: a few long files with corrected transcripts. If you only have short clips with transcripts (LibriSpeech, Common Voice, your own voice memos), concatenate them with short silences and record each clip’s start time; that is how the files here were built, and it gives you free utterance boundaries for timing checks.
+
+- Run each mode in a separate process and record ru_maxrss , wall time and the full segment list with words, as JSON.
+
+- Normalise text the same way for every run (case, punctuation, hyphens). Whisper writes digits (“1847”) where references often spell numbers out; either normalise both or accept a constant offset across modes.
+
+- Score with jiwer.process_words , and keep substitutions, deletions and insertions separately; a mode that drops words at chunk edges shows up as deletions.
+
+- Read some raw output for the worst file before trusting the number. A WER of exactly 0 or 100 usually means the harness is broken, not the model; the known-answer tests guide is the general version of that discipline.
+
+The scoring core is short:
+
+```
+import jiwer, re
+
+def norm(t):
+t = re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("-", " "))
+return [w for w in t.split() if w.strip("'")]
+
+out = jiwer.process_words(" ".join(norm(reference)), " ".join(norm(hypothesis)))
+print(out.wer, out.substitutions, out.deletions, out.insertions)
+
+```
+
+Symptoms and causes
+
+| Symptom | Likely cause | Fix |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| TypeError: open() got an unexpected keyword argument 'metadata_errors' | PyAV 19 with faster-whisper 1.2.1 | pip install 'av==18.1.0' , or pass a numpy array |
+| RuntimeError: No clip timestamps found. Set 'vad_filter' to True or provide 'clip_timestamps'. | batched pipeline with vad_filter=False on audio over 30 s | leave VAD on, or pass clip_timestamps |
+| Subtitle cues 30 to 45 s long after switching to batched | without_timestamps=True default, one segment per chunk | word_timestamps=True and resegment, or without_timestamps=False (untested) |
+| A segment spans a long silence | chunk packing across a VAD-removed gap | resegment on word gaps |
+| Setting condition_on_previous_text has no effect in batched mode | it is always off there | expected; only sequential honours it |
+| Changing temperature fallback list does nothing in batched mode | only the first temperature is used | expected; use sequential for hard audio if you rely on fallback |
+| Batched job OOM-killed on a small VM | RSS grows with batch_size (1.5x to 2x sequential for base at 4 and 8) | lower batch_size , set a MemoryMax= , or stay sequential |
+| Every queued job stopped after one OOM kill | systemd OOMPolicy=stop default on the unit | OOMPolicy=continue |
+| A whole sentence missing from a batched transcript | a chunk’s decode ended early (seen twice, cause not isolated) | flag word gaps over a few seconds; re-run those spans sequentially |
+| Batched barely faster than sequential on a CPU | few threads; batching shares the same cores | give it more cpu_threads ; on 2 cores expect about 1.5x |
+
+What I did not test
+
+- GPUs. The README’s 3.7x on an RTX 3070 Ti is the project’s number, not mine. GPU memory behaviour under batching is untested here.
+
+- medium , large-v3 , turbo , distil models. Only base and small were run. Given that small at batch 4 already did not fit in 2 GB, larger models would have needed a bigger VM, and the CPU time per run grows with model size.
+
+- without_timestamps=False in batched mode. Untested; it may fix the long-segment problem, at an unknown speed cost.
+
+- Why the batched runs dropped sentences. Two cases observed, cause not isolated. A run with temperature=0.0 passed to the sequential path (to remove fallback there too) would be the next test.
+
+- Thread sweeps. Everything here used 2 threads.
+
+- Hard real-world audio: music beds, crosstalk, phone calls, accents. LibriSpeech is clean read speech, and the noisy set is synthetic white noise. Your podcasts will behave differently; measure them.
+
+- Language detection. All runs forced language="en" , so neither path’s language detection was exercised.
+
+- Repeat runs. Each configuration ran once per file. The speed spreads above (a 16.4x outlier, batched small between 3.3x and 4.2x) show that single runs on a VM are rough.
+
+TL;DR
+
+- The batched pipeline is not just “batching”: it forces VAD chunking, turns off previous-text conditioning, drops temperature fallback and, by default, returns one segment per ~30 s chunk.
+
+- On a 2-vCPU VM with int8, batching was 1.5x to 1.6x faster on base and 1.4x on small , not the 3.7x the README shows on a GPU. base needed 1.5x to 2x the RAM; small at batch 4 was OOM-killed in 2 GB.
+
+- Clean-speech WER, pooled over 1,783 words: base 4.04% sequential, 4.54% batched; small 2.75% sequential, 4.32% batched. Batch size never changed the words.
+
+- The worst batched errors were missing sentences (18 words on clean small , 37 words on noisy base ), with no sign in the output that anything was skipped. Check for long gaps between words.
+
+- Word start times were 25 to 230 ms worse at the median in batched mode; segment times were the real problem (median 26 to 31 s, max 47 s vs 2 to 6 s sequential).
+
+- If you run the queue under systemd, set OOMPolicy=continue and MemoryMax= ; one OOM kill otherwise stops the whole unit.
+
+- A fresh install in November 2026 pulled PyAV 19, which breaks faster-whisper 1.2.1 at decode time; pin av==18.1.0 .
+
+- Use batched for bulk text with word_timestamps=True and your own resegmentation; keep sequential with vad_filter=True for subtitles.
+
+Related
+
+- Whisper repeating the same sentence: VAD, previous-text conditioning and fallback
+
+- Whisper vs faster-whisper vs WhisperX for self-hosted transcription
+
+- Whisper batch subtitles for a whole Jellyfin library
+
+- A Whisper transcription pipeline from audio file to searchable text
+
+- Speaker diarization for the family archive with WhisperX and pyannote
+
+- Meeting recordings to notes locally
+
+- Qwen3-ASR vs Whisper on a homelab, measured
+
+- Whistle vs Whisper on a homelab CPU, measured
+
+- Speech on a CPU without AVX
+
+- whisper.cpp server as an OpenAI-compatible transcription endpoint
+
+- Serving Bazarr’s Whisper provider from your own inference stack
+
+- GPU budget math: one card for Immich, Frigate and Whisper
+
+- Benchmark statistics: when a difference is actually real
+
+- Benchmarking inside VMs
+
+- Known-answer tests for local AI
+
+- After Watchtower: pinned tags and an update routine
+
+- Checking your AI Python environments for malicious .pth files
+
+← All guides · All tools
+
+Advertisement

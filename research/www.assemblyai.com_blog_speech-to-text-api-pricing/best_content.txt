@@ -1,0 +1,448 @@
+New AssemblyAI-STT-3.7: Next-generation transcription models.
+Learn more about AssemblyAI-STT-3.7  →
+
+New AssemblyAI-TTS-1: Text-to-speech for voice agents.
+Learn more about AssemblyAI-TTS-1  →
+
+Partner Run AssemblyAI in your own AWS account with SageMaker.
+Learn more about AssemblyAI on Amazon SageMaker AI  →
+
+x
+
+Close menu
+
+Products
+
+platform
+Platform overview
+Models, APIs, and infrastructure in one place. Build voice into any product, on any stack.
+
+transcribe
+
+Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API
+
+understand
+
+Speech Understanding API Guardrails and Safety LLM Gateway
+
+interact
+
+Dictation API Text-to-Speech API new
+
+apps
+
+Blurt
+
+inference
+
+Self Hosted Voice AI Cloud
+
+Solutions
+
+use cases
+
+Voice Agents AI Notetakers Call Analytics Healthcare Dictation Agent Assist
+
+segments
+
+Enterprise The Voice AI platform enterprises trust at scale Startups Start building with $50 in free credits Partners Integrate, resell, or build on AssemblyAI
+
+languages
+
+All 99 languages →
+
+Customers
+
+customers
+All customer stories
+Top Voice AI companies are building with Assembly.
+
+customers
+
+All Stories Zoom Siro
+
+Developers
+
+benchmark
+Voice Standard Bench
+Pick the right LLM for your transcripts. Every LLM Gateway model, scored on real voice tasks for performance, cost and speed.
+
+resources
+
+Documentation API Reference Cookbooks Support Changelog Status
+
+Resources
+
+Latest Release
+Text-to-Speech API
+Our first text-to-speech model, AssemblyAI-TTS-1, is built for voice agents, on live calls. It sounds natural, responds fast, and keeps callers on the line.
+
+resources
+
+Blog Partners Research Benchmarks Security
+
+Playground Pricing
+Contact us
+
+Get started Log in
+
+Products Solutions Customers Developers Resources Playground Pricing
+
+Contact us
+
+Log in Get started
+
+Get started
+
+platform
+Platform overview
+
+Models, APIs, and infrastructure in one place. Build voice into any product, on any stack.
+
+transcribe
+
+Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API
+
+understand
+
+Speech Understanding API Guardrails and Safety LLM Gateway
+
+interact
+
+Dictation API Text-to-Speech API new
+
+apps
+
+Blurt
+
+inference
+
+Self Hosted Voice AI Cloud
+
+use cases
+
+Voice Agents AI Notetakers Call Analytics Healthcare Dictation Agent Assist
+
+segments
+
+Enterprise The Voice AI platform enterprises trust at scale Startups Start building with $50 in free credits Partners Integrate, resell, or build on AssemblyAI
+
+languages
+
+All 99 languages →
+
+customers
+All customer stories
+Top Voice AI companies are building with Assembly.
+
+See all stories
+
+Zoom leverages AssemblyAI to help advance its AI research and development.
+Read the story
+
+Siro achieves a 90% reduction in customer complaints and support tickets.
+Watch the video
+
+benchmark
+Voice Standard Bench
+
+Pick the right LLM for your transcripts. Every LLM Gateway model, scored on real voice tasks for performance, cost and speed.
+
+resources
+
+Documentation API Reference Cookbooks Support Changelog Status
+
+Latest Release
+Text-to-Speech API
+
+Our first text-to-speech model, AssemblyAI-TTS-1, is built for voice agents, on live calls. It sounds natural, responds fast, and keeps callers on the line.
+
+Learn more
+
+resources
+
+Blog Partners Research Benchmarks Security
+
+Insights & Use Cases
+
+Speech-to-text API pricing guide (2026): per-hour rates, add-ons and hidden costs
+Speech-to-text API pricing compared, as of November 17, 2026: per-hour rates for 9 providers, add-on costs, billing rules and how to estimate your real bill.
+
+Written by
+Kelsey Foster
+
+Published on
+18 November 2026
+
+TWITTER LINKEDIN
+
+- How speech-to-text APIs charge for usage
+- Speech-to-text API pricing comparison (prices as of November 17, 2026)
+- AssemblyAI pricing at a glance (as of November 17, 2026)
+- Calculating total cost of ownership
+- Choosing the right pricing model for your needs
+- Final words
+- Frequently Asked Questions (FAQs)
+
+An 11-second voice command costs you 11 seconds of audio with one provider and 15 seconds with another. Multiply that by a million calls a month and the lowest rate on paper can turn into one of the largest lines on your bill.
+That's why headline rates don't tell you much on their own. Speech-to-text APIs differ on billing units, what's bundled, how streaming sessions are metered, and which add-ons you'll actually need. Most pricing roundups skip those details, and a lot of them still quote last year's numbers.
+This guide does three things. It explains how speech-to-text APIs charge, lists current per-hour rates for the major providers in one sourced table (prices as of November 17, 2026, each taken from the vendor's own pricing page), and shows how to estimate your real cost for common workloads.
+Build it: see how billing works in the docs, then transcribe your first file to see the cost of your own audio. Building with a coding agent? Connect our docs MCP server with claude mcp add assemblyai-docs --transport http https://assemblyai.com/docs/mcp , or install the skill with npx skills add AssemblyAI/assemblyai-skill .
+
+How speech-to-text APIs charge for usage
+Every speech-to-text bill comes down to four variables: the billing unit, the processing mode, the model tier, and the add-ons you turn on. Get any one of them wrong and your forecast drifts.
+
+Billing units: per second, per minute, or per block
+The billing unit decides what you pay for short clips. Some providers bill to the exact second, some round each request up to a minimum, and some round to fixed blocks.
+Here's what one 11-second clip costs under each method:
+
+- Billed to the second: you pay for 11 seconds.
+- 15-second minimum: you pay for 15 seconds, about 36% more audio than you sent.
+- Rounded to the minute: you pay for 60 seconds, more than five times the audio you sent.
+If your workload is long files like podcasts or meetings, rounding barely matters. If it's voice commands, IVR turns or short dictation clips, it can matter more than the per-hour rate. Check each provider's rounding rule before you compare prices. As of November 17, 2026, Google Cloud rounds each request up to the nearest second, Deepgram bills per second with no block rounding, and Rev AI rounds up to the nearest second with a 15-second minimum.
+AssemblyAI pro-rates pre-recorded audio to the exact second, with no minimum commitments, upfront fees or contracts on pay-as-you-go. Two more rules are worth knowing before you forecast:
+
+- Streaming is billed on session duration. You pay for the time the WebSocket is open, not the amount of audio you send. Idle time counts, and a session you never close auto-closes after 3 hours and bills for all 3. Close the connection as soon as a call ends.
+- Multichannel audio is billed per channel. A one-hour stereo file split into two channels is billed as two hours.
+
+Batch, sync and streaming
+Processing mode is the next biggest lever. AssemblyAI offers three, priced differently because they do different jobs:
+
+- Pre-recorded (async): you upload a file and get a transcript back when it's done. AssemblyAI-STT-3.7 is $0.21/hr and covers 32 languages with native code switching. Universal-2 is $0.15/hr and covers 99 languages.
+- Sync: one HTTP POST returns a finished transcript, with no polling and no WebSocket. The Sync API runs on Universal-3.6 Pro, takes up to 20 minutes of audio per request, and costs $0.30/hr.
+- Streaming (Realtime): audio goes in over a WebSocket and text comes back while the person is still talking. AssemblyAI-STT-3.7-Realtime is $0.30/hr and is built for notetakers, captions and ambient transcription. AssemblyAI-STT-3.7-Realtime-Agent is $0.45/hr and is built for voice agents .
+Voice agents and live captions need streaming. Meeting notes and podcast search don't, so batch fits them at a lower rate. Short clips that need a finished transcript fast, like voice commands, fit Sync. If you're still weighing the trade-offs, our guide to batch vs real-time transcription breaks it down.
+If you're on Universal-3.5 Pro for pre-recorded audio, it was deprecated on November 17, 2026, and the price of AssemblyAI-STT-3.7 is the same $0.21/hr. From December 8, 2026, existing accounts that don't set speech_models move to AssemblyAI-STT-3.7 automatically.
+
+Standard vs premium models
+Every provider sells more than one model tier. Lower tiers handle general transcription. Premium tiers do better on proper nouns, alphanumerics like order numbers and emails, and domain terms.
+The premium usually pays for itself when transcripts are shown to users, stored for compliance, or used to trigger actions like refunds or bookings. If your transcripts only feed a search index that tolerates errors, a lower tier may be enough. Our public benchmarks compare models from several providers on the same audio, so you can judge the accuracy side of that trade-off yourself.
+
+Bundled vs unbundled features
+Providers split into two camps:
+
+- Unbundled: base transcription plus a per-hour charge for each add-on. AssemblyAI and Deepgram work this way.
+- Bundled: some features are included in the base rate. Gladia, for example, lists speaker diarization as included on its self-serve async plan.
+Unbundled pricing works out lower if you need only transcription and one or two extras. Here's an AssemblyAI pre-recorded example:
+
+- AssemblyAI-STT-3.7: $0.21/hr
+- Speaker diarization : +$0.02/hr
+- Keyterms prompting: +$0.05/hr
+- Total: $0.28/hr
+If you'd turn on five or six add-ons for every file, total them up and compare against a bundled rate before you decide.
+
+Model Your Speech-to-Text Costs With an Expert
+
+Talk through your volumes, compliance needs and add-ons with our team, and get a cost estimate that goes beyond the headline rate.
+
+Talk to AI expert
+
+Speech-to-text API pricing comparison (prices as of November 17, 2026)
+The table below lists each provider's published pay-as-you-go list rates, taken from the vendor's own pricing page on November 17, 2026 and converted to per hour (per-minute rate × 60). Volume discounts and committed-use plans aren't included. Where a vendor shows a promotional rate, both are listed.
+
+| Provider and model | Batch (pre-recorded) | Streaming | Free credits or tier | Source |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------- |
+| AssemblyAI-STT-3.7 (batch); AssemblyAI-STT-3.7-Realtime and -Realtime-Agent (streaming) | $0.21/hr | $0.30/hr (Realtime); $0.45/hr (Realtime-Agent); keyterms included on both | $50 in free credits, no card required | assemblyai.com/pricing |
+| AssemblyAI Universal-2 | $0.15/hr (99 languages) | Not offered | Same free credits | assemblyai.com/pricing |
+| Deepgram Nova-3 Monolingual | $0.0043/min ($0.258/hr) | $0.0048/min ($0.288/hr) promo; list $0.0077/min ($0.462/hr) | $200 credit | deepgram.com/pricing |
+| Deepgram Flux STT English | Not offered | $0.0065/min ($0.39/hr) promo; list $0.0077/min ($0.462/hr) | $200 credit | deepgram.com/pricing |
+| Google Cloud Speech-to-Text V2 | Dynamic batch $0.003/min ($0.18/hr) | Standard $0.016/min ($0.96/hr) for the first 500,000 min/month | First 60 min/month free on listed SKUs | cloud.google.com/speech-to-text/pricing |
+| OpenAI | gpt-transcribe $0.0045/min ($0.27/hr); gpt-4o-transcribe $0.006/min ($0.36/hr) | gpt-live-transcribe $0.017/min ($1.02/hr) | None listed | developers.openai.com/api/docs/pricing |
+| ElevenLabs Scribe v3 | $0.20/hr | Scribe v3 Live $0.22/hr | See pricing page | elevenlabs.io/pricing/api |
+| Gladia (priced in EUR) | Solaria-3 from €0.16/hr; Solaria-1 €0.27/hr | €0.68/hr | €50 free credits | gladia.io/pricing |
+| Speechmatics | Melia 1 $0.12/hr; Standard $0.23/hr; Enhanced $0.38/hr | Melia 1 $0.20/hr; Standard $0.23/hr; Enhanced $0.40/hr | $100 in credits | speechmatics.com/pricing |
+| Rev AI Reverb | $0.20/hr (English); $0.30/hr (other languages) | Not listed on pricing page | Credits equal to 5 hours of Reverb | rev.ai/pricing |
+Prices as of November 17, 2026, from each vendor's own pricing page. OpenAI lists its per-minute figures as estimated costs, and Deepgram labels its streaming rates as promotional. Check each page before you commit, since list prices change often.
+A few patterns stand out:
+
+- Streaming carries a premium almost everywhere. It costs more to hold a live connection and return text in real time. Speechmatics Standard is the one row in the table with the same rate for both.
+- Batch prices cluster tightly, streaming prices don't. Most pre-recorded rates in the table sit between $0.12 and $0.38 per hour. Streaming rates run from $0.20 to just over $1 per hour.
+- Several vendors list lower streaming rates than ours. ElevenLabs Scribe v3 Live ($0.22/hr), Deepgram Nova-3 on its current promo ($0.288/hr) and Speechmatics Melia 1 ($0.20/hr) all list below AssemblyAI-STT-3.7-Realtime at $0.30/hr. Weigh that against accuracy on your own audio, add-ons and how each provider meters sessions.
+- Promotions and tiers make comparisons slippery. Google's volume tiers, Deepgram's promo and Growth-plan rates, and Gladia's EUR pricing all shift the real number. Compare on the rate you'll pay at your volume.
+- Rate limits are a cost too. Some providers cap concurrent streams by plan. AssemblyAI has no spend commitment to unlock streaming scale: paid accounts start at 200 new streaming sessions per minute, and the limit rises 10% whenever you use 80% or more of it, with no cap on open sessions.
+
+AssemblyAI pricing at a glance (as of November 17, 2026)
+Here's the full AssemblyAI lineup in one place, from the pricing page . Everything is pay-as-you-go with no minimum commitments.
+
+Speech-to-text models
+
+| Product or model | Type | Price | Notes |
+| --------------------------------- | -------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| AssemblyAI-STT-3.7 | Pre-recorded (async) | $0.21/hr | Flagship for recorded audio; 32 languages, automatic language detection, native code switching |
+| Universal-2 | Pre-recorded (async) | $0.15/hr | 99-language coverage |
+| AssemblyAI-STT-3.7-Realtime | Streaming | $0.30/hr | Notetakers, captions, ambient transcription; 32 languages, realtime speaker labels, keyterms included |
+| AssemblyAI-STT-3.7-Realtime-Agent | Streaming | $0.45/hr | Voice agents; 32 languages, Voice Focus, keyterms included |
+| Sync API | Sync, one HTTP POST | $0.30/hr | Runs on Universal-3.6 Pro; up to 20 minutes per request; /pricing lists ~134 ms (p50) |
+| Dictation API | Dictation | $0.62/hr | All features included; runs on Universal-3.6 Pro |
+Universal-3.6 Pro Realtime, the previous streaming model, is still fully supported at $0.45/hr. Universal-Streaming English and Multilingual were deprecated on November 17, 2026, with a tentative retirement date of February 1, 2027; AssemblyAI-STT-3.7-Realtime replaces them.
+
+Add-ons for pre-recorded audio
+
+| Add-on | AssemblyAI-STT-3.7 | Universal-2 |
+| ---------------------------------------- | ---------------------------------------- | --------------------- |
+| Keyterms prompting | +$0.05/hr (up to 1,000 words or phrases) | Included |
+| Prompting | +$0.05/hr | Not supported |
+| Speaker diarization | +$0.02/hr | +$0.02/hr |
+| Medical Mode | +$0.15/hr ($0.36/hr combined) | +$0.15/hr |
+| Vet Mode | +$0.15/hr | +$0.15/hr |
+| PII Text Redaction / PII Audio Redaction | +$0.08/hr / +$0.05/hr | +$0.08/hr / +$0.05/hr |
+
+Add-ons for streaming
+
+| Add-on | AssemblyAI-STT-3.7-Realtime and -Realtime-Agent |
+| ----------------------- | ----------------------------------------------- |
+| Keyterms prompting | Included (up to 100 words or phrases) |
+| Prompting | +$0.05/hr |
+| Speaker diarization | +$0.12/hr |
+| Voice Focus | +$0.10/hr (AssemblyAI-STT-3.7-Realtime-Agent) |
+| Medical Mode / Vet Mode | +$0.15/hr each |
+| PII Text Redaction | +$0.12/hr |
+
+Speech Understanding
+
+| Feature | Price |
+| ---------------------- | ------------------------------------------- |
+| Speaker Identification | $0.02/hr low effort; $0.10/hr medium effort |
+| Summarization | $0.02/hr low effort; $0.07/hr medium effort |
+| Translation | $0.06/hr |
+| Custom Formatting | $0.03/hr |
+| Entity Detection | $0.08/hr |
+| Sentiment Analysis | $0.02/hr |
+| Key Phrases | $0.01/hr |
+| Topic Detection | $0.15/hr |
+
+Text-to-speech and LLM Gateway
+AssemblyAI-TTS-1 costs $15 per 1M characters, billed on the input characters you send. Cloned voices and EU processing cost the same.
+LLM Gateway is billed per million input and output tokens, with separate rates for each model. The rates on the pricing page are for global routing; in-region (US or EU) routing is 10% higher.
+AssemblyAI also offers an EU endpoint for data residency. A Business Associate Addendum (BAA) is available for customers processing protected health information, with no premium pricing. See can you sign a BAA for details.
+
+Calculating total cost of ownership
+The lowest per-hour rate doesn't guarantee the lowest total. Your real cost depends on the features you need, how accurate the transcripts have to be, and how much engineering it takes to run the pipeline.
+
+Cost scenarios by use case
+These examples use AssemblyAI list prices as of November 17, 2026, so you can check the math.
+Startup building podcast search, 1,000 hours a month. Search tolerates some errors, and you don't need speakers labeled.
+
+- Pick: Universal-2 at $0.15/hr. Estimated cost: $150 a month.
+- Skip: premium add-ons you won't use.
+Contact center with compliance review, 10,000 hours a month. Transcripts are reviewed, stored and searched by agent and customer.
+
+- Pick: AssemblyAI-STT-3.7 with speaker diarization ($0.21 + $0.02 = $0.23/hr). Add PII Text Redaction (+$0.08/hr) if transcripts leave the compliance team.
+- Estimated cost: $2,300 a month before redaction, $3,100 with it.
+Healthcare practice transcribing patient visits, 5,000 hours a month. Medication names have to be right, and you need a BAA.
+
+- Pick: AssemblyAI-STT-3.7 with Medical Mode , $0.36/hr combined, with a Business Associate Addendum (BAA) in place.
+- Estimated cost: $1,800 a month.
+Live meeting notetaker, 5,000 session-hours a month. Captions appear during the call and every line needs a speaker label.
+
+- Pick: AssemblyAI-STT-3.7-Realtime at $0.30/hr with streaming diarization (+$0.12/hr), $0.42/hr combined.
+- Estimated cost: $2,100 a month, billed on session time.
+Voice agent handling 20,000 call-hours a month. The agent has to catch names, account numbers and turn ends in real time.
+
+- Pick: AssemblyAI-STT-3.7-Realtime-Agent at $0.45/hr, with keyterms included. Add Voice Focus (+$0.10/hr) for noisy callers, and streaming diarization (+$0.12/hr) only if the agent needs to tell speakers apart.
+- Estimated cost: $9,000 a month for streaming STT, billed on session time. For the full stack cost with an LLM and text-to-speech, see our breakdown of voice agent pricing .
+
+Hidden costs beyond the per-hour rate
+Headline rates leave out several costs that show up later:
+
+- Idle streaming time. If you're billed on session duration and leave sockets open between calls, you pay for silence. Close connections when a call ends.
+- Channel count. Stereo call recordings billed per channel cost twice what a mono forecast predicts. Downmix if you don't need a transcript per channel.
+- Cloud plumbing. Cloud-platform speech APIs usually sit inside a pipeline of storage buckets, functions, queues and egress, each billed separately. API-first providers take audio in and return text without that layer.
+- Engineering time. Every extra service is something to configure, monitor and keep within data residency rules.
+- Switching later. Migrating providers after launch costs engineering time and re-testing. Our guide to speech recognition cost covers how to work out whether a switch pays for itself.
+
+How accuracy shows up on your bill
+Accuracy differences become labor costs as soon as people review transcripts. If one model misses more names and numbers, your team spends more time fixing records, agents ask callers to repeat themselves, and automated actions fail. A slightly higher per-hour rate is often a smaller line than the corrections it prevents. Check accuracy on your own audio before you treat two providers as interchangeable.
+
+Test Accuracy on Your Own Audio
+
+Try transcription, diarization and redaction on real recordings, so you know which add-ons you need before you price them.
+
+Try playground
+
+Choosing the right pricing model for your needs
+Start with your constraints, then compare prices among the providers that meet them. Data residency or a BAA requirement can rule out options before price even comes up.
+Questions to answer first:
+
+- Do you need results in real time, within a second or two, or whenever the file is done?
+- Will people read the transcripts, or only machines?
+- Which add-ons will you turn on for every file, and which only sometimes?
+- Do you need EU processing, PHI handling under a BAA, or both?
+- How many concurrent streams will you need at peak, and does the provider charge or require a commitment to get them?
+Common evaluation mistakes:
+
+- Rate shopping: picking the lowest per-minute number without adding the features you need.
+- Ignoring rounding: forecasting short clips at per-second cost on a plan with a minimum.
+- Forgetting idle time: forecasting streaming on audio minutes when the bill counts session minutes.
+- Testing accuracy late: finding out in production that the low-tier model misses entities.
+- Treating compliance as an afterthought: discovering a residency rule that removes your chosen provider.
+The per-hour rate is only one layer. AssemblyAI runs speech-to-text, Speech Understanding, LLM Gateway, Medical Mode and text-to-speech on one platform, with one bill and no commitment to scale.
+
+Final words
+Speech-to-text pricing now goes well past a per-minute rate. Billing units, session metering, add-ons and accuracy all move the number you'll pay. The provider with the lowest headline rate can end up with the highest total once you add corrections, features and engineering time.
+So treat published rates as a starting point. Pick the processing mode your product needs, total the add-ons you'll use, test accuracy on your own audio, and then compare. And check the date on any price table you rely on, including this one.
+
+Start Building With AssemblyAI-STT-3.7
+
+Sign up free with no credit card and get $50 in credits to test pre-recorded and streaming transcription on your own audio.
+
+Sign up free
+
+Frequently Asked Questions (FAQs)
+
+How much does AssemblyAI speech-to-text cost?
+As of November 17, 2026, AssemblyAI-STT-3.7 for pre-recorded audio costs $0.21/hr and Universal-2 costs $0.15/hr. Streaming costs $0.30/hr on AssemblyAI-STT-3.7-Realtime and $0.45/hr on AssemblyAI-STT-3.7-Realtime-Agent, with keyterms included on both. The Sync API is $0.30/hr, the Dictation API is $0.62/hr, and add-ons such as speaker diarization and Medical Mode are priced separately on the pricing page.
+
+How much does speech to text cost?
+Most speech-to-text APIs charge between about $0.12 and $0.40 per hour for pre-recorded audio, and between about $0.20 and $1.02 per hour for streaming, based on vendor pricing pages on November 17, 2026. Add-ons like diarization, redaction and domain modes are billed on top by unbundled providers. Your real cost also depends on rounding rules, session metering for streaming, and per-channel billing.
+
+Is there a free API for speech-to-text?
+Most providers offer free credits or a free tier rather than a permanently free API. AssemblyAI gives new accounts $50 in free credits with no credit card required, Deepgram lists a $200 credit, and Speechmatics lists $100. Open-source models are free to download, but you pay for the GPUs and engineering time to run them.
+
+Is Google Speech to Text API free?
+Google Cloud Speech-to-Text isn't free beyond a small allowance. As of November 17, 2026, its pricing page lists the first 60 minutes a month free on its listed SKUs, then $0.016 per minute for standard recognition up to 500,000 minutes, or $0.003 per minute for dynamic batch. Each request is rounded up to the nearest second.
+
+How much does streaming speech-to-text cost on AssemblyAI?
+AssemblyAI-STT-3.7-Realtime costs $0.30 per hour of session time and AssemblyAI-STT-3.7-Realtime-Agent costs $0.45 per hour, with keyterms prompting included on both. Streaming is billed on how long the WebSocket stays open, so closing connections at the end of each call keeps costs down. Optional add-ons include streaming diarization at $0.12/hr and, on the Agent model, Voice Focus at $0.10/hr.
+
+How do I estimate my monthly speech-to-text costs?
+Multiply your expected audio hours by the per-hour rate, add the per-hour cost of every add-on you'll use, and multiply by the channel count for multichannel audio. For streaming, use session hours, not audio hours. Then run a sample of your own audio through a free tier to confirm the accuracy matches what you need.
+
+Topics
+
+- stroke_full Speech-to-Text
+
+Related articles
+
+What are word embeddings? From Word2Vec to modern embedding models
+LEARN MORE
+
+Sync Speech-to-Text API: a technical walkthrough of one-request transcription
+LEARN MORE
+
+Batch transcription at scale: turnaround, throughput, and concurrency
+LEARN MORE
+
+Unlock the power of
+Voice AI
+
+Get started Contact us
+
+Platform Product overview Pre-recorded Speech-to-Text API Realtime Speech-to-Text API Sync Speech-to-Text API Speech Understanding API Dictation API Text-to-Speech API Guardrails LLM Gateway Features Playground Try it out! Pricing
+
+Solutions Enterprise Startups Conversation Intelligence Healthcare Contact Centers Voice Agents AI Notetakers Languages
+
+Use Cases Brand & Media Monitoring Captioning Content Repurposing Compliance Monitoring Dictation EdTech Sales + Revenue Intelligence Transcription Services
+
+Developers Documentation API Reference Cookbooks Support Status Changelog Reddit Twitter Discord
+
+Company About Security Careers Newsroom Media kit Customers Blog Contact Sales
+
+Research Overview Universal Universal-Streaming Benchmark
+
+Robots pricing.md models.md
+
+Articles Best speech-to-text APIs & AI models AI-powered audio/video summaries What is Automatic Speech Recognition? Using AI to summarize meeting transcripts What is speech-to-text? What are AI voice agents? What is conversation intelligence?
+
+© 2026 AssemblyAI Inc.
+Terms of Service Privacy Policy Trust Center Subprocessors Do not sell my Personal Information

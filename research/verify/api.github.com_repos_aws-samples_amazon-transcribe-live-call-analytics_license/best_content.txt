@@ -1,0 +1,25 @@
+{
+"name": "LICENSE.txt",
+"path": "LICENSE.txt",
+"sha": "d73f20089e2e07f93d884a07955d5aa41245abcb",
+"size": 591,
+"url": "https://api.github.com/repos/aws-samples/amazon-transcribe-live-call-analytics/contents/LICENSE.txt?ref=develop",
+"html_url": "https://github.com/aws-samples/amazon-transcribe-live-call-analytics/blob/develop/LICENSE.txt",
+"git_url": "https://api.github.com/repos/aws-samples/amazon-transcribe-live-call-analytics/git/blobs/d73f20089e2e07f93d884a07955d5aa41245abcb",
+"download_url": "https://raw.githubusercontent.com/aws-samples/amazon-transcribe-live-call-analytics/develop/LICENSE.txt",
+"type": "file",
+"content": "Q29weXJpZ2h0IEFtYXpvbi5jb20sIEluYy4gb3IgaXRzIGFmZmlsaWF0ZXMu\nIEFsbCBSaWdodHMgUmVzZXJ2ZWQuCgpMaWNlbnNlZCB1bmRlciB0aGUgQXBh\nY2hlIExpY2Vuc2UsIFZlcnNpb24gMi4wICh0aGUgIkxpY2Vuc2UiKS4KWW91\nIG1heSBub3QgdXNlIHRoaXMgZmlsZSBleGNlcHQgaW4gY29tcGxpYW5jZSB3\naXRoIHRoZSBMaWNlbnNlLgpZb3UgbWF5IG9idGFpbiBhIGNvcHkgb2YgdGhl\nIExpY2Vuc2UgYXQKICAjIGh0dHA6Ly93d3cuYXBhY2hlLm9yZy9saWNlbnNl\ncy9MSUNFTlNFLTIuMAoKVW5sZXNzIHJlcXVpcmVkIGJ5IGFwcGxpY2FibGUg\nbGF3IG9yIGFncmVlZCB0byBpbiB3cml0aW5nLCBzb2Z0d2FyZQpkaXN0cmli\ndXRlZCB1bmRlciB0aGUgTGljZW5zZSBpcyBkaXN0cmlidXRlZCBvbiBhbiAi\nQVMgSVMiIEJBU0lTLApXSVRIT1VUIFdBUlJBTlRJRVMgT1IgQ09ORElUSU9O\nUyBPRiBBTlkgS0lORCwgZWl0aGVyIGV4cHJlc3Mgb3IgaW1wbGllZC4KU2Vl\nIHRoZSBMaWNlbnNlIGZvciB0aGUgc3BlY2lmaWMgbGFuZ3VhZ2UgZ292ZXJu\naW5nIHBlcm1pc3Npb25zIGFuZApsaW1pdGF0aW9ucyB1bmRlciB0aGUgTGlj\nZW5zZS4K\n",
+"encoding": "base64",
+"_links": {
+"self": "https://api.github.com/repos/aws-samples/amazon-transcribe-live-call-analytics/contents/LICENSE.txt?ref=develop",
+"git": "https://api.github.com/repos/aws-samples/amazon-transcribe-live-call-analytics/git/blobs/d73f20089e2e07f93d884a07955d5aa41245abcb",
+"html": "https://github.com/aws-samples/amazon-transcribe-live-call-analytics/blob/develop/LICENSE.txt"
+},
+"license": {
+"key": "other",
+"name": "Other",
+"spdx_id": "NOASSERTION",
+"url": null,
+"node_id": "MDc6TGljZW5zZTA="
+}
+}

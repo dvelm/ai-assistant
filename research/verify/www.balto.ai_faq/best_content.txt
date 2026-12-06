@@ -1,0 +1,125 @@
+Live session on January 6: The two metrics that prove your contact center AI’s ROI.
+Save your seat
+
+- Platform
+
+Platform
+grid_view Platform Overview The full Balto platform at a glance headset_mic Agent Assist Real-time answers and guidance on every call insights Insights Turn every conversation into reliable insights fact_check QA/QM Auto-score 100% of interactions smart_toy Voice Agents Automate high-volume calls with Togo hub Omnichannel AI One experience across voice and digital model_training Coaching AI coaching grounded in what works edit_note Notes Real-time summaries of every conversation
+Meet Togo →
+extension Integrations Connect the tools you already use See all →
+
+- Industries
+
+Industries
+account_balance Financial Services Banks, lenders & credit unions health_and_safety Health Insurance Payers & member services medical_services Healthcare Providers & patient support shield P&C Insurance Property & casualty carriers account_balance_wallet Banking Retail & commercial banking request_quote Collections Compliant recovery at scale handyman Home Improvement Home services & contractors support_agent BPO Outsourcers & contact centers
+
+Case Study How InteLogix elevates quality with Balto. Read More → Case Study How One Mnet Health scales compliant CX with Balto. Read More →
+
+- Why
+
+Company
+diversity_3 About Us Who we are & what we believe groups Our Customers Results across every industry compare_arrows Balto vs Competitors See how Balto compares handshake Partnerships Grow with the Balto ecosystem history Our Story How Balto began work Careers Join the Balto team
+Meet Our Team →
+
+- Resources
+
+Resources
+dashboard Resource Hub Guides, webinars, research & case studies, all in one place article Blog Fresh takes on CX & AI videocam Webinars Live & on-demand sessions menu_book Ebooks In-depth guides podcasts Podcasts Conversations from the frontline analytics Research Data & industry reports workspace_premium Case Studies Real customer outcomes
+Press Release The Next Generation of Agent Assist is Here with Balto Read More →
+
+svg]:h-full [&>svg]:w-auto">
+
+- Platform
+
+grid_view Platform Overview The full Balto platform at a glance headset_mic Agent Assist Real-time answers and guidance on every call insights Insights Turn every conversation into reliable insights fact_check QA/QM Auto-score 100% of interactions smart_toy Voice Agents Automate high-volume calls with Togo hub Omnichannel AI One experience across voice and digital model_training Coaching AI coaching grounded in what works edit_note Notes Real-time summaries of every conversation
+
+Featured Meet Togo →
+extension Integrations Connect the tools you already use See all →
+
+- Industries
+
+account_balance Financial Services Banks, lenders & credit unions health_and_safety Health Insurance Payers & member services medical_services Healthcare Providers & patient support shield P&C Insurance Property & casualty carriers account_balance_wallet Banking Retail & commercial banking request_quote Collections Compliant recovery at scale handyman Home Improvement Home services & contractors support_agent BPO Outsourcers & contact centers
+
+Featured
+Case Study How InteLogix elevates quality with Balto. Read More → Case Study How One Mnet Health scales compliant CX with Balto. Read More →
+
+- Why
+
+diversity_3 About Us Who we are & what we believe groups Our Customers Results across every industry compare_arrows Balto vs Competitors See how Balto compares handshake Partnerships Grow with the Balto ecosystem history Our Story How Balto began work Careers Join the Balto team
+
+Featured Meet Our Team →
+
+- Resources
+
+dashboard Resource Hub Guides, webinars, research & case studies, all in one place article Blog Fresh takes on CX & AI videocam Webinars Live & on-demand sessions menu_book Ebooks In-depth guides podcasts Podcasts Conversations from the frontline analytics Research Data & industry reports workspace_premium Case Studies Real customer outcomes
+
+Featured Press Release The Next Generation of Agent Assist is Here with Balto Read More →
+
+Balto Login Book a meeting
+
+Balto Login Book a meeting Toggle Menu
+
+Who is Balto for?
+
+The best Balto customers are B2C contact center teams that directly impact revenue through customer interactions. If your team has fewer than 10 agents or relies on a complex sales cycle Balto may not be the best choice. Chat with us or request a demo and we’ll help you decide. Yes! Balto works with inbound and outbound teams. You can easily customize Balto’s playbooks to accommodate either one or both. If your agents handle both inbound and outbound calls, Balto can switch between playbooks automatically. Where other tools like CallMiner, Gong, or Observe surface insights after calls are over, Balto guides calls in the moment, at scale. You can read more on our Why Real-Time page. Not at all. Our Technical Success Managers do most of the lifting during the integration. Our Customer Success team helps you create your first playbooks using best-practice templates. Agents and managers are trained in just 30-45 minutes. Once Balto is up and running, making changes is intuitive — no IT required. You can also read our G2 reviews to hear directly from Balto users. All you need is a softphone system like RingCentral, Five9, Convoso, etc., regular headsets for agents and Windows or Mac computers. After purchasing Balto, the following 30-45 days will go like this: After that, you’re ready to go live! But don’t worry, you’ll still regularly meet with a Customer Success Manager to discuss any questions. Most integrations take roughly 45 days to complete. If we need to build a new integration for your team, it takes roughly 60 days to complete. Yes, Real-Time Guidance uses an AI system to listen to every call, recognize what your customers and agents are saying, and show agents the best thing to say. This system is how Balto can understand your agents’ performance, score calls, and more. No, Balto is currently designed only for softphone systems. No, Balto is not a phone system. It connects to your phone system to guide calls in real-time. Balto currently doesn’t exchange information directly with CRMs. If your softphone runs inside a CRM, Balto can integrate with the softphone portion. We offer an API that can be used to access Balto data. Currently, Real-Time Guidance is only for phone calls. Real-Time Coaching includes a chat feature for managers to communicate internally with agents. The vast majority of our customer’s agents love having Balto. We currently have a 4.7-star rating on G2 thanks in large part to reviews from agents. Pricing depends on the number of seats you need and your contract length. Before you buy, we’ll run through the numbers together to make sure Balto pays for itself. Balto customers typically see a 16% lift in sales, 53-second lower AHT, and 65% faster ramp time for new agents. If we don’t expect these results for you, we’ll be transparent with you. Use our chat to talk with a real Baltonian. Or, if you’re ready for a demo, book a meeting with our sales team. They’re pretty nice.
+
+It’s Time for Real-Time
+
+Book a meeting
+
+svg]:h-full [&>svg]:w-auto">
+hello@balto.ai
+
+© Balto
+
+- Privacy Policy
+- Terms of Service
+- Sitemap
+
+Platform
+
+- Platform Overview
+- Agent Assist
+- Insights
+- QA/QM
+- Voice Agents
+- Omnichannel AI
+- Coaching
+- Notes
+- Integrations
+
+Industries
+
+- Financial Services
+- Health Insurance
+- Healthcare
+- P&C Insurance
+- Banking
+- Collections
+- Home Improvement
+- BPO
+
+Why
+
+- About Us
+- Our Customers
+- Balto vs Competitors
+- Partnerships
+- Our Story
+- Careers
+
+Resources
+
+- Resource Hub
+- Blog
+- Webinars
+- Ebooks
+- Podcasts
+- Research
+- Case Studies
+- System Status
+
+Be the first to know
+Subscribe to the latest Balto news, events & updates
+
+© 2026 Balto Software, Inc. All rights reserved.

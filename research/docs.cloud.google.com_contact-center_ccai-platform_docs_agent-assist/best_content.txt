@@ -1,0 +1,2044 @@
+Skip to main content
+
+Documentation
+
+close
+
+- Get Started
+
+-
+
+Get Started with Google Cloud
+
+-
+
+Product List
+
+-
+
+Cloud Customer Care
+
+- Featured Products
+
+-
+
+Agent Platform
+
+-
+
+Apigee API Management
+
+-
+
+BigQuery
+
+-
+
+Compute Engine
+
+-
+
+Cloud CDN
+
+-
+
+Cloud Run
+
+-
+
+Cloud Storage
+
+-
+
+Cloud SQL
+
+-
+
+Gemini Enterprise
+
+-
+
+Google Kubernetes Engine
+
+-
+
+Looker
+
+- Cross-product Tools
+
+-
+
+Access and resources management
+
+-
+
+Costs and usage management
+
+-
+
+Infrastructure as code
+
+-
+
+SDK, languages, frameworks, and tools
+
+- Technology Areas
+
+-
+
+AI and ML
+
+-
+
+Application development
+
+-
+
+Application hosting
+
+-
+
+Compute
+
+-
+
+Data analytics and pipelines
+
+-
+
+Databases
+
+-
+
+Distributed, hybrid, and multicloud
+
+-
+
+Industry solutions
+
+-
+
+Migration
+
+-
+
+Networking
+
+-
+
+Observability and monitoring
+
+-
+
+Security
+
+-
+
+Storage
+
+/
+
+Console
+
+-
+English
+
+-
+Deutsch
+
+-
+Español – América Latina
+
+-
+Français
+
+-
+Indonesia
+
+-
+Italiano
+
+-
+Português – Brasil
+
+-
+עברית
+
+-
+中文 – 简体
+
+-
+中文 – 繁體
+
+-
+日本語
+
+-
+한국어
+
+Sign in
+
+-
+
+Google Cloud CCaaS
+
+Start free
+
+Overview
+
+User Guides
+
+Resources
+
+-
+
+Documentation
+
+-
+
+More
+
+-
+
+Overview
+
+-
+
+User Guides
+
+-
+
+Resources
+
+-
+
+Console
+
+-
+
+Tutorials
+
+- Get started with CCaaS (CCAI Platform)
+
+- Configure a sample contact center
+
+- Migrate a voice-channel support center
+
+- Interactive Virtual Assistant (IVA) guide
+
+- Set up CCaaS for high availability
+
+-
+
+Basic configuration
+
+- Deployment schedules
+
+- Hours of operation
+
+-
+
+Language configuration
+
+- Enable multiple languages for IVR, mobile, and web channels
+- Supported languages
+- Customize mobile and web SDK channel messages
+- Custom Audio Files & Hold Music Details
+- Customizing Wait and Hold Music
+- Configure IVR messages
+- IVR Purchase Flow Messages
+- Variables for dynamic consumer messages
+
+-
+
+Users, agents, and teams
+
+- Add, view, and edit users
+- Add, view, and edit teams
+- User roles and permissions
+- Update an agent's status
+- Deactivate and activate users
+- Agent aliases
+- Bulk user management
+- Bulk user sync tool
+- User inactivity timeout
+- Custom and default user avatars
+
+-
+
+Single sign-on (SSO)
+
+- SSO Overview
+- Standard SAML configuration
+- Azure SSO configuration
+- Idaptive SSO configuration
+- Okta SSO configuration
+- OneLogin SSO configuration
+- Ping SSO configuration
+- Google Workspace SSO configuration
+- Cloud Identity SSO configuration
+
+-
+
+Agent status
+
+- Agent statuses
+- Agent unresponsive status
+
+-
+
+Queues and menus
+
+- Access queue menu settings and configuration
+- Queue level target metrics
+- Utilize set targets
+- Metric details
+- SMS messaging and queue settings
+- Prevent agents from selecting a queue for an outbound call
+- Queue-level wrap-up settings
+- Setting up and assigning agents to channels and queues
+- Add and Edit IVR queue menus
+- Add and Edit Mobile queue menus
+- Add and Edit Web queue menus
+- Restrict queue transfers
+- Overcapacity deflection per-queue
+- Estimated wait time prediction calculation
+- Call recording configuration
+- Call redaction
+- Mobile PSTN fallback
+- Insert a dynamic user ID
+- Custom fallback IVR at the queue level
+- Enable custom fallback IVR navigation for top-level queues
+- Queue groups
+
+-
+
+Routing
+
+- Multicast and deltacast
+- Direct access points
+- API direct access points for chat
+- Twinning
+- Configure percent allocation
+- Cascade groups
+- Queue priority
+- Automatic redirection
+- First in first out queue routing
+- Return to queue
+- Auto answer
+- Post-session transfer
+- Virtual agent to virtual agent transfers
+- Virtual agent to human agent transfers
+- Emergency queue shutdown
+
+-
+
+Channels
+
+-
+
+Call and chat settings
+
+- Agent messages and notifications
+- Send reserved data properties
+- Ending a call or chat
+- Handling unauthenticated consumers
+- Monitoring live calls and chats
+- After hour deflection for calls and chats
+- Barge
+- Transfer history and queue information in the agent adapter
+
+-
+
+Voice calling
+
+- Call settings
+- Call recording
+- Call recording data storage
+- Call waiting
+- Contact lists
+- Configure the caller experience
+- Call recovery features
+- Customer satisfaction ratings
+- Block phone numbers
+- Domestic phone number porting process
+-
+
+Bring your own carrier (BYOC)
+
+- BYOC Guide
+- BYOC IP allow list
+- SIP URIs
+
+- Direct phone numbers
+- Telephony partners
+
+-
+
+Mobile and web chat settings and features
+
+- Chat settings
+- External deflection links
+- Consumer management
+- Developer settings
+- Chat check-in
+- Sensitive data redaction
+- Agent chat response time
+- Dismiss inactive chats
+- Rich messaging and file attachments
+- Chat live translation
+- Chat shortcuts
+- Proactive web SDK triggers
+- Message preview
+- Chat transcripts and chat history
+- Pre-session smart actions
+- Transfer limits for chats
+- Customer satisfaction ratings
+- In-session SmartActions
+
+-
+
+SMS
+
+- Overview
+- SMS chat settings
+- Wait time SMS
+- In call SMS
+- App download SMS
+- Direct SMS numbers
+- Consumer privacy
+
+-
+
+Email channel
+
+- Overview
+- Set up external storage for email
+- Configure the email channel
+- Assigned agent tags
+- Transfer email sessions to a queue
+- Prevent email reassignment
+- Configure your email channel for OAuth with Google Cloud
+- Configure your email channel for OAuth with Microsoft
+- Email OAuth profiles and Microsoft 365 client credentials
+
+-
+
+Conversational AI
+
+-
+
+Virtual agents
+
+- About virtual agents
+- Create and integrate CX Agent Studio agents
+- Create and integrate Dialogflow agents
+- Create virtual agents
+- Assign virtual agents to queues
+- Virtual agents for SMS
+- Virtual agents with CRMs
+- Create virtual task assistants
+- Wait-time virtual agents for calls
+- Virtual agent aliases
+- Pass data parameters
+- Custom payloads
+- Custom events
+- Play pre-recorded audio
+- Get the record ID in Dialogflow
+- Post events for virtual task assistants
+- Virtual agent language mapping
+- Virtual agent A/B testing
+- Call companion
+
+- Agent Assist
+-
+
+Customer Experience Insights
+
+- Customer Experience Insights Setup Guide
+- Customer Experience Insights audio redaction
+
+- Disposition codes and lists
+
+-
+
+Disposition timing
+
+- Configure disposition timing
+- Disposition timing agent experience
+- Disposition codes API
+
+- Smart disposition
+
+- External storage
+
+- Customer abandoned details
+
+- Remove end-user data
+
+-
+
+Advanced configuration
+
+-
+
+Control access
+
+- VPC Service Controls
+-
+
+Private Service Connect
+
+- Overview
+- Set up private ingress
+- Set up private egress
+
+- Custom constraints
+
+-
+
+Outbound campaigns
+
+- Campaign management
+- Predictive campaigns
+- Progressive campaigns
+- Answering machine detection for progressive campaigns
+- Preview campaigns
+- Call blending
+- Time zone list management
+- Company Do Not Call list
+- Alvaria advanced list management
+
+-
+
+Session data export
+
+- Send SDK custom data
+-
+
+Raw data export
+
+- Raw data export
+- Raw data export dictionary
+- Raw data export JSON schema
+
+- QM and SIPREC integration
+-
+
+QM session event data
+
+- QM chat session event data
+- QM call session event data
+
+- Verint integration
+- External session events
+
+- Screen Share
+
+-
+
+Secure payments
+
+- Add payment providers
+- Verify the configuration
+- Troubleshooting
+
+- Microsoft Teams
+
+-
+
+Agent interfaces
+
+- Getting started for agents
+
+- Configure the agent experience
+
+-
+
+Agent desktop
+
+- Overview
+- General desktop settings
+- Create desktop layouts
+- Agent Assist hub
+- Session data feed
+- Configure custom panels
+- Configure desktop layouts for agents
+- Configure announcements
+- Use the agent desktop
+
+-
+
+Chat adapter
+
+- Handle a chat
+- Transfer a chat
+- Check spelling and grammar
+- Use data collection forms
+- User profile flags for chat
+- View previous chats and download chat transcripts
+- View agent chat statistics
+- Live translation in the chat adapter
+- Configure SMS chat
+
+-
+
+Call adapter
+
+- Receive and make calls
+- In-call interface
+- Menus and settings
+- Transfer calls
+- Use contacts
+- Listen to voicemail messages
+- Emergency and special services calling
+- Add a third party to a call
+- End a call
+- User profile flags for calls
+- Send SMS to launch SmartActions
+- Agent extensions
+
+- Email adapter
+
+-
+
+Agent adapter configuration
+
+- Workstation and software requirements
+- Domain-based access control
+- IP allow list
+- Citrix Workspace
+- Use Screen Share
+- Data collection forms
+- Troubleshooting
+- Setting internet time protocol
+- Handling payments
+- Localized languages
+- Display session data in the agent adapter
+
+-
+
+Reporting and analytics
+
+- Data dictionary and references
+
+- Target metrics
+
+- Session type terminology
+
+-
+
+Session metadata
+
+- Session metadata
+- Call session metadata
+- Chat session metadata
+- Chat transcript metadata
+
+- View log entries
+
+- Understanding log entries
+
+- Reason codes and statuses
+
+- Virtual agent reason codes
+
+-
+
+Real-time dashboards and monitoring pages
+
+- Landing page metrics
+- Calls
+- Chats
+- Call dashboard
+- Chat dashboard
+- Performance metrics dashboard
+- Queue reports dashboard
+- Queues monitoring page
+- Voice virtual agent dashboard
+- Chat Virtual agent dashboard
+- Explorable metrics in real-time call and chat dashboards
+- Call or chat view only
+- Agent monitoring page
+- View connected chats
+- Real-Time email notifications for call and agent metrics
+
+- Audit log dashboard
+
+-
+
+Standard reports
+
+- Creating and viewing standard reports
+- Agents and teams datasets
+- Interactions datasets
+- Queue datasets
+- Supervisory monitoring dataset
+- Virtual agent datasets
+- Voicemail details dataset
+- Campaign datasets
+
+-
+
+Advanced reporting dashboards
+
+- Advanced reporting dashboards
+-
+
+Dashboards
+
+- Performance overview
+- Real-time channel performance
+- Queue monitoring
+- Agent monitoring
+- Real-time Connected - Calls
+- Real-time Connected - Chats
+- Channel interval
+- Transfer
+- Queue group
+- Queue performance
+- Queue interval
+- All interactions
+- Failed sessions
+- Abandons
+- Screen Share
+- Agent performance
+- Agent availability
+- Agent activity timeline
+- Virtual agent
+- Email
+- Campaigns
+- CSAT
+- Deflections
+- Dispositions
+- Missed interactions
+- Voicemails
+
+- Use dashboards
+- Real-time operations and monitoring
+- Historical analysis and service level deep-dives
+-
+
+Advanced capabilities
+
+- Advanced capabilities
+-
+
+Looks
+
+- Manage Looks
+- Save a Look to a dashboard
+- Link a Look to a dashboard
+
+-
+
+Create a dashboard
+
+- Create a dashboard from a Look
+- Create a dashboard from an existing metrics tile
+
+-
+
+Edit a dashboard
+
+- Add metrics tiles to a dashboard
+- Rename a metrics tile
+
+- Manage folders
+
+-
+
+CRM integrations
+
+-
+
+Custom CRM
+
+- Custom CRM guide
+- EspoCRM reference implementation
+- Generic API error handling
+
+- Freshdesk
+
+-
+
+HubSpot
+
+- HubSpot
+- Configure HubSpot record creation
+- HubSpot lookups
+- Do Not Call for HubSpot
+- HubSpot custom field mapping
+
+-
+
+Kustomer
+
+- Kustomer
+- Kustomer integration guide
+
+- Microsoft Dynamics
+
+- Oracle
+
+-
+
+Salesforce
+
+- Salesforce installation guide
+- Salesforce integration guide
+- Schedule calls with Salesforce
+-
+
+Encryption
+
+- Enable encryption on standard properties
+- Enable exact search queries for encrypted phone fields
+- App setup
+
+- Salesforce package changelog
+
+- ServiceNow
+
+-
+
+Zendesk
+
+- Integration guide
+- Installation guide
+- App setup
+
+-
+
+CRM integration features
+
+- CRM record creation
+- CRM default administrator
+- Set up external storage for CRMs
+- Session metadata
+- Rate limits
+- Skip CRM account and record creation
+- CRM custom field mapping
+- Session data mapping by CRM
+- Priority user segments
+
+- Egress IP addresses
+
+-
+
+API and references
+
+- API credentials
+
+- Authentication context
+
+-
+
+Manager API
+
+- Overview
+- Agent endpoints
+- Agent activity endpoints
+- Campaign endpoints
+- Call endpoints
+- Chat endpoints
+- Email endpoints
+- Menu endpoints
+- Team endpoints
+- User status endpoints
+- Pagination and tailing
+
+-
+
+Apps API
+
+- Overview
+- Agent status endpoints
+- Bulk user management endpoints
+- Call endpoints
+- Campaign endpoints
+- Chat endpoints
+- Screen Share endpoint
+- Queue endpoints
+- Company Do Not Call list endpoints
+- Contact data endpoints
+- End users endpoints
+- Force agent logout endpoints
+- SMS endpoints
+- Wait time endpoints
+- The queue status endpoint
+- Get user configuration data
+- Mid-Session Authentication by API
+- Add a third party to a call
+- Get email sessions and messages
+- Emergency shutdown
+
+- Reporting API
+
+-
+
+Chat Platform API
+
+- Chat platform API guide
+- Webhooks for the chat API platform
+- Agent file attachments with the chat platform API
+- Use virtual task assistants with the chat API platform
+- CSAT in the chat API
+- Resume a chat
+- Chat platform API endpoints
+
+- SMS API
+
+- Callback call API
+
+- Bulk user management API
+
+- Bulk email status endpoint
+
+- Estimated wait time API
+
+-
+
+SDK guides
+
+- About the SDKs
+
+-
+
+Mobile SDK
+
+- Overview
+- Multiple mobile apps
+-
+
+Android
+
+- Android SDK
+- Flutter for Android
+- React Native for Android
+
+-
+
+iOS
+
+- iOS SDK
+- Flutter for iOS
+- React Native for iOS
+
+- Chat customization guide
+
+-
+
+Headless mobile SDK
+
+-
+
+Headless mobile SDK for Android
+
+- Get started
+- Queues, channels, and chat
+- Voice, screen share, scheduled calls, and email
+- Smart actions, attachments, and deflection
+- Advanced topics, localization, and post-session flows
+
+-
+
+Headless mobile SDK for iOS
+
+- Get started
+- Queues, channels, and chat
+- Voice, screen share, scheduled calls, and email
+- Smart actions, attachments, and deflection
+- Advanced topics, localization, and post-session flows
+
+-
+
+Web SDK v3
+
+-
+
+Web SDK v3 guide
+
+- Getting started
+- Authenticate
+- Supported features
+- Theme customization
+- Customize messages and translations
+- API reference
+
+- Web SDK v3 strings guide
+- Web SDK v3 examples
+- Upgrade from web SDK v2 to v3
+
+-
+
+Web SDK v2 (deprecated)
+
+- Installation guide
+- API reference
+- Events
+- String reference
+
+-
+
+Headless web SDK
+
+- Guide
+- Methods
+- Events
+
+- End user authentication
+
+-
+
+Troubleshoot and FAQs
+
+- FAQs
+
+- Troubleshooting
+
+- Contact center terms glossary
+
+- Audit logging
+
+-
+
+Get Started
+
+-
+
+Get Started with Google Cloud
+
+-
+
+Product List
+
+-
+
+Cloud Customer Care
+
+-
+
+Featured Products
+
+-
+
+Agent Platform
+
+-
+
+Apigee API Management
+
+-
+
+BigQuery
+
+-
+
+Compute Engine
+
+-
+
+Cloud CDN
+
+-
+
+Cloud Run
+
+-
+
+Cloud Storage
+
+-
+
+Cloud SQL
+
+-
+
+Gemini Enterprise
+
+-
+
+Google Kubernetes Engine
+
+-
+
+Looker
+
+-
+
+Cross-product Tools
+
+-
+
+Access and resources management
+
+-
+
+Costs and usage management
+
+-
+
+Infrastructure as code
+
+-
+
+SDK, languages, frameworks, and tools
+
+-
+
+Technology Areas
+
+-
+
+AI and ML
+
+-
+
+Application development
+
+-
+
+Application hosting
+
+-
+
+Compute
+
+-
+
+Data analytics and pipelines
+
+-
+
+Databases
+
+-
+
+Distributed, hybrid, and multicloud
+
+-
+
+Industry solutions
+
+-
+
+Migration
+
+-
+
+Networking
+
+-
+
+Observability and monitoring
+
+-
+
+Security
+
+-
+
+Storage
+
+-
+
+Home
+
+-
+
+Documentation
+
+-
+
+AI and ML
+
+-
+
+Google Cloud CCaaS
+
+-
+
+User Guides
+
+Send feedback
+
+Agent Assist
+
+Stay organized with collections
+
+Save and categorize content based on your preferences.
+
+This page shows you how to set up Agent Assist for
+Contact Center AI Platform (CCAI Platform). Agent Assist provides in-the-moment assistance
+to your human agents, helping them resolve customer issues faster and with
+greater accuracy.
+
+Set up Agent Assist
+
+This section shows you how to set up Agent Assist.
+
+Service account requirements
+
+To use Agent Assist, you need to create a
+Google Cloud Service Account and key in
+the project where you created your Agent Assist conversation
+profile . In addition, you must grant the following
+IAM roles to your service account:
+
+- Dialogflow Agent Assist
+Client
+
+- Dialogflow API Admin
+
+- Data Labeling Service Admin
+
+Note: Failure to grant the correct IAM role prevents
+Agent Assist from working correctly. Caution: Follow Google's best practices for managing service account
+keys .
+
+Add an Agent Assist platform
+
+To add an Agent Assist platform, follow these steps:
+
+- In the CCAI Platform portal, click Settings > Developer Settings .
+If you don't see the Settings menu, click menu Menu .
+
+- Go to the Agent Assist Platform pane, and then click Add platform .
+The Add an Agent Assist platform dialog appears.
+
+- In the Name field, enter a name for your platform.
+
+- In the Service field, select CCAI Conversation Profile , and then
+click Create .
+
+- Click Upload key to upload your JSON service account key. For more
+information, see Service account
+requirements .
+
+- Click close Close to close the
+dialog.
+
+Configure Agent Assist for calls globally
+
+You can use Agent Assist capabilities in the agent desktop or the call
+adapter, but not both.
+
+To configure Agent Assist for calls globally, follow these steps:
+
+- In the CCAI Platform portal, click Settings > Call . If you don't
+see the Settings menu, click menu
+Menu .
+
+- Go to the Agent Assist pane, and then click the Agent Assist toggle
+to the on position.
+
+- In the Knowledge & Guidance section, select one of the following
+options:
+
+- Agent Assist Hub . Select this option to use knowledge assist, agent
+coaching, and conversation summarization in the Agent Assist
+Hub panel of the agent desktop.
+
+- Generative Knowledge Assist . Select this option to use generative
+knowledge assist in the call adapter.
+
+- In the Conversation Insights section, select the Agent Assist
+capabilities that you want, and then click Save
+Agent Assist .
+
+Configure Agent Assist for chats globally
+
+You can use Agent Assist capabilities in the agent desktop or the chat
+adapter, but not both.
+
+To configure Agent Assist for chats globally, follow these steps:
+
+- In the CCAI Platform portal, click Settings > Chat . If you don't
+see the Settings menu, click menu
+Menu .
+
+- Go to the Agent Assist pane, and then click the Agent Assist toggle
+to the on position.
+
+- In the Knowledge & Guidance section, select one of the following
+options:
+
+- Agent Assist Hub . Select this option to use knowledge assist, agent
+coaching, and conversation summarization in the Agent Assist
+Hub panel of the agent desktop.
+
+- Generative Knowledge Assist . Select this option to use generative
+knowledge assist in the chat adapter.
+
+- In the Conversation Insights section, select the Agent Assist
+capabilities that you want. If you select the
+Spelling and Grammar Check checkbox, then the following two checkboxes
+appear:
+
+- Allow agents to turn on/off automatic checks : Select this checkbox
+to let agents turn on and off spelling and grammar check in the chat
+adapter.
+
+- Allow agents to select languages : Select this checkbox to let agents
+select the language that the chat adapter uses when checking spelling
+and grammar.
+
+- Click Save Agent Assist .
+
+Configure Agent Assist at the queue level
+
+To configure Agent Assist at the queue level, follow these steps:
+
+- In the CCAI Platform portal, click Settings > Queue . If you don't
+see the Settings menu, click menu
+Menu .
+
+- Depending on the channel you want, click Edit / View in one of the
+following panes: IVR (Interactive Voice Response) , Mobile , or
+Web .
+
+- Click a leaf queue.
+
+- In the Settings pane, under Agent Assist , click Configure . The
+Agent Assist Profile Configuration pane appears.
+
+- In the Platform Name field, select a platform that you added
+previously . The Profile Name field
+appears.
+
+- In the Profile Name field, select a profile.
+
+Note: If you intend to use the spelling and grammar Agent Assist
+capability, select the spelling-and-grammar profile.
+
+- Click Save . The Settings pane appears.
+
+- Under Agent Assist , click the Enable Agent Assist toggle to the on
+position.
+
+Note: If you click the Agent Assist toggle to the off position, you lose
+your Agent Assist configuration.
+
+Configure Agent Assist at the team level
+
+You can configure Agent Assist at the team level for sessions that
+aren't associated with a queue. This lets you use Agent Assist with the
+following session types:
+
+- Calls to direct phone numbers
+
+- Calls to agent extension numbers
+
+- Outbound calls where no queue is selected
+
+- Chats transferred directly to another agent
+
+Note: When a chat is transferred, the originating agent and the receiving
+agent see Agent Assist as it's configured for their respective
+teams or queues. This also applies to transfers of direct inbound calls.
+
+If an agent belongs to multiple teams, there's a hierarchy of priority that
+determines which team's settings apply to the agent. For more information, see
+Team priority when an agent belongs to multiple
+teams .
+
+To configure Agent Assist at the team level, follow these steps:
+
+- In the CCAI Platform portal, click Settings > Users & Teams . If
+you don't see the Settings menu, click menu Menu .
+
+- For the team that you want to edit, click edit edit icon . The Edit Team pane
+appears.
+
+- Go to the Agent Assist section, and then click expand_more arrow-down-icon to expand the
+section.
+
+- Click Configure . The Agent Assist Profile Configuration pane
+appears.
+
+- In the Platform Name field, select a platform that you added
+previously . The Profile Name field
+appears.
+
+- In the Profile Name field, select a profile.
+
+Note: If you intend to use the spelling and grammar Agent Assist
+capability, select the spelling-and-grammar profile.
+
+- Click Save .
+
+- Click the Enable Agent Assist toggle to the on position.
+
+Note: If you click the Agent Assist toggle to the off position, you lose
+your Agent Assist configuration.
+
+Agent Assist for calls
+
+The following call capabilities are available with Agent Assist. To
+enable these capabilities, select them when you turn on and configure
+Agent Assist for calls .
+
+- Knowledge assist . Provides suggestions for knowledge articles to human
+agents during a call. These suggestions are based on the dialog between the
+agent and the end-user. An agent can examine the suggestions and decide
+which to share with the end-user. You must create a knowledge
+base to use knowledge assist. For quota requirements, see
+Generative knowledge assist .
+
+- Generative knowledge assist . Provides suggestions for generated
+knowledge articles to human agents during a call. These suggestions are
+based on the dialog between the agent and the end-user. For more
+information, see generative knowledge
+assist . For quota
+requirements, see Generative knowledge
+assist .
+
+- Agent coaching . This capability is available only in the
+Agent Assist hub panel in the agent desktop.
+Agent coaching provides guidance to agents in the form of coaching cards
+that appear during a session. These cards can include guidance on what to
+say, compliance reminders, or suggestions for actions to take next.
+
+- Proactive generative knowledge assist . Follows the ongoing conversation
+between an agent and end-user. It proactively provides search query
+suggestions based on the conversation context. For more information, see
+generative knowledge
+assist . For quota
+requirements, see Proactive generative knowledge
+assist .
+
+- Sentiment analysis . Analyzes messages in real time from both the human
+agent and the end-user to determine emotional intent. The score is visible
+in the agent adapter. For quota requirements, see Sentiment
+analysis .
+
+- Real-time call transcription . Transcribes calls in real time for agents
+to reference during the call or for analysis after the call. For quota
+requirements, see Voice transcription .
+
+- Generative AI session summarization . Displays a generated summary in the
+agent adapter when the call enters wrap-up. If there was a single human
+agent in the session, the summary is for the entire session. If there were
+multiple human agents in the session, the session is divided into segments,
+one for each human agent that participated. In that case, each human agent
+sees a summary for the segment that they participated in. An agent can
+insert the summary, along with their own notes, during wrap-up. The agent
+can then submit the summary and notes to your CRM or external storage,
+depending on your configuration. For more information, see Summarization
+with custom
+sections . For quota
+requirements, see Summarization .
+
+- Summarization automatic evaluation . Assesses the quality of AI generated
+summaries based on three metrics: accuracy, completeness, and adherence.
+This feature helps to evaluate the quality of summarization generators,
+which is crucial when tuning custom section definitions or upgrading
+versions that affect summarization quality. For more information, see
+Summarization automatic
+evaluation . For quota
+requirements, see Summarization
+autoevaluation .
+
+Agent experience
+
+The following sections explain the agent experience for each
+Agent Assist capability.
+
+Knowledge assist
+
+This feature follows a conversation between a live agent and an end-user
+and provides the live agent with relevant document suggestions.
+Agents are alerted to knowledge assist document suggestions when the
+Agent Assist icon in the agent adapter has a green dot next to it.
+
+- Click the Agent Assist icon to view the suggestions in the Knowledge tab
+in the agent adapter.
+
+- Click the External Link icon next to a suggested article to share a
+document with the end-user.
+
+Generative knowledge assist
+
+Note: If a call is transferred to another agent, the knowledge articles will
+remain accessible to the new agent until the session ends or the transferring
+agent exits.
+To see suggestions from generative knowledge assist, follow these steps:
+
+- Start a voice call :
+
+- As soon as a voice support session begins, the generative AI knowledge
+assist panel will become active.
+
+- View knowledge suggestions :
+
+- The system listens to the ongoing conversation and generates knowledge
+suggestions based on both the agent's and end-user's dialogue.
+
+- These suggestions appear as Clickable tiles in the
+Contact Center AI Platform agent voice adapter.
+
+- Each tile includes a Title and a short Preview of the article .
+Clicking the tile opens the full article in a new browser tab, so agents
+can view more detailed information.
+
+- Searching for articles :
+
+- If agents need to search for a specific topic, they can manually enter
+keywords in the Knowledge base search field within the same panel.
+
+- Matching articles will appear in a similar tile format, allowing
+agents to click through and view the content.
+
+Real-Time sentiment analysis
+
+Sentiment Analysis evaluates the conversation between a human agent and an
+end-user to determine emotional intent. The analysis is generated in real-time
+to display the sentiment of the present session, or as a one-time score upon
+Virtual Agent escalation. Sentiment Analysis is available for both Voice and
+Chat.
+
+For Voice : The Sentiment feature panel displays on the Agent Adapter during a
+live session.
+
+Sentiment Analysis breakdown
+
+The Real-Time Sentiment Analysis displays 3 scores: last, session, and previous
+leg.
+
+A ( -- ) displays when no score is available.
+
+| | |
+| --------- | --------------------------------------------------------------------- |
+| last | sentiment score for the last consumer response (updates in real-time) |
+| session | current average sentiment score (updates in real-time) |
+| prev. leg | average sentiment score of the previous segment |
+
+There are three sentiments types (neutral, happy, and negative) in the Real-Time
+Sentiment Analysis and scores displayed fall into the following ranges:
+
+- Over 63 = Happy
+
+- Between 38 and 63 = Neutral
+
+- Below 38 = Negative
+
+During the session, the Real-Time Sentiment Analysis scores are sent to the
+Agent Adapter. After the session, the session's average score will be posted in
+the CRM ticket.
+
+Generated session summarization
+
+If configured , you can add a generated summarization to
+your wrap-up notes for the segment of the call that you handled.
+
+To add a generated session summarization to your wrap-up notes, follow these
+steps:
+
+- End a call in the call adapter. The Wrap-up pane appears.
+
+- In the Notes field, add your notes.
+
+- Click Agent Assist . A generated session
+summary appears.
+
+- Click Insert summary to add the summary to your notes.
+
+- Edit or add to the notes as needed, and then click Submit .
+
+Agent Assist for chat
+
+The following chat capabilities are available with Agent Assist. To
+enable these capabilities, select them when you turn on and configure
+Agent Assist for chat .
+
+- Smart reply . Provides chat responses to your human agents in real time
+during a conversation. For quota requirements, see Smart
+reply .
+
+- Generative knowledge assist . Provides suggestions for generated
+knowledge articles to human agents during a chat. These suggestions are
+based on the dialog between the agent and the end-user. For more
+information, see generative knowledge
+assist . For quota
+requirements, see Generative knowledge
+assist .
+
+- Agent coaching . This capability is available only in the
+Agent Assist hub panel in the agent desktop.
+Agent coaching provides guidance to agents in the form of coaching cards
+that appear during a session. These cards can include guidance on what to
+say, compliance reminders, or suggestions for actions to take next.
+
+- Proactive generative knowledge assist . Follows the ongoing conversation
+between an agent and end-user. It proactively provides search query
+suggestions based on the conversation context. For more information, see
+generative knowledge
+assist . For quota
+requirements, see Proactive generative knowledge
+assist .
+
+- Sentiment analysis . Analyzes messages in real time from both the human
+agent and the end-user to determine emotional intent. The score is visible
+in the agent adapter. For quota requirements, see Sentiment
+analysis .
+
+- Generative AI session summarization . Displays a generated summary of the
+conversation when the chat session enters wrap-up. This summary provides a
+brief overview of the chat session, including the resolution, situation, and
+action. If there are multiple segments in the session, the summary is
+available at the segment level. A segment is created each time there is a
+transfer to a human or virtual agent. The agent can insert the summary along
+with their own notes. The agent can then submit the summary and notes to
+your CRM or external storage, depending on your configuration. For quota
+requirements, see Summarization .
+
+- Spelling and grammar correction . Provides spelling and grammar
+suggestions for messages that agents type into the message field of the chat
+adapter. Spelling and grammar correction is available for the Mobile, Web,
+SMS, and WhatsApp channels. For quota requirements, see Before you
+begin in the Agent Assist
+documentation.
+
+Important: Spelling and grammar correction is in
+Preview . To
+enable spelling and grammar correction, contact your Google Cloud account
+team to request access. After you have access, the option to select
+Spelling and grammar correction appears in the Conversational
+Profiles settings page. For more information, see Create conversation
+profile .
+
+Agent experience
+
+The following sections explain the agent experience for each
+Agent Assist capability.
+
+Smart Reply
+
+Smart Reply suggests chat responses to the agent using context from the ongoing
+conversation. The suggested responses are in bubbles above the text entry box.
+
+How it works : Suggestions appear above the text entry field. Select the
+suggestion that you want and paste it into the field and send the reply to the
+end-user.
+
+Knowledge Assist
+
+This feature follows a conversation between a human agent and an end-user and
+provides the human agent with relevant document suggestions.
+
+How it works : The Knowledge Assist button is located in the top right hand
+corner of the Agent Adapter. A pink circle indicates that articles are
+available. Click the icon to show the articles. The icon expands to show a list
+of articles.
+
+Click the Share button next to the article to send it to the end-user.
+
+Generative knowledge assist
+
+To see suggestions from generative knowledge assist, follow these steps:
+
+- Start a chat session :
+
+- Once the chat session is active, Generative AI Knowledge Assist begins
+providing suggestions based on the conversation.
+
+- View knowledge suggestions :
+
+- As the chat continues, the system analyzes both end-user and agent
+messages and displays relevant article suggestions as Clickable tiles .
+
+- Each tile shows a Title and a Preview snippet . Click the tile
+to open the article in a new tab for further reading.
+
+- Searching for articles :
+
+- Agents can manually search for specific knowledge articles by entering
+keywords into the Knowledge base search field
+
+- Search results appear as tiles, similar to automatic suggestions, and can
+be clicked to view the article
+
+Note: If a chat is transferred to another agent, the knowledge articles
+remain accessible to the new agent until the session ends or the transferring
+agent exits.
+
+Real-Time Sentiment Analysis
+
+Sentiment Analysis evaluates the conversation between a human agent and end-user
+to determine emotional intent. The analysis is generated in real-time to display
+the sentiment of the present session, or as a one-time score upon Virtual Agent
+escalation. Sentiment Analysis is available for both Voice and Chat.
+
+Sentiment Feature Panel
+
+For Chat : The Sentiment feature panel will be displayed in an
+open state by default for all new chats. Click the X or the
+Sentiment Stars Icon to open or hide the panel.
+
+Sentiment Analysis breakdown
+
+The Real-Time Sentiment Analysis displays 3 scores: last, session, and previous
+leg.
+
+A ( -- ) displays when no score is available.
+
+| Score | Description |
+| --------- | --------------------------------------------------------------------- |
+| last | Sentiment score for the last consumer response. Updates in real time. |
+| session | Current average sentiment score. Updates in real time. |
+| prev. leg | Average sentiment score of the previous segment. |
+
+There are three sentiments types (neutral, happy, and negative) in the Real-Time
+Sentiment Analysis and scores displayed fall into the following ranges:
+
+- 40-75 = Neutral
+
+- Over 75 = Happy
+
+- Below 30 = Negative
+
+During the session, the Real-Time Sentiment Analysis scores are sent to the
+Agent Adapter. After the session, the session's average score will be posted in
+the CRM ticket.
+
+Generated session summarization
+
+If configured , you can add a generated summarization to
+your wrap-up notes for the segment of the chat session that you
+handled.
+
+To add a generated segment session summarization to your wrap-up notes, follow
+these steps:
+
+- End a chat in the chat adapter. The Wrap-up pane appears.
+
+- In the Notes field, add your notes.
+
+- Click Agent Assist . A generated session
+summary appears.
+
+- Click Insert summary to add the summary to your notes.
+
+- Edit or add to the notes as needed, and then click Submit .
+
+Interaction history
+
+You can configure CCAI Platform to display the support interaction
+history for an end-user in the agent adapter during a session. This provides
+context in real time to help agents provide a better support experience and
+improve handle time. Managers can also view an end-user's interaction history
+while monitoring sessions in real time.
+
+Saving session summarizations for interaction history requires integration with
+a CRM or configuring external storage .
+
+Before you begin
+
+Before you can use interaction history, you must do the following:
+
+- Set up Agent Assist .
+
+- Do one of the following, or both, depending on your use case:
+
+- Configure session summarization for calls. To do this, follow these
+steps:
+
+- Turn on and configure Agent Assist for
+calls . In the Agent Assist pane, select the
+Gen AI session Summarization and Call details view
+checkboxes.
+
+- Click Save Agent Assist .
+
+- Configure session summarization for chat. To do this, follow these
+steps:
+
+- Turn on and configure Agent Assist for
+chat . In the Agent Assist pane, select the
+Gen AI session Summarization and Chat details view
+checkboxes.
+
+- Click Save Agent Assist .
+
+Configure interaction history
+
+To configure interaction history, do the following:
+
+- In the CCAI Platform portal, click Settings > Operation
+Management . If you don't see the Settings menu, click menu Menu .
+
+- Go to the Interaction History pane.
+
+- Do one of the following, or both, depending on your use case:
+
+- For Call , select the Session Summary checkbox.
+
+- For Chat , select the Session Summary checkbox.
+
+- For Data Retrieval , select the period of time for which you want to
+retrieve interaction history. Retrieving interaction history doesn't delay
+the start of a call or chat session because the data is loaded into the
+agent adapter after the session connects.
+
+- Click Save .
+
+Configure external storage to save session summaries
+
+If your instance is not integrated with a CRM, you need to configure external
+storage to save session summaries that can appear in interaction history.
+
+To configure external storage to save session summaries, follow the instructions
+in External storage , while including the following steps:
+
+- Select the Session Summaries checkbox.
+
+- For Session Summaries , add a path for your session
+summaries—for example,
+session-summaries/{simple_session_type}-{session_id} .
+
+View session summaries
+
+You can view historical and ongoing session summaries when viewing a connected
+call or chat session. Each session summary includes a summary for the entire
+session as well as summaries for each completed session segment.
+
+To view session summaries, follow these steps:
+
+- In the CCAI Platform portal, click Calls > Connected . If you
+don't see the Calls menu, click menu
+Menu . The Connected Calls pane appears.
+
+- In the Actions column, for the connected call that you want, click more_horiz More and then Call Details .
+The interaction history appears in the Call Details dialog.
+
+To view interaction history for a connected chat session, follow these steps:
+
+- In the CCAI Platform portal, click Chat > Connected . If you don't
+see the Chat menu, click menu
+Menu . The Connected Chats pane appears.
+
+- In the Actions column, for the connected chat that you want, click more_horiz More and then Chat Details .
+The interaction history appears in the Chat Details dialog.
+
+Agent experience
+
+Agents can view interaction history from the agent adapter in real time.
+
+To view interaction history from the call adapter, follow these steps:
+
+- Answer a call. For more information, see Agent call
+adapter .
+
+- Click Details . The Call details pane appears.
+
+- Click Previous interactions . The Previous interactions pane appears.
+If you have previous interactions, they appear in this pane. Otherwise,
+No summary available appears.
+
+- Click Generated summaries to see generated summaries for each
+interaction.
+
+- Click chevron_right Forward next to
+an interaction to see an expanded view of the generated summary.
+
+To view interaction history from the chat adapter, follow these steps:
+
+- Answer a chat request. For more information, see Handle a
+chat .
+
+- Click Details . The Details pane appears.
+
+- Click Previous interactions . The Previous interactions pane appears.
+If you have previous interactions, they appear in this pane. Otherwise,
+No summary available appears.
+
+- Click Generated summaries to see generated summaries for each
+interaction.
+
+- Click chevron_right Forward next to
+an interaction to see an expanded view of the generated summary.
+
+Send feedback
+
+Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License , and code samples are licensed under the Apache 2.0 License . For details, see the Google Developers Site Policies . Java is a registered trademark of Oracle and/or its affiliates.
+
+Last updated 2026-12-03 UTC.
+
+Need to tell us more?
+
+[[["Easy to understand","easyToUnderstand","thumb-up"],["Solved my problem","solvedMyProblem","thumb-up"],["Other","otherUp","thumb-up"]],[["Hard to understand","hardToUnderstand","thumb-down"],["Incorrect information or sample code","incorrectInformationOrSampleCode","thumb-down"],["Missing the information/samples I need","missingTheInformationSamplesINeed","thumb-down"],["Other","otherDown","thumb-down"]],["Last updated 2026-12-03 UTC."],[],[]]
+
+-
+
+Products and pricing
+
+-
+
+See all products
+
+-
+
+Google Cloud pricing
+
+-
+
+Google Cloud Marketplace
+
+-
+
+Contact sales
+
+-
+
+Support
+
+-
+
+Community forums
+
+-
+
+Support
+
+-
+
+Release Notes
+
+-
+
+System status
+
+-
+
+Resources
+
+-
+
+GitHub
+
+-
+
+Getting Started with Google Cloud
+
+-
+
+Code samples
+
+-
+
+Cloud Architecture Center
+
+-
+
+Training and Certification
+
+-
+
+Builders Hub
+
+-
+
+Engage
+
+-
+
+Blog
+
+-
+
+Events
+
+-
+
+X (Twitter)
+
+-
+
+Google Cloud on YouTube
+
+-
+
+Google Cloud Tech on YouTube
+
+-
+
+Android
+
+-
+
+Chrome
+
+-
+
+Firebase
+
+-
+
+Google AI
+
+-
+
+About Google
+
+-
+
+Privacy
+
+-
+
+Site terms
+
+-
+
+Google Cloud terms
+
+-
+
+Manage cookies
+
+-
+
+Our third decade of climate action: join us
+
+-
+
+Sign up for the Google Cloud newsletter
+
+Subscribe
+
+-
+English
+
+-
+Deutsch
+
+-
+Español – América Latina
+
+-
+Français
+
+-
+Indonesia
+
+-
+Italiano
+
+-
+Português – Brasil
+
+-
+עברית
+
+-
+中文 – 简体
+
+-
+中文 – 繁體
+
+-
+日本語
+
+-
+한국어

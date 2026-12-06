@@ -1,0 +1,816 @@
+Skip to content
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+-
+-
+-
+-
+-
+-
+
+Navigation Menu
+
+Sign in
+
+-
+Products
+
+-
+Platform
+
+- GitHub Repository hosting, code review, and collaboration
+- Copilot AI coding agent for tasks, projects, and automated work
+
+-
+Build & Ship
+
+- Actions CI/CD and automation
+- Code Quality Quality analysis, fixes, and enforcement
+- Codespaces Cloud development environments
+
+-
+Secure
+
+- Code Security Vulnerability detection and remediation
+- Secret Protection Secret scanning and leak prevention
+
+All Features
+
+-
+Developers
+
+-
+Learn
+
+- Documentation
+- Training
+- Certifications
+
+-
+Build
+
+- Build with Copilot
+- Customize Copilot
+- Integrations
+
+-
+Explore
+
+- Trending repos
+- GitHub Sponsors
+- Developer articles
+
+-
+Changelog
+
+- Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place.
+
+-
+Businesses
+
+-
+By Stage
+
+- Enterprises
+- Small and medium teams
+- Startups
+- Nonprofits
+
+-
+By Industry
+
+- Healthcare
+- Financial services
+- Manufacturing
+- Government
+- See all industries
+
+-
+Evaluate GitHub
+
+- Why GitHub
+- Customer Stories
+- Business insights
+- Trust Center
+
+-
+Add-ons
+
+- GitHub Advanced Security Enterprise-grade code security
+- Copilot for business Enterprise-grade AI features
+- Premium Support Enterprise-grade 24/7 support
+
+-
+Resources
+
+-
+Learn & Connect
+
+- Documentation
+- Resource center
+- Blog
+- Events & webinars
+- Community Forum
+- Customer Stories
+- Integrations
+
+-
+Support
+
+- Customer support
+- Training
+- GitHub Status
+
+-
+Company
+
+- About
+- Partners
+- Changelog
+
+-
+GitHub Universe
+
+- GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.
+
+- Pricing
+
+Search /
+
+Sign in
+Sign up
+Appearance settings
+
+You signed in with another tab or window. Reload to refresh your session.
+You signed out in another tab or window. Reload to refresh your session.
+You switched accounts on another tab or window. Reload to refresh your session.
+
+Dismiss alert
+
+{{ message }}
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+- rb5015
+- ConvoSeer
+
+Repository navigation
+
+-
+- Code
+- Issues
+- Pull requests
+- Actions
+- Projects
+- Security and quality
+- Insights
+
+More items
+
+-
+
+ConvoSeer
+Public
+
+- Notifications You must be signed in to change notification settings
+- Fork 0  ( 0 )
+- Star 0  ( 0 ) You must be signed in to star a repository
+
+About
+
+No description, website, or topics provided.
+
+Resources
+
+Readme
+
+Activity
+
+Stars
+
+0 stars
+
+Watchers
+
+0 watching
+
+Forks
+
+0 forks
+
+Report repository
+
+main
+
+Branches Tags
+
+Go to file
+
+Code
+Open more actions menu
+
+Latest commit
+
+ 
+
+History
+24 Commits
+
+24 Commits
+
+Folders and files
+
+| Name | Name | Last commit message | Last commit date |
+| ------------------ | ------------------ | ------------------- | ---------------- |
+| docs | docs | | |
+| ingest | ingest | | |
+| scripts | scripts | | |
+| services | services | | |
+| streaming | streaming | | |
+| ui | ui | | |
+| .DS_Store | .DS_Store | | |
+| .gitignore | .gitignore | | |
+| README.md | README.md | | |
+| commands.txt | commands.txt | | |
+| docker-compose.yml | docker-compose.yml | | |
+| preprocess.py | preprocess.py | | |
+| View all files | | | |
+
+Repository files navigation
+
+-
+- README
+
+More items
+
+ConvoSeer
+
+Real-time Agent Assist system using RAG (Retrieval-Augmented Generation) for customer service calls. Provides live suggestions to agents based on historical conversation data and sentiment analysis.
+
+Overview
+
+ConvoSeer processes customer service conversations in real-time, analyzes sentiment, and provides agents with contextually relevant response suggestions by searching through a knowledge base of past successful interactions.
+
+Key Features
+
+- Real-time transcription : Live audio-to-text using Whisper (local)
+
+- Streaming processing : Spark Structured Streaming for scalable data processing
+
+- Sentiment analysis : Real-time sentiment scoring of customer utterances
+
+- Semantic search : Vector embeddings for similarity-based retrieval
+
+- RAG-powered suggestions : Context-aware response generation using GPT-4
+
+- Metadata filtering : Filter by industry, product, sentiment
+
+- Live dashboard : Streamlit UI for agent assistance
+
+Architecture
+
+```
+┌─────────────────┐
+│ Live Audio │ ──► Whisper (local)
+│ or Dataset │
+└────────┬────────┘
+│
+▼
+┌─────────────────┐
+│ Kafka │ ◄── calls.raw topic
+│ (Message Bus) │
+└────────┬────────┘
+│
+▼
+┌─────────────────┐
+│ Spark Streaming │ ──► Clean, sentiment, role assignment
+│ (Processing) │
+└────────┬────────┘
+│
+▼
+┌─────────────────┐
+│ Kafka │ ◄── calls.enriched topic
+└────────┬────────┘
+│
+▼
+┌─────────────────┐
+│ Embedder Worker │ ──► Gemini embeddings (gemini-embedding-001)
+└────────┬────────┘
+│
+▼
+┌─────────────────┐
+│ MongoDB Atlas │ ◄── Vector storage + search index
+│ (Vector Store) │
+└────────┬────────┘
+│
+▼
+┌─────────────────┐
+│ RAG Service │ ──► Retrieval + Gemini generation
+└────────┬────────┘
+│
+▼
+┌─────────────────┐
+│ Streamlit UI │ ◄── Agent dashboard
+└─────────────────┘
+
+```
+
+Tech Stack
+
+- Streaming : Apache Kafka, Spark Structured Streaming
+
+- Storage : MongoDB Atlas (vector search)
+
+- ML/AI : OpenAI Whisper (local), Gemini (embeddings & generation), gemini-embedding-001, gemini-2.0-flash
+
+- Backend : FastAPI (Python)
+
+- Frontend : Streamlit
+
+- Infrastructure : Docker Compose
+
+Quick Start
+
+Prerequisites
+
+- Docker & Docker Compose
+
+- Python 3.8+
+
+- MongoDB Atlas account (free tier works)
+
+- Gemini API key - get from https://aistudio.google.com/apikey
+
+1. Clone and setup
+
+```
+git clone https://github.com/yourusername/ConvoSeer.git
+cd ConvoSeer
+
+# Copy environment template
+cp config/env.template .env
+
+# Edit .env with your credentials
+# - GEMINI_API_KEY
+# - MONGODB_URI
+```
+
+2. Start infrastructure
+
+```
+# Start Kafka, Zookeeper, Spark
+docker compose up -d zookeeper kafka spark-master spark-worker
+```
+
+3. Setup MongoDB Atlas
+
+Follow instructions in config/mongodb/SETUP.md :
+
+- Create free cluster
+
+- Create database agent_assist and collection utterances
+
+- Get connection string
+
+- Create vector search index (run scripts/create_vector_index.py )
+
+4. Prepare dataset
+
+```
+# Preprocess raw transcripts
+python3 preprocess.py --input-dir datasets/
+
+# Prepare for pipeline
+python3 scripts/prepare_dataset.py
+```
+
+5. Start services
+
+```
+# Build and start all services
+docker compose up -d embedder embedder-worker rag ui
+
+# Start Spark streaming job
+docker compose exec spark-master spark-submit \
+--packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0 \
+/workspace/streaming/app.py
+```
+
+6. Ingest data
+
+```
+# Replay historical data
+python3 ingest/producer/producer.py \
+--input datasets/prepared/utterances.jsonl \
+--rate 5.0
+```
+
+7. Access UI
+
+Open http://localhost:8501 in your browser
+
+Live Audio Transcription
+
+For real-time voice-to-text:
+
+```
+cd ingest/audio
+
+# Setup (first time only)
+./test_pipeline.sh
+
+# Start live transcription
+source venv/bin/activate
+python live_producer.py --brokers localhost:9092
+```
+
+See ingest/audio/SETUP.md for detailed instructions.
+
+Project Structure
+
+```
+ConvoSeer/
+├── config/ # Configuration files
+│ ├── env.template # Environment variables template
+│ └── mongodb/ # MongoDB setup instructions
+├── datasets/ # Raw transcript data
+│ └── prepared/ # Processed utterances
+├── ingest/
+│ ├── audio/ # Live audio transcription
+│ │ ├── audio_capture.py
+│ │ ├── whisper_transcriber.py
+│ │ └── live_producer.py
+│ └── producer/ # Kafka producer (replay)
+├── streaming/ # Spark Structured Streaming
+│ └── app.py # Main streaming job
+├── services/
+│ ├── embedder/ # Embedding service
+│ │ ├── main.py # FastAPI server
+│ │ └── worker.py # Kafka consumer
+│ └── rag/ # RAG service
+│ ├── main.py # FastAPI server
+│ └── prompts.py # Prompt templates
+├── ui/ # Streamlit dashboard
+│ └── app.py
+├── scripts/ # Utility scripts
+│ ├── prepare_dataset.py
+│ ├── create_vector_index.py
+│ ├── test_kafka.py
+│ └── demo.sh
+├── preprocess.py # Raw data preprocessing
+└── docker-compose.yml # Infrastructure definition
+
+```
+
+Data Flow
+
+Batch Processing (Historical Data)
+
+- Raw transcripts (JSON files) → preprocess.py
+
+- Chunks (chunks.jsonl) → prepare_dataset.py
+
+- Utterances (utterances.jsonl) → Kafka producer
+
+- Kafka (calls.raw) → Spark Streaming
+
+- Enriched (calls.enriched) → Embedder worker
+
+- MongoDB (with embeddings) → RAG service
+
+- UI (agent suggestions)
+
+Live Streaming (Real-time with ~10s windows)
+
+- Microphone → Whisper transcription → calls.raw
+
+- Spark Streaming → Text cleaning + sentiment → calls.enriched + calls.sentiment (windowed)
+
+- RAG Stream Worker → Consumes sentiment windows → Calls RAG service → calls.rag
+
+- Stream API → SSE endpoint → Live UI (real-time updates)
+
+- Embedder worker → Stores enriched data in MongoDB
+
+Configuration
+
+Environment Variables
+
+Required in .env :
+
+```
+# Gemini API
+GEMINI_API_KEY=...
+
+# MongoDB Atlas
+MONGODB_URI=mongodb+srv://...
+MONGODB_DB=agent_assist
+MONGODB_COLLECTION=utterances
+
+# Kafka
+KAFKA_BROKERS=kafka:29092
+KAFKA_TOPIC_RAW=calls.raw
+KAFKA_TOPIC_ENRICHED=calls.enriched
+KAFKA_TOPIC_SENTIMENT=calls.sentiment
+KAFKA_TOPIC_RAG=calls.rag
+
+# Streaming Window Settings
+STREAM_WINDOW_SECONDS=10
+
+# Models
+EMBEDDING_MODEL=gemini-embedding-001
+GENERATION_MODEL=gemini-2.0-flash
+
+# Service URLs (for containers)
+EMBEDDER_URL=http://embedder:8000
+RAG_URL=http://rag:8000
+STREAM_URL=http://stream:8003
+```
+
+Ports
+
+- 2181: Zookeeper
+
+- 9092: Kafka (external)
+
+- 29092: Kafka (internal)
+
+- 7077: Spark master
+
+- 8080: Spark master UI
+
+- 8081: Spark worker UI
+
+- 8001: Embedder API
+
+- 8002: RAG API
+
+- 8003: Stream API (SSE)
+
+- 8501: Streamlit UI
+
+- 8085: Kafka UI
+
+Development
+
+Testing Kafka
+
+```
+# Start Kafka
+docker compose up -d zookeeper kafka
+
+# Test connection
+python3 scripts/test_kafka.py --brokers localhost:9092
+```
+
+Testing Services
+
+```
+# Embedder API
+curl -X POST http://localhost:8001/embed \
+-H " Content-Type: application/json " \
+-d ' {"texts": ["Hello world"]} '
+
+# RAG API
+curl -X POST http://localhost:8002/assist \
+-H " Content-Type: application/json " \
+-d ' {"latest_utterance": "I need help with my policy", "k": 5} '
+```
+
+Monitoring
+
+```
+# Kafka UI
+open http://localhost:8085
+
+# Spark UI
+open http://localhost:8080
+
+# View logs
+docker compose logs -f embedder
+docker compose logs -f rag
+docker compose logs -f spark-master
+```
+
+Troubleshooting
+
+Kafka won't start
+
+```
+# Check logs
+docker compose logs kafka
+
+# Restart
+docker compose restart kafka
+```
+
+Embedder fails
+
+Check OpenAI API key in .env and ensure MongoDB is accessible.
+
+Spark job fails
+
+Ensure Kafka package is included:
+
+```
+--packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0
+```
+
+No suggestions in UI
+
+- Check MongoDB has data: scripts/create_vector_index.py --check
+
+- Check RAG service logs: docker compose logs rag
+
+- Verify embedder is running: curl http://localhost:8001/health
+
+Performance
+
+Benchmarks (Laptop, 2020 M1 MacBook Pro)
+
+- Whisper base : 0.8s to transcribe 5s audio (~6x real-time)
+
+- Spark processing : ~100 msgs/sec
+
+- Embedding : ~50 texts/sec (batched)
+
+- RAG retrieval : ~200ms per query
+
+- End-to-end latency : ~2-3s from speech to suggestion
+
+Scaling
+
+- Kafka : Add partitions for horizontal scaling
+
+- Spark : Add workers with docker compose scale spark-worker=3
+
+- MongoDB : Use sharding for large datasets (>1M docs)
+
+- Embedder : Deploy multiple instances behind load balancer
+
+Dataset
+
+Using AIxBlock 92k Call Center Transcripts:
+
+- https://huggingface.co/datasets/AIxBlock/92k-real-world-call-center-scripts-english
+
+- 92,000 real customer service conversations
+
+- Multiple industries: insurance, healthcare, telecom, automotive
+
+Future Enhancements
+
+- Speaker diarization (auto-detect agent vs customer)
+
+- Voice Activity Detection (skip silence)
+
+- Multi-language support
+
+- Custom fine-tuned models
+
+- A/B testing framework for suggestions
+
+- Analytics dashboard
+
+- WebSocket support for remote audio
+
+- Kubernetes deployment
+
+License
+
+MIT License - see LICENSE file
+
+Contributing
+
+Contributions welcome! Please open an issue or PR.
+
+Acknowledgments
+
+- OpenAI Whisper for speech recognition
+
+- Apache Kafka and Spark for streaming
+
+- MongoDB Atlas for vector search
+
+- AIxBlock for the dataset
+
+Contact
+
+For questions or support, open an issue on GitHub.
+
+About
+
+No description, website, or topics provided.
+
+Resources
+
+Readme
+
+Activity
+
+Stars
+
+0 stars
+
+Watchers
+
+0 watching
+
+Forks
+
+0 forks
+
+Report repository
+
+Releases
+
+Packages
+
+Contributors
+
+Languages
+
+Footer
+
+© 2026 GitHub, Inc.
+
+Footer navigation
+
+-
+Terms
+
+-
+Privacy
+
+-
+Security
+
+-
+Status
+
+-
+Community
+
+-
+Docs
+
+-
+Contact
+
+-
+
+Manage cookies
+
+-
+
+Do not share my personal information
+
+You can’t perform that action at this time.

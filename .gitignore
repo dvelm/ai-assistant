@@ -1,0 +1,33 @@
+# --- segreti: mai nel repository ---
+api.txt
+*.key
+.env
+.env.*
+
+# --- dati locali dell'app ---
+app/data/*
+!app/data/.gitkeep
+app/.tmp/
+.tmp/
+
+# --- modelli scaricati (troppo grandi) ---
+app/models/models--*/
+app/models/*.bin
+app/models/*.gguf
+
+# --- cache e artefatti ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.log
+
+# --- output delle ricerche fatte con deep-fetch ---
+research/kilo-gateway/
+
+# --- sistema ---
+Thumbs.db
+desktop.ini
+.DS_Store

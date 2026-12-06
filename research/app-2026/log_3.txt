@@ -1,0 +1,28 @@
+Platform: Windows (AMD64)
+Fetching: https://arxiv.org/html/2307.14743
+Output directory: arxiv.org_html_2307.14743
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] curl: SUCCESS - Quality: 100
+    -> Content looks good
+
+[2/?] http: SUCCESS - Quality: 100
+    -> Content looks good
+
+============================================================
+SUMMARY
+============================================================
+  curl_fetch          : OK   (quality: 100)
+  http_fetch          : OK   (quality: 100)
+
+Best content saved: arxiv.org_html_2307.14743\best_content.txt
+  Raw: 111,589 chars -> Cleaned: 33,726 chars (70% reduction)
+
+Cleaned up 3 raw file(s): arxiv.org_html_2307.14743_http.txt, arxiv.org_html_2307.14743_curl.txt, fetch_report.json
+
+============================================================
+OUTPUT
+============================================================
+  arxiv.org_html_2307.14743/best_content.txt  <- Your documentation
+RESULT_JSON: {"url": "https://arxiv.org/html/2307.14743", "status": "ok", "quality": 100, "methods": [{"method": "curl_fetch", "success": true, "quality": 100}, {"method": "http_fetch", "success": true, "quality": 100}], "file": "arxiv.org_html_2307.14743\\best_content.txt"}

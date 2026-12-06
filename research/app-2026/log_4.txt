@@ -1,0 +1,28 @@
+Platform: Windows (AMD64)
+Fetching: https://www.bigiron.cc/guides/faster-whisper-batched-pipeline-speed-vs-accuracy-measured
+Output directory: www.bigiron.cc_guides_faster-whisper-batched-pipeline-speed-vs-accuracy-measured
+Clean mode: ON (raw files will be deleted)
+============================================================
+
+[1/?] curl: SUCCESS - Quality: 100
+    -> Content looks good
+
+[2/?] http: SUCCESS - Quality: 100
+    -> Content looks good
+
+============================================================
+SUMMARY
+============================================================
+  curl_fetch          : OK   (quality: 100)
+  http_fetch          : OK   (quality: 100)
+
+Best content saved: www.bigiron.cc_guides_faster-whisper-batched-pipeline-speed-vs-accuracy-measured\best_content.txt
+  Raw: 89,656 chars -> Cleaned: 34,998 chars (61% reduction)
+
+Cleaned up 3 raw file(s): www.bigiron.cc_guides_faster-whisper-batched-pipeline-speed-vs-accuracy-measured_http.txt, www.bigiron.cc_guides_faster-whisper-batched-pipeline-speed-vs-accuracy-measured_curl.txt, fetch_report.json
+
+============================================================
+OUTPUT
+============================================================
+  www.bigiron.cc_guides_faster-whisper-batched-pipeline-speed-vs-accuracy-measured/best_content.txt  <- Your documentation
+RESULT_JSON: {"url": "https://www.bigiron.cc/guides/faster-whisper-batched-pipeline-speed-vs-accuracy-measured", "status": "ok", "quality": 100, "methods": [{"method": "curl_fetch", "success": true, "quality": 100}, {"method": "http_fetch", "success": true, "quality": 100}], "file": "www.bigiron.cc_guides_faster-whisper-batched-pipeline-speed-vs-accuracy-measured\\best_content.txt"}
