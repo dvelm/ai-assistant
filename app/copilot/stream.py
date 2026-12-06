@@ -39,12 +39,14 @@ class StreamingPipeline:
         emit: Callable[[dict], None],
         on_final: Callable[[dict], None] | None = None,
         models_dir: Path | None = None,
+        emit_stats: bool = True,
     ) -> None:
         self.asr = asr
         self.settings = settings
         self._emit_raw = emit
         self.on_final = on_final
         self.models_dir = models_dir
+        self.emit_stats = emit_stats
 
         self._frames: queue.Queue = queue.Queue(maxsize=512)
         self._running = threading.Event()
@@ -157,6 +159,7 @@ class StreamingPipeline:
             {
                 "type": "partial",
                 "seg": seg_id,
+                "channel": self.source_label,
                 "text": text,
                 "t": round(time.time(), 3),
                 "audio_s": round(audio_s, 2),
@@ -167,6 +170,7 @@ class StreamingPipeline:
         event = {
             "type": "final",
             "seg": seg_id,
+            "channel": self.source_label,
             "text": result.text,
             "speaker": speaker,
             "duration_s": round(result.audio_s, 2),
@@ -193,7 +197,8 @@ class StreamingPipeline:
                 self.stats["avg_final_ms"] * (n - 1) + latency_ms
             ) / n
             self.stats["avg_rtf"] = (self.stats["avg_rtf"] * (n - 1) + result.rtf) / n
-        self._emit({"type": "stats", **self.stats})
+        if self.emit_stats:
+            self._emit({"type": "stats", **self.stats})
 
     # ------------------------------------------------------------------ loops
     def _analysis_loop(self) -> None:

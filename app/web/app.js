@@ -23,6 +23,13 @@
       settings_sub: "Tutto si applica subito, niente riavvii.",
       tab_audio: "Audio", tab_model: "Modello", tab_ui: "Interfaccia",
       source: "Sorgente", src_mic: "Microfono", src_sys: "Audio di sistema", src_both: "Entrambi",
+      channel_mode: "Canali con «Entrambi»", channel_split: "Separa operatore e cliente",
+      channel_mix: "Mix unico", channel_hint: "Consigliato: due trascrizioni separate, microfono = operatore e audio del PC = cliente.",
+      record_audio: "Registra l'audio su disco (continuo)",
+      call_logs: "Salva il log della chiamata (JSONL + Markdown)",
+      recordings_folder: "Cartella registrazioni", record_segment: "Durata file",
+      calls_folder: "Cartella log chiamate",
+      record_hint: "16 kHz mono, circa 115 MB/ora per canale. I file ruotano senza interrompere la cattura.",
       input_device: "Dispositivo di ingresso", system_device: "Audio di sistema (loopback)",
       gain: "Guadagno", vad: "Rilevamento voce", vad_sens: "Sensibilità VAD",
       end_silence: "Silenzio di fine turno", min_speech: "Parlato minimo", max_seg: "Turno massimo",
@@ -104,6 +111,13 @@
       settings_sub: "Changes apply immediately, no restart.",
       tab_audio: "Audio", tab_model: "Model", tab_docs: "Documents", tab_ui: "Interface",
       source: "Source", src_mic: "Microphone", src_sys: "System audio", src_both: "Both",
+      channel_mode: "Channels with «Both»", channel_split: "Split operator and caller",
+      channel_mix: "Single mix", channel_hint: "Recommended: two separate transcripts, microphone = operator and PC audio = caller.",
+      record_audio: "Record audio to disk (continuous)",
+      call_logs: "Save the call log (JSONL + Markdown)",
+      recordings_folder: "Recordings folder", record_segment: "File length",
+      calls_folder: "Call logs folder",
+      record_hint: "16 kHz mono, about 115 MB/hour per channel. Files rotate without stopping capture.",
       input_device: "Input device", system_device: "System audio (loopback)",
       gain: "Gain", vad: "Voice detection", vad_sens: "VAD sensitivity",
       end_silence: "End-of-turn silence", min_speech: "Minimum speech", max_seg: "Maximum turn",
@@ -422,7 +436,8 @@
       "llm_temperature", "llm_max_tokens", "llm_trigger",
       "llm_debounce_ms", "llm_context_lines", "llm_system_prompt", "ui_language", "font_scale",
       "show_partial", "docs_folder", "docs_enabled", "docs_top_k", "web_search_mode",
-      "web_search_max_results", "web_fast_answer", "deep_fetch_enabled", "deep_fetch_pages"].forEach((key) => set(key, s[key]));
+      "web_search_max_results", "web_fast_answer", "deep_fetch_enabled", "deep_fetch_pages",
+      "record_audio", "call_logs", "recordings_folder", "record_segment_minutes", "calls_folder"].forEach((key) => set(key, s[key]));
 
     const tavily = $("#f-tavily_api_key");
     const brave = $("#f-brave_api_key");
@@ -437,6 +452,9 @@
     renderDocsStats();
 
     $$("#f-source button").forEach((b) => b.classList.toggle("active", b.dataset.value === (s.source || "mic")));
+    $$("#f-channel_mode button").forEach((b) => b.classList.toggle("active", b.dataset.value === (s.channel_mode || "split")));
+    const channelField = $("#field-channel_mode");
+    if (channelField) channelField.hidden = (s.source || "mic") !== "both";
     $$("#f-accent .sw").forEach((b) => b.classList.toggle("active", b.dataset.value === (s.accent || "emerald")));
     document.documentElement.dataset.accent = s.accent || "emerald";
     document.documentElement.style.setProperty("--fs", s.font_scale || 1);
@@ -464,6 +482,7 @@
       ["f-docs_top_k", "v-docs-k", (v) => `${v}`],
       ["f-web_search_max_results", "v-web-max", (v) => `${v}`],
       ["f-deep_fetch_pages", "v-deep-pages", (v) => `${v}`],
+      ["f-record_segment_minutes", "v-record_segment", (v) => `${v} min`],
     ];
     pairs.forEach(([inputId, labelId, fmt]) => {
       const input = $("#" + inputId);
@@ -510,7 +529,9 @@
 
   function updateDeviceLabel() {
     const s = S.settings || {};
-    let label = t(s.source || "mic");
+    let label = s.source === "both" && s.channel_mode === "split"
+      ? (S.lang === "en" ? "Operator + Caller" : "Operatore + Cliente")
+      : t(s.source || "mic");
     if (s.source === "mic" || s.source === "both") {
       const dev = (S.devices.inputs || []).find((d) => d.index === s.input_device);
       if (dev) label += " · " + dev.name;
@@ -1010,7 +1031,7 @@
     const numeric = new Set(["gain_db", "vad_threshold", "end_silence_ms", "min_speech_ms", "max_segment_s",
       "cpu_threads", "beam_final", "partial_interval_ms", "llm_temperature", "llm_max_tokens",
       "llm_debounce_ms", "llm_context_lines", "font_scale", "split_pct", "docs_top_k",
-      "web_search_max_results", "deep_fetch_pages"]);
+      "web_search_max_results", "deep_fetch_pages", "record_segment_minutes"]);
     $$(".tab-page [id^='f-']").forEach((node) => {
       const name = node.id.slice(2);
       if (["llm_api_key", "tavily_api_key", "brave_api_key", "accent", "source"].includes(name)) return;
@@ -1019,6 +1040,7 @@
       else out[name] = node.value;
     });
     out.source = ($$("#f-source button.active")[0] || { dataset: { value: "mic" } }).dataset.value;
+    out.channel_mode = ($$("#f-channel_mode button.active")[0] || { dataset: { value: "split" } }).dataset.value;
     out.accent = ($$("#f-accent .sw.active")[0] || { dataset: { value: "emerald" } }).dataset.value;
     if (out.input_device === "") out.input_device = null;
     else if (out.input_device != null) out.input_device = Number(out.input_device);
@@ -1486,6 +1508,14 @@
     $$("#f-source button").forEach((btn) => btn.addEventListener("click", () => {
       $$("#f-source button").forEach((b) => b.classList.toggle("active", b === btn));
       S.settings.source = btn.dataset.value;
+      const channelField = $("#field-channel_mode");
+      if (channelField) channelField.hidden = btn.dataset.value !== "both";
+      updateDeviceLabel();
+    }));
+
+    $$("#f-channel_mode button").forEach((btn) => btn.addEventListener("click", () => {
+      $$("#f-channel_mode button").forEach((b) => b.classList.toggle("active", b === btn));
+      S.settings.channel_mode = btn.dataset.value;
       updateDeviceLabel();
     }));
 

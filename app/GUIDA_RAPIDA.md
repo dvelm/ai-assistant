@@ -25,10 +25,13 @@ Si apre una finestra Chrome in modalità app. Se non si apre, vai su
 
 - **Microfono** se parli tu al PC.
 - **Audio di sistema** se la chiamata esce dalle casse/cuffie (loopback WASAPI).
-- **Entrambi**: mix dei due (utile in demo).
+- **Entrambi**: microfono + audio del PC. Con **Separa operatore e cliente** (default)
+  girano due trascrizioni: il microfono è `Operatore`, il loopback è `Cliente`.
+  Con **Mix unico** resta una sola trascrizione etichettata «Chiamata».
 
 Poi premi **Avvia**. Se il livello resta a −∞, controlla il mute e i permessi
-microfono di Windows.
+microfono di Windows. Con le casse accese il microfono risente il cliente: usa le
+cuffie, altrimenti la stessa frase compare due volte.
 
 ## 4. Aggiungi la documentazione
 
@@ -57,6 +60,19 @@ Le chiavi stanno in `data/secrets.json` e non vengono mai rimandate al browser.
 Senza chiave LLM l'app funziona in **modalità demo**: trascrive davvero, i
 suggerimenti sono locali e marcati DEMO.
 
+## 5c. Registrazione e log
+
+In **Impostazioni → Audio** sono attivi di default **Registra l'audio su disco** e
+**Salva il log della chiamata**. Ogni «Avvia» crea una chiamata nuova:
+
+- `data/recordings/<data>_<ora>/operatore.wav` e `cliente.wav` (16 kHz mono, file
+  nuovi ogni 10 minuti, senza interrompere la cattura);
+- `data/calls/<data>/<ora>.jsonl` + `.md` con timestamp di ogni turno, i suggerimenti
+  e, alla chiusura, i percorsi dei file audio.
+
+La trascrizione continua mentre il LLM cerca sul web o scrive: i turni nuovi vanno in
+coda e la richiesta successiva parte appena la precedente è finita.
+
 ## 5b. Come arrivano le risposte
 
 Se il web viene interrogato, la prima card è un'**ANTEPRIMA** costruita sui frammenti
@@ -81,6 +97,8 @@ tutto prima di una chiamata vera.
 | Impostazioni | `app/data/config.json` |
 | Provider e modelli | `app/data/providers.json` |
 | Chiavi API | `app/data/secrets.json` (permessi 600) |
+| Registrazioni audio | `app/data/recordings/` |
+| Log chiamate | `app/data/calls/` |
 | Modelli Whisper | `app/models/` |
 | VAD Silero | `app/models/silero_vad.onnx` (incluso) |
 
@@ -91,6 +109,7 @@ python run.py --no-window          # solo server, apri l'URL a mano
 python -m copilot.selftest         # controlli + numeri misurati (RTF, latenza)
 python scripts/audio_probe.py      # mic e loopback: frame, livelli, errori
 python scripts/audio_e2e.py        # playback reale → loopback → trascrizione
+python scripts/call_sim.py --scenario apple   # chiamata TTS reale (apple/microsoft/auto/web)
 python -m pytest -q                # suite completa
 ```
 

@@ -163,9 +163,13 @@ class AudioCapture:
         on_level: Callable[[float, float], None] | None = None,
         on_error: Callable[[str], None] | None = None,
         on_status: Callable[[str], None] | None = None,
+        on_frame_source: Callable[[np.ndarray, str], None] | None = None,
     ) -> None:
         self.settings = settings
         self.on_frame = on_frame
+        # quando c'è, i canali non vengono mixati: il chiamante riceve ogni
+        # sorgente separata (operatore e cliente restano distinguibili).
+        self.on_frame_source = on_frame_source
         self.on_level = on_level
         self.on_error = on_error
         self.on_status = on_status or (lambda _m: None)
@@ -188,7 +192,7 @@ class AudioCapture:
         if source in {"system", "both"}:
             self.threads.append(self._spawn(self._sys_loop, "audio-sys"))
             self.active_sources.append("system")
-        if source == "both":
+        if source == "both" and self.on_frame_source is None:
             self.threads.append(self._spawn(self._mixer_loop, "audio-mix"))
         if not self.threads:
             raise RuntimeError("nessuna sorgente audio selezionata")
@@ -373,6 +377,15 @@ class AudioCapture:
 
     # ------------------------------------------------------------------ delivery
     def _deliver(self, frame_f32: np.ndarray, source: str) -> None:
+        if self.on_frame_source is not None:
+            frame = self._apply_gain(frame_f32)
+            frame_i16 = (frame * 32767.0).astype(np.int16)
+            try:
+                self.on_frame_source(frame_i16, source)
+            except Exception as exc:  # noqa: BLE001
+                log.exception("on_frame_source ha sollevato: %s", exc)
+            self._tick_level(frame)
+            return
         if self.settings.source == "both":
             q = self._mic_q if source == "mic" else self._sys_q
             try:
@@ -386,16 +399,22 @@ class AudioCapture:
             return
         self._emit(frame_f32)
 
-    def _emit(self, frame_f32: np.ndarray) -> None:
+    def _apply_gain(self, frame_f32: np.ndarray) -> np.ndarray:
         gain = 10.0 ** (float(self.settings.gain_db) / 20.0)
         if gain != 1.0:
             frame_f32 = np.clip(frame_f32 * gain, -1.0, 1.0)
+        return frame_f32
+
+    def _emit(self, frame_f32: np.ndarray) -> None:
+        frame_f32 = self._apply_gain(frame_f32)
         frame_i16 = (frame_f32 * 32767.0).astype(np.int16)
         try:
             self.on_frame(frame_i16)
         except Exception as exc:  # noqa: BLE001
             log.exception("on_frame ha sollevato: %s", exc)
+        self._tick_level(frame_f32)
 
+    def _tick_level(self, frame_f32: np.ndarray) -> None:
         self._level_counter += 1
         if self.on_level and self._level_counter % 2 == 0:
             rms = float(np.sqrt(np.mean(np.square(frame_f32))) + 1e-9)

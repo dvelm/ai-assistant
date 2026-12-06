@@ -27,6 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from . import __version__
 from .asr import AsrEngine
 from .audio import AudioCapture, list_devices
+from .calllog import CallLog
 from .config import (
     APP_DIR,
     DATA_DIR,
@@ -41,6 +42,7 @@ from .config import (
 from .deepfetch import DeepFetch
 from .knowledge import KnowledgeBase
 from .llm import LlmClient, LlmError, build_messages, demo_suggestion, is_question
+from .recorder import ContinuousRecorder
 from .providers import (
     default_registry,
     load_keys,
@@ -125,7 +127,14 @@ class AppState:
         self.hub = Hub()
         self.loop: asyncio.AbstractEventLoop | None = None
         self.pipeline: StreamingPipeline | None = None
+        self.pipelines: list[StreamingPipeline] = []
+        self.pipeline_by_source: dict[str, StreamingPipeline] = {}
         self.capture: AudioCapture | None = None
+        self.recorder: ContinuousRecorder | None = None
+        self.call_log: CallLog | None = None
+        self._line_counter = 0
+        self._suggestion_running = False
+        self._pending_suggestion: dict | None = None
         self.running = False
         self.capture_error: str | None = None
         self.status_message = "pronto"
@@ -174,19 +183,98 @@ class AppState:
         if self.running:
             return {"ok": True, "message": "già attivo"}
         self.capture_error = None
-        self.pipeline = StreamingPipeline(
-            self.asr,
-            self.settings,
-            emit=self.emit_threadsafe,
-            on_final=self.on_final,
-            models_dir=MODELS_DIR,
-        )
-        self.pipeline.source_label = self.settings.source
-        self.pipeline.configure(self.settings)
-        self.pipeline.start()
+        # In "entrambi" i canali restano separati: una pipeline per direzione,
+        # così microfono = operatore e loopback = cliente senza diarizzazione.
+        split = self.settings.source == "both" and self.settings.channel_mode == "split"
+        self.pipelines = []
+        self.pipeline_by_source = {}
+        if split:
+            for source in ("mic", "system"):
+                pipeline = StreamingPipeline(
+                    self.asr,
+                    self.settings,
+                    emit=self.emit_threadsafe,
+                    on_final=self.on_final,
+                    models_dir=MODELS_DIR,
+                    emit_stats=False,
+                )
+                pipeline.source_label = source
+                pipeline.configure(self.settings)
+                pipeline.start()
+                self.pipelines.append(pipeline)
+                self.pipeline_by_source[source] = pipeline
+            self.pipeline = self.pipelines[0]
+        else:
+            self.pipeline = StreamingPipeline(
+                self.asr,
+                self.settings,
+                emit=self.emit_threadsafe,
+                on_final=self.on_final,
+                models_dir=MODELS_DIR,
+            )
+            self.pipeline.source_label = self.settings.source
+            self.pipeline.configure(self.settings)
+            self.pipeline.start()
+            self.pipelines = [self.pipeline]
+
+        # ogni «Avvia» è una chiamata nuova: la trascrizione precedente non
+        # deve finire nel contesto del LLM né nel log della chiamata.
+        self.transcript.clear()
+        self.suggestions.clear()
+        self._line_counter = 0
+        self.emit({"type": "cleared"})
+
+        # registrazione continua: parte prima della cattura, così il primo
+        # frame utile non resta fuori dal file.
+        self.recorder = None
+        if self.settings.record_audio:
+            try:
+                self.recorder = ContinuousRecorder(
+                    self.settings.recordings_path, self.settings.record_segment_minutes
+                )
+                self.recorder.start()
+            except Exception as exc:  # noqa: BLE001
+                log.exception("registrazione non avviata")
+                self.recorder = None
+                self.emit_threadsafe({"type": "error", "scope": "record", "message": str(exc)})
+
+        self.call_log = None
+        if self.settings.call_logs:
+            try:
+                self.call_log = CallLog(self.settings.calls_path)
+                self.call_log.start(
+                    {
+                        "sorgente": self.settings.source,
+                        "canali": self.settings.channel_mode if self.settings.source == "both" else self.settings.source,
+                        "modello": self.settings.llm_model,
+                        "trascrizione": self.settings.model,
+                        "registrazione": (self.recorder.status().get("folder") if self.recorder else "disattivata"),
+                    }
+                )
+            except Exception as exc:  # noqa: BLE001
+                log.exception("log chiamata non avviato")
+                self.call_log = None
+                self.emit_threadsafe({"type": "error", "scope": "calllog", "message": str(exc)})
+
+        def feed(frame) -> None:
+            if self.recorder is not None:
+                source = "mic" if self.settings.source == "mic" else "system" if self.settings.source == "system" else "both"
+                name = "operatore" if source == "mic" else "cliente" if source == "system" else "mix"
+                self.recorder.write(name, frame)
+            if self.pipeline is not None:
+                self.pipeline.feed_frame(frame)
+
+        def feed_source(frame, source: str) -> None:
+            if self.recorder is not None:
+                self.recorder.write("operatore" if source == "mic" else "cliente", frame)
+            pipeline = self.pipeline_by_source.get(source)
+            if pipeline is not None:
+                pipeline.feed_frame(frame)
+
         self.capture = AudioCapture(
             self.settings,
-            on_frame=self.pipeline.feed_frame,
+            on_frame=feed,
+            on_frame_source=feed_source if split else None,
             on_level=lambda db, peak: self.emit_threadsafe({"type": "level", "db": round(db, 1), "peak": round(peak, 3)}),
             on_error=self.on_capture_error,
             on_status=lambda m: self.set_status(m),
@@ -194,8 +282,17 @@ class AppState:
         try:
             self.capture.start()
         except Exception as exc:  # noqa: BLE001
-            self.pipeline.stop()
+            for pipeline in self.pipelines:
+                pipeline.stop()
+            self.pipelines = []
+            self.pipeline_by_source = {}
             self.pipeline = None
+            if self.call_log:
+                self.call_log.close({"errore": str(exc)})
+                self.call_log = None
+            if self.recorder:
+                self.recorder.close()
+                self.recorder = None
             self.running = False
             self.capture_error = str(exc)
             raise
@@ -203,7 +300,7 @@ class AppState:
         self.started_at = time.time()
         self.warmup_async()
         self.emit({"type": "state", "running": True, "source": self.settings.source})
-        self.set_status("in ascolto", capture="on")
+        self.set_status("in ascolto", capture="on", recording=bool(self.recorder))
         return {"ok": True, "sources": self.capture.active_sources}
 
     def stop(self) -> dict:
@@ -211,11 +308,62 @@ class AppState:
         if self.capture:
             self.capture.stop()
             self.capture = None
-        if self.pipeline:
-            self.pipeline.stop()
+        for pipeline in self.pipelines:
+            try:
+                pipeline.stop()
+            except Exception:  # noqa: BLE001
+                log.exception("stop pipeline fallito")
+        self.pipelines = []
+        self.pipeline_by_source = {}
+        self.pipeline = None
+        recording = self.recorder.status() if self.recorder else None
+        if self.call_log:
+            try:
+                self.call_log.close(
+                    {
+                        "fine": time.strftime("%Y-%m-%d %H:%M:%S"),
+                        "registrazione": (recording or {}).get("folder"),
+                        "file_audio": [f.get("path") for f in (recording or {}).get("files", [])],
+                    }
+                )
+            except Exception:  # noqa: BLE001
+                log.exception("chiusura log chiamata fallita")
+            self.call_log = None
+        if self.recorder:
+            try:
+                self.recorder.close()
+            except Exception:  # noqa: BLE001
+                log.exception("chiusura registrazione fallita")
+            self.recorder = None
         self.emit({"type": "state", "running": False})
         self.set_status("in pausa", capture="off")
         return {"ok": True}
+
+    def _combined_stats(self) -> dict:
+        if not self.pipelines:
+            return {}
+        if len(self.pipelines) == 1:
+            return dict(self.pipelines[0].stats)
+        segments = sum(p.stats["segments"] for p in self.pipelines)
+        words = sum(p.stats["words"] for p in self.pipelines)
+        if not segments:
+            return {"segments": 0, "words": words, "avg_final_ms": 0.0, "avg_rtf": 0.0, "last_partial_ms": 0.0}
+        avg_final = sum(p.stats["avg_final_ms"] * p.stats["segments"] for p in self.pipelines) / segments
+        avg_rtf = sum(p.stats["avg_rtf"] * p.stats["segments"] for p in self.pipelines) / segments
+        return {
+            "segments": segments,
+            "words": words,
+            "avg_final_ms": round(avg_final, 1),
+            "avg_rtf": round(avg_rtf, 3),
+            "last_partial_ms": max(p.stats["last_partial_ms"] for p in self.pipelines),
+        }
+
+    def _log_suggestion(self, suggestion: dict) -> None:
+        if self.call_log:
+            try:
+                self.call_log.suggestion(suggestion)
+            except Exception:  # noqa: BLE001
+                log.exception("log del suggerimento fallito")
 
     def on_capture_error(self, message: str) -> None:
         self.capture_error = message
@@ -228,8 +376,10 @@ class AppState:
 
     # ------------------------------------------------------------------ finals
     def on_final(self, event: dict) -> None:
+        self._line_counter += 1
         line = {
-            "id": f"l{len(self.transcript) + 1}",
+            "id": f"l{self._line_counter}",
+            "channel": event.get("channel"),
             "seg": event["seg"],
             "speaker": event.get("speaker", "Operatore"),
             "text": event["text"],
@@ -241,6 +391,12 @@ class AppState:
         }
         self.transcript.append(line)
         self.emit_threadsafe({"type": "line", "line": line})
+        self.emit_threadsafe({"type": "stats", **self._combined_stats()})
+        if self.call_log:
+            try:
+                self.call_log.line(line)
+            except Exception:  # noqa: BLE001
+                log.exception("log della riga fallito")
 
         trigger = self.settings.llm_trigger
         if trigger == "manual":
@@ -316,17 +472,33 @@ class AppState:
         return "".join(parts).strip(), first_ms
 
     async def run_suggestion(self, reason: str = "manual", question: str | None = None) -> None:
+        """Serializza le richieste al LLM.
+
+        Mentre una ricerca/risposta è in corso la trascrizione continua e i nuovi
+        turni finiscono in coda: la richiesta successiva parte appena la corrente
+        finisce, con il contesto aggiornato. Non si cancella più la verifica a metà.
+        """
+        if self._suggestion_running:
+            self._pending_suggestion = {"reason": reason, "question": question}
+            return
+        self._suggestion_running = True
+        current_reason, current_question = reason, question
+        try:
+            while True:
+                await self._run_suggestion_once(current_reason, current_question)
+                pending = self._pending_suggestion
+                self._pending_suggestion = None
+                if not pending:
+                    break
+                current_reason = str(pending.get("reason") or "manual")
+                current_question = pending.get("question")
+        finally:
+            self._suggestion_running = False
+
+    async def _run_suggestion_once(self, reason: str, question: str | None) -> None:
         lines = list(self.transcript)
         if not lines and not question:
             return
-        current = asyncio.current_task()
-        if (
-            self.suggestion_task
-            and self.suggestion_task is not current
-            and not self.suggestion_task.done()
-        ):
-            self.suggestion_task.cancel()
-            await asyncio.sleep(0)
 
         sid = uuid.uuid4().hex[:10]
         self.suggestion_id = sid
@@ -416,6 +588,7 @@ class AppState:
         }
         if text or error:
             self.suggestions.append(suggestion)
+            self._log_suggestion(suggestion)
         await self.hub.broadcast({"type": "suggestion_done", "suggestion": suggestion})
         if error:
             await self.hub.broadcast({"type": "error", "scope": "llm", "message": error})
@@ -553,6 +726,7 @@ class AppState:
             },
         }
         self.suggestions.append(suggestion)
+        self._log_suggestion(suggestion)
         await self.hub.broadcast({"type": "suggestion_done", "suggestion": suggestion})
         await self.hub.broadcast(
             {
@@ -666,6 +840,7 @@ class AppState:
         )
         # il WAV demo è la voce del cliente: etichetta coerente nella trascrizione
         self.pipeline.source_label = "system"
+        self.pipelines = [self.pipeline]
         self.pipeline.configure(demo_settings)
         self.pipeline.start()
         self.warmup_async()
@@ -698,7 +873,9 @@ class AppState:
             "devices": list_devices(),
             "transcript": list(self.transcript)[-80:],
             "suggestions": list(self.suggestions)[-12:],
-            "stats": self.pipeline.stats if self.pipeline else {},
+            "stats": self._combined_stats(),
+            "recording": self.recorder.status() if self.recorder else {"enabled": False},
+            "call": self.call_log.status() if self.call_log else {"enabled": False},
             "asr": {"status": self.asr.status, "loaded": self.asr.is_ready, "error": self.asr.last_error},
             "docs": self.docs_snapshot(),
             "web": {
@@ -974,7 +1151,11 @@ async def post_settings(request: Request) -> JSONResponse:
         return JSONResponse({"ok": False, "error": "payload non valido"}, status_code=400)
 
     before = state.settings.to_public()
-    audio_before = (before["source"], before["input_device"], before["system_device"], before["gain_db"])
+    audio_keys = (
+        "source", "channel_mode", "input_device", "system_device", "gain_db",
+        "record_audio", "recordings_folder", "record_segment_minutes", "call_logs", "calls_folder",
+    )
+    audio_before = tuple(before[key] for key in audio_keys)
     model_before = (before["model"], before["device"], before["compute_type"], before["cpu_threads"], before["language"])
 
     incoming_key = str(payload.pop("llm_api_key", "") or "").strip()
@@ -1009,10 +1190,17 @@ async def post_settings(request: Request) -> JSONResponse:
         state.settings.brave_key = ""
     elif incoming_brave and set(incoming_brave) != {"•"}:
         state.settings.brave_key = incoming_brave
-    save_settings(state.settings)
+    clear_keys: set[str] = set()
+    if clear:
+        clear_keys.add("llm_api_key")
+    if clear_tavily:
+        clear_keys.add("tavily_api_key")
+    if clear_brave:
+        clear_keys.add("brave_api_key")
+    save_settings(state.settings, clear_keys=clear_keys)
 
     after = state.settings.to_public()
-    audio_after = (after["source"], after["input_device"], after["system_device"], after["gain_db"])
+    audio_after = tuple(after[key] for key in audio_keys)
     model_after = (after["model"], after["device"], after["compute_type"], after["cpu_threads"], after["language"])
 
     if state.running and audio_before != audio_after:

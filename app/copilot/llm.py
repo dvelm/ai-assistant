@@ -82,8 +82,11 @@ _EN_QUESTION_STARTS = (
 
 
 _IT_QUESTION_ANY = re.compile(
-    r"\b(potete|potrebbe|potrei|puoi|puo|può|posso|sapete|avete|dove|quando|perche|perché|"
-    r"quanto|quanta|quanti|quante|quale|quali|come|cosa)\b",
+    r"\b(potete|potrebbe|potrei|potreste|puoi|puo|può|posso|sapete|saprebbe|avete|dove|quando|perche|perché|"
+    r"quanto|quanta|quanti|quante|quale|quali|come|cosa|"
+    r"mi confermate|mi confermi|mi conferma|confermate|confermi|"
+    r"mi potete|mi potrebbe|vorrei sapere|vorrei capire|avrei bisogno|mi serve|mi servirebbe|"
+    r"e possibile|è possibile|rientra|e coperto|è coperto|e coperta|è coperta|coperto dalla garanzia|coperta dalla garanzia)\b",
     re.IGNORECASE,
 )
 _EN_QUESTION_ANY = re.compile(

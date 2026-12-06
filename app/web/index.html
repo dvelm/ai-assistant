@@ -173,6 +173,15 @@
           </div>
         </label>
 
+        <label class="field" id="field-channel_mode">
+          <span data-i18n="channel_mode">Canali con «Entrambi»</span>
+          <div class="segmented wide" id="f-channel_mode">
+            <button data-value="split" data-i18n="channel_split">Separa operatore e cliente</button>
+            <button data-value="mix" data-i18n="channel_mix">Mix unico</button>
+          </div>
+          <small data-i18n="channel_hint">Consigliato: due trascrizioni separate, microfono = operatore e audio del PC = cliente.</small>
+        </label>
+
         <label class="field">
           <span data-i18n="input_device">Dispositivo di ingresso</span>
           <div class="row">
@@ -190,6 +199,33 @@
           <span><span data-i18n="gain">Guadagno</span> <b id="v-gain">0 dB</b></span>
           <input type="range" id="f-gain_db" min="-12" max="24" step="1" />
         </label>
+
+        <label class="check">
+          <input type="checkbox" id="f-record_audio" />
+          <span data-i18n="record_audio">Registra l'audio su disco (continuo)</span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="f-call_logs" />
+          <span data-i18n="call_logs">Salva il log della chiamata (JSONL + Markdown)</span>
+        </label>
+
+        <div class="grid2">
+          <label class="field">
+            <span data-i18n="recordings_folder">Cartella registrazioni</span>
+            <input type="text" id="f-recordings_folder" placeholder="data/recordings" />
+          </label>
+          <label class="field">
+            <span><span data-i18n="record_segment">Durata file</span> <b id="v-record_segment">10 min</b></span>
+            <input type="range" id="f-record_segment_minutes" min="1" max="60" step="1" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span data-i18n="calls_folder">Cartella log chiamate</span>
+          <input type="text" id="f-calls_folder" placeholder="data/calls" />
+        </label>
+        <small data-i18n="record_hint">16 kHz mono, circa 115 MB/ora per canale. I file ruotano senza interrompere la cattura.</small>
 
         <label class="field">
           <span data-i18n="vad">Rilevamento voce</span>

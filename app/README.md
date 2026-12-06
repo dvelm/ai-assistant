@@ -39,7 +39,9 @@ del modello. La GPU è opzionale: il default è CPU `int8` con 8 thread.
 
 | Funzione | Dettaglio |
 |---|---|
-| Sorgente audio | microfono, **audio di sistema** (loopback WASAPI), o mix dei due |
+| Sorgente audio | microfono, **audio di sistema** (loopback WASAPI), o entrambi con **canali separati** |
+| Registrazione | ogni frame va su disco in WAV 16 kHz mono, un file per canale, rotazione ogni 10 min |
+| Log chiamata | JSONL + Markdown con timestamp: inizio, ogni turno, suggerimenti, file audio |
 | Trascrizione | faster-whisper multilingua, parziali ogni ~0,8 s + finale per turno |
 | Lingua | italiano / inglese / auto |
 | Turni | VAD Silero (incluso), fine turno a 550 ms di silenzio, pre-roll 200 ms |
@@ -53,12 +55,14 @@ del modello. La GPU è opzionale: il default è CPU `int8` con 8 thread.
 | Demo | senza API key: suggerimenti locali marcati DEMO, così si testa tutta la UI |
 | Hotwords | nomi prodotto, sigle, codici: passati a Whisper come `hotwords` |
 | Finestra | ridimensionabile, split trascrizione/suggerimenti trascinabile, tema e accento |
-| Privacy | audio e documenti restano locali; escono solo il prompt verso l'LLM e le query web, se attive |
+| Privacy | audio, trascrizioni e documenti restano locali; escono solo il prompt verso l'LLM e le query web, se attive. Registrazioni e log su disco sono attivi di default: disattivabili in Impostazioni → Audio |
 
 ## Impostazioni (tutte in-app, Ctrl+,)
 
-**Audio** — sorgente, dispositivo di ingresso, loopback, guadagno, backend VAD, sensibilità,
-silenzio di fine turno, parlato minimo, durata massima del turno.
+**Audio** — sorgente, canali con «Entrambi» (separati o mix), dispositivo di ingresso,
+loopback, guadagno, registrazione continua su disco, log chiamata, cartelle e durata dei
+file, backend VAD, sensibilità, silenzio di fine turno, parlato minimo, durata massima del
+turno.
 
 **Modello** — modello (`tiny`…`large-v3-turbo`), device (`cpu`/`cuda`/`auto`), precisione
 (`int8`, `float16`, `int8_float16`), lingua, thread CPU, beam finale, intervallo parziali,
@@ -118,6 +122,28 @@ ne estrae il testo leggibile e un secondo prompt chiede all'LLM di confermare o 
 se il testo cambia in modo sostanziale la card diventa `CORRETTA`, altrimenti `CONFERMATA`.
 La durata della verifica è mostrata sotto la card.
 
+### Registrazione e log chiamata
+
+La cattura è continua: nessun frame viene scartato quando il VAD tace o mentre il LLM
+cerca e risponde. Ogni frame viene scritto da un thread separato in WAV 16 kHz mono, un
+file per sorgente (`operatore.wav`, `cliente.wav`, `mix.wav`), con rotazione ogni 10 minuti
+senza interruzioni. Con 48 kHz la cattura viene ricampionata, quindi il file resta 16 kHz.
+
+Ogni «Avvia» apre una chiamata nuova: `calllog.py` scrive in `data/calls/AAAA-MM-GG/`
+un `.jsonl` con un evento per riga e un `.md` leggibile. Ogni riga ha `ts` epoch e `clock`
+`HH:MM:SS`, il parlante (`Operatore` / `Cliente`) e il canale. Alla chiusura il log
+registra i percorsi dei WAV. Il log non dipende dalla UI: si può leggere mentre la
+chiamata è in corso.
+
+Con «Entrambi → Separa operatore e cliente» girano due pipeline indipendenti (VAD e
+trascrizione separate): il microfono produce `Operatore`, il loopback produce `Cliente`.
+Niente diarizzazione, nessun modello in più. Se il PC riproduce l'audio dalle casse, il
+microfono risentirà la voce del cliente (eco): in quel caso usare cuffie o «Mix unico».
+
+Le richieste al LLM sono serializzate: mentre una ricerca/verifica è in corso la
+trascrizione continua e i nuovi turni finiscono in coda; la richiesta successiva parte
+appena la corrente finisce, con il contesto aggiornato, senza cancellare la verifica a metà.
+
 ## Test
 
 ```bash
@@ -135,7 +161,9 @@ Copertura: configurazione e clamp, VAD su parlato/silenzio, prompt e trigger, pa
 (incluso errore 401) e Anthropic Messages, toggle reasoning, registro provider
 (CRUD, mascheramento chiavi, persistenza), estrazione testo e deep fetch, ASR su due WAV
 reali, pipeline completa (parziali, finali, latenza), documentazione (BM25, PDF/HTML,
-reindex), fallback Tavily→Brave con transport finto, risposta bozza→verifica, REST + WebSocket.
+reindex), fallback Tavily→Brave con transport finto, risposta bozza→verifica, REST + WebSocket,
+registrazione/rotazione WAV, log chiamata, separazione dei canali, coda delle richieste LLM
+e conservazione delle chiavi quando si salvano impostazioni senza chiavi.
 
 ## Struttura
 
@@ -150,6 +178,8 @@ app/
 │  ├─ stream.py            # segmentazione, parziali/finali, thread decode
 │  ├─ llm.py               # client OpenAI/Anthropic SSE, prompt, demo
 │  ├─ providers.py         # registro provider/modelli + chiavi
+│  ├─ recorder.py          # registrazione continua WAV per canale
+│  ├─ calllog.py           # log chiamata JSONL + Markdown
 │  ├─ knowledge.py         # documentazione locale: chunking + BM25
 │  ├─ websearch.py         # Tavily → Brave, risultati normalizzati
 │  ├─ deepfetch.py         # scarica ed estrae il testo delle pagine da verificare
@@ -185,10 +215,12 @@ con un avviso, il loopback è stato verificato con un playback reale.
 
 ## Limiti noti
 
-- **Un solo flusso audio.** Con sorgente `mic` l'app sente solo l'operatore, con `system`
-  solo il cliente; con `entrambi` mixa i due canali in un unico flusso e la trascrizione
-  non distingue chi parla (etichetta «Chiamata»). Per la diarizzazione servono due
-  pipeline o un ASR multicanale.
+- **Eco con le casse.** Con «Entrambi → separati» il microfono può risentire l'audio
+del PC: la voce del cliente comparirebbe anche come `Operatore`. Servono cuffie, oppure
+il modo «Mix unico» (una sola trascrizione, etichetta «Chiamata»).
+- **Registrazione chiusa solo dall'app.** I WAV vengono finalizzati su Stop o chiusura
+normale; un `kill` del processo lascia l'header da completare (l'audio resta, ma va
+trattenuto con un tool).
 - **Nessuna telefonia.** L'audio arriva dal PC (microfono o uscita audio), non da SIP.
 - **Verifica solo su HTML.** Le pagine PDF o protette da login restano escluse: la bozza
   viene mostrata come tale.

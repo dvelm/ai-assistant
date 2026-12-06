@@ -3,6 +3,35 @@
 Tutte le modifiche rilevanti del progetto. Formato ispirato a
 [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), versioni `MAJOR.MINOR.PATCH`.
 
+## [1.2.0] — 2026-12-06
+
+### Added
+- **Registrazione continua** (`recorder.py`): ogni frame catturato finisce in WAV
+  16 kHz mono, un file per canale (`operatore`, `cliente`, `mix`), con rotazione ogni
+  10 minuti e scrittura fuori dal percorso VAD/ASR.
+- **Log per chiamata** (`calllog.py`): `.jsonl` + `.md` in `data/calls/`, con timestamp
+  per ogni turno, parlante, canale, suggerimenti, fonti e percorsi delle registrazioni.
+  Ogni «Avvia» apre una chiamata nuova e azzera il contesto precedente.
+- **Canali separati** con sorgente «Entrambi»: due pipeline indipendenti, microfono =
+  `Operatore` e loopback = `Cliente`; opzione «Mix unico» per il comportamento vecchio.
+- **Coda delle richieste LLM**: non si cancella più una ricerca/verifica in corso; i nuovi
+  turni aspettano e usano il contesto aggiornato.
+- UI: selettore canali, toggle registrazione/log, cartelle e durata dei file.
+- `scripts/call_sim.py`: simulazione di chiamata con voce SAPI italiana, verifica di
+  trascrizione, suggerimenti, registrazione e log (scenari Apple, Microsoft, auto, web).
+- Test: registrazione/rotazione WAV, log, routing dei canali, coda dei suggerimenti,
+  conservazione delle chiavi.
+
+### Fixed
+- **Le chiavi API non spariscono più**: un salvataggio con campi vuoti non sovrascrive
+  `secrets.json`; la rimozione richiede un flag esplicito. Vale per LLM, Tavily e Brave.
+- Il rilevamento delle domande riconosce anche «mi confermate», «vorrei sapere»,
+  «rientra nella garanzia», «mi serve» e simili, senza dipendere dal punto interrogativo.
+- La trascrizione non si mescola più tra chiamate diverse.
+
+### Changed
+- In modalità «Entrambi» il default è la separazione dei canali (prima era il mix).
+
 ## [1.1.0] — 2026-12-06
 
 ### Added
@@ -33,6 +62,7 @@ Tutte le modifiche rilevanti del progetto. Formato ispirato a
 - Il drawer delle impostazioni restava `aria-hidden` e invisibile agli screen reader.
 - Le chiavi dei provider non vengono più cancellate quando si salvano le impostazioni.
 - Le chiavi Tavily/Brave vengono preservate dal salvataggio delle chiavi provider.
+- Il salvataggio della configurazione non azzera più i segreti già presenti.
 
 ## [1.0.0] — 2025-12-05
 

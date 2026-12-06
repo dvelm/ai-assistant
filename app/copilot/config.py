@@ -90,9 +90,15 @@ LLM_PRESETS = [
 class Settings:
     # --- audio ---
     source: str = "mic"  # mic | system | both
+    channel_mode: str = "split"  # split | mix (solo con source="both")
     input_device: int | None = None
     system_device: str | None = None
     gain_db: float = 0.0
+    record_audio: bool = True
+    recordings_folder: str = ""  # vuoto -> data/recordings
+    record_segment_minutes: int = 10
+    call_logs: bool = True
+    calls_folder: str = ""  # vuoto -> data/calls
 
     # --- voce ---
     vad_backend: str = "auto"  # auto | silero | energy
@@ -185,6 +191,8 @@ class Settings:
         data["has_brave_key"] = bool(self._brave_key)
         data["brave_key_hint"] = self._mask(self._brave_key)
         data["docs_folder_resolved"] = self.docs_path
+        data["recordings_path"] = self.recordings_path
+        data["calls_path"] = self.calls_path
         data["model_choices"] = list(MODEL_CHOICES)
         data["llm_presets"] = LLM_PRESETS
         return data
@@ -220,6 +228,14 @@ class Settings:
     @property
     def docs_path(self) -> str:
         return (self.docs_folder or "").strip() or str(DOCS_DIR)
+
+    @property
+    def recordings_path(self) -> str:
+        return (self.recordings_folder or "").strip() or str(DATA_DIR / "recordings")
+
+    @property
+    def calls_path(self) -> str:
+        return (self.calls_folder or "").strip() or str(DATA_DIR / "calls")
 
 
 def _clamp(value: float, low: float, high: float) -> float:
@@ -270,6 +286,8 @@ def coerce_settings(raw: dict[str, Any], base: Settings | None = None) -> Settin
     # --- vincoli ---
     if s.source not in {"mic", "system", "both"}:
         s.source = "mic"
+    if s.channel_mode not in {"split", "mix"}:
+        s.channel_mode = "split"
     if s.vad_backend not in {"auto", "silero", "energy"}:
         s.vad_backend = "auto"
     if s.device not in {"cpu", "cuda", "auto"}:
@@ -305,6 +323,9 @@ def coerce_settings(raw: dict[str, Any], base: Settings | None = None) -> Settin
     s.split_pct = int(_clamp(s.split_pct, 30, 75))
     s.font_scale = _clamp(s.font_scale, 0.8, 1.4)
     s.gain_db = _clamp(s.gain_db, -12.0, 24.0)
+    s.record_segment_minutes = int(_clamp(s.record_segment_minutes, 1, 120))
+    s.recordings_folder = (s.recordings_folder or "").strip()
+    s.calls_folder = (s.calls_folder or "").strip()
     s.llm_base_url = (s.llm_base_url or "").strip() or "https://api.openai.com/v1"
     s.llm_model = (s.llm_model or "").strip()
     return s
@@ -351,11 +372,23 @@ def load_settings(path: Path | None = None) -> Settings:
     return settings
 
 
-def save_settings(settings: Settings, path: Path | None = None) -> Settings:
+def save_settings(
+    settings: Settings,
+    path: Path | None = None,
+    clear_keys: set[str] | None = None,
+) -> Settings:
+    """Salva la configurazione senza mai cancellare segreti per sbaglio.
+
+    Un processo avviato prima che una chiave esistesse (o un reset) ha il campo
+    vuoto in memoria: scriverlo sopra il file cancellerebbe la chiave vera. Qui
+    i valori vuoti non sovrascrivono quelli già salvati; la rimozione avviene
+    solo se il nome è passato esplicitamente in ``clear_keys``.
+    """
     cfg_path = path or CONFIG_PATH
     secrets_path = cfg_path.parent / "secrets.json"
     payload = {f.name: getattr(settings, f.name) for f in fields(Settings) if not f.name.startswith("_")}
     _atomic_write(cfg_path, payload)
+
     # non perdere le chiavi dei provider gestite dal registro
     secret: dict[str, Any] = {}
     if secrets_path.exists():
@@ -365,13 +398,26 @@ def save_settings(settings: Settings, path: Path | None = None) -> Settings:
                 secret = loaded
         except (json.JSONDecodeError, OSError):
             secret = {}
-    secret.update(
-        {
-            "llm_api_key": settings.api_key,
-            "tavily_api_key": settings.tavily_key,
-            "brave_api_key": settings.brave_key,
-        }
-    )
+
+    cleared = clear_keys or set()
+    incoming = {
+        "llm_api_key": settings.api_key,
+        "tavily_api_key": settings.tavily_key,
+        "brave_api_key": settings.brave_key,
+    }
+    for name, value in incoming.items():
+        if name in cleared:
+            secret.pop(name, None)
+            continue
+        value = (value or "").strip()
+        if value and set(value) != {"•"}:
+            secret[name] = value
+        else:
+            # in memoria è vuoto: recupera quello che c'è già sul disco
+            stored = str(secret.get(name) or "").strip()
+            if stored:
+                setattr(settings, "api_key" if name == "llm_api_key" else name.removesuffix("_api_key") + "_key", stored)
+
     secret = {k: v for k, v in secret.items() if v or k == "provider_keys"}
     if secret or secrets_path.exists():
         _atomic_write(secrets_path, secret)
@@ -386,7 +432,7 @@ def clear_api_key(settings: Settings) -> Settings:
     """Rimuove solo la chiave LLM, senza toccare Tavily e Brave."""
     settings.api_key = ""
     try:
-        save_settings(settings)
+        save_settings(settings, clear_keys={"llm_api_key"})
     except OSError:
         pass
     return settings

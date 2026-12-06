@@ -1,8 +1,6 @@
 # Assistenza AI per call center — cosa usare e quanto costa
 
-> **App inclusa e funzionante.** La cartella [`app/`](app/) contiene il copilota locale:
-audio → trascrizione in streaming → suggerimenti con documentazione aziendale, ricerca
-web Tavily→Brave e verifica delle fonti. Avvio: `cd app && python run.py`. Guida in
+> **App inclusa e funzionante.** La cartella [`app/`](app/) contiene il copilota locale: audio → trascrizione in streaming (canali separati operatore/cliente) → suggerimenti con documentazione aziendale, ricerca web Tavily→Brave e verifica delle fonti, con registrazione WAV continua e log JSONL/Markdown per ogni chiamata. Avvio: `cd app && python run.py`. Guida in
 [`app/GUIDA_RAPIDA.md`](app/GUIDA_RAPIDA.md), novità in [`CHANGELOG.md`](CHANGELOG.md).
 
 Ricerca fatta il **5 dicembre 2026** su pagine prezzi ufficiali, documentazione
