@@ -322,6 +322,14 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   opacity: .9;
 }
 .partial .ts { font-family: var(--mono); font-size: .65rem; color: var(--dim); padding-top: 5px; text-align: right; }
+.partial .who {
+  display: flex; width: fit-content; align-items: center; gap: 5px;
+  font-size: .61rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 3px; font-weight: 650;
+}
+.partial .who::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.partial.cliente .who { color: #7dd3fc; }
+.partial.operatore .who { color: var(--accent-2); }
 .partial .bubble {
   padding: 9px 12px 10px; border-radius: 12px;
   border: 1px dashed color-mix(in srgb, var(--accent) 32%, transparent);

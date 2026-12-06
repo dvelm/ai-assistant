@@ -35,6 +35,7 @@
       end_silence: "Silenzio di fine turno", min_speech: "Parlato minimo", max_seg: "Turno massimo",
       asr_model: "Modello di trascrizione",
       model_hint: "Il primo uso scarica il modello (75 MB – 1,6 GB). Su CPU int8, `small` è il compromesso consigliato.",
+      gpu_hint: "La GPU può essere occupata da altri processi (es. mining): prima di passare a CUDA verifica che sia libera. In dubbio resta su CPU int8.",
       device: "Dispositivo", compute: "Precisione", language: "Lingua",
       threads: "Thread CPU", beam: "Beam finale", partial_interval: "Intervallo parziali",
       hotwords: "Termini di dominio (hotwords)",
@@ -123,6 +124,7 @@
       end_silence: "End-of-turn silence", min_speech: "Minimum speech", max_seg: "Maximum turn",
       asr_model: "Transcription model",
       model_hint: "First use downloads the model (75 MB – 1.6 GB). On int8 CPU, `small` is the sweet spot.",
+      gpu_hint: "The GPU may be busy with other processes (e.g. mining): before switching to CUDA, check that it is free. When in doubt, stay on int8 CPU.",
       device: "Device", compute: "Precision", language: "Language",
       threads: "CPU threads", beam: "Final beam", partial_interval: "Partial interval",
       hotwords: "Domain terms (hotwords)",
@@ -229,6 +231,8 @@
     el.transcriptEmpty = $("#transcript-empty");
     el.partial = $("#partial");
     el.partialText = $("#partial-text");
+    el.partialWho = $("#partial-who");
+    el.partialTs = $("#partial-ts");
     el.suggestions = $("#suggestions");
     el.suggestionsEmpty = $("#suggestions-empty");
     el.drawer = $("#drawer");
@@ -584,7 +588,13 @@
     if (S.settings.show_partial === false) return;
     el.transcriptEmpty.hidden = true;
     el.partial.hidden = false;
+    const channel = ev.channel || "";
+    const who = channel === "mic" ? "Operatore" : channel === "system" ? "Cliente" : "Chiamata";
+    el.partial.className = "partial " + (channel === "mic" ? "operatore" : channel === "system" ? "cliente" : "");
+    if (el.partialWho) el.partialWho.textContent = who;
+    if (el.partialTs) el.partialTs.textContent = timeOf(Date.now() / 1000);
     el.partialText.textContent = ev.text || "";
+    // il parziale deve restare sempre l'ultimo elemento, sotto le righe finali
     el.transcript.appendChild(el.partial);
     scrollIfNearBottom(el.transcript);
   }
@@ -597,6 +607,7 @@
     el.partial.hidden = true;
     el.partialText.textContent = "";
     el.transcript.appendChild(buildLine(line));
+    el.transcript.appendChild(el.partial);
     scrollIfNearBottom(el.transcript);
     addTranscriptCount();
   }
@@ -695,17 +706,8 @@
   function onSuggestionRevision(ev) {
     const card = cardById(ev.draft);
     if (!card) return;
-    card.classList.toggle("corrected", !!ev.changed);
-    card.classList.toggle("verified", !ev.changed);
-    const head = card.querySelector(".card-head");
-    let badge = head.querySelector(".badge.rev");
-    if (!badge) {
-      badge = document.createElement("span");
-      badge.className = "badge rev";
-      head.insertBefore(badge, head.querySelector(".grow"));
-    }
-    badge.className = "badge rev " + (ev.changed ? "corrected" : "verified");
-    badge.textContent = ev.changed ? t("corrected_badge") : t("confirmed_badge");
+    // la bozza resta "anteprima": il verdetto CONFERMATA/CORRETTA sta sulla
+    // seconda card, così non sembra che la prima sia stata riscritta
     const line = card.querySelector(".verify");
     if (line && ev.pages) {
       line.className = "verify ok";
@@ -785,7 +787,7 @@
       const phaseBadge = head.querySelector(".badge.verified");
       if (phaseBadge) {
         phaseBadge.className = "badge " + (changed ? "corrected" : "verified");
-        phaseBadge.textContent = changed ? t("corrected_badge") : t("verified_badge");
+        phaseBadge.textContent = changed ? t("corrected_badge") : t("confirmed_badge");
       }
       const line = card.querySelector(".verify");
       if (line) {

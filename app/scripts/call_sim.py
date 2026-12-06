@@ -141,19 +141,19 @@ def main() -> int:
     wav = synthesize(scenario["text"], voice, ROOT / "data" / "scenarios" / f"{args.scenario}.wav")
     print(f"copione: {args.scenario} · voce: {voice} · wav: {wav}")
 
-    _call(
-        args.base,
-        "/api/settings",
-        {
-            "source": args.source,
-            "channel_mode": "split",
-            "record_audio": True,
-            "call_logs": True,
-            "llm_trigger": "question",
-            "web_search_mode": args.web,
-        },
-    )
     if not args.reuse:
+        _call(
+            args.base,
+            "/api/settings",
+            {
+                "source": args.source,
+                "channel_mode": "split",
+                "record_audio": True,
+                "call_logs": True,
+                "llm_trigger": "question",
+                "web_search_mode": args.web,
+            },
+        )
         _call(args.base, "/api/stop", {})
         _call(args.base, "/api/start", {})
     before = _call(args.base, "/api/state")

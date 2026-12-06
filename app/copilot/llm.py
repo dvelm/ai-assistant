@@ -138,6 +138,7 @@ def build_messages(
     docs: list | None = None,
     web: list | None = None,
     verified: list | None = None,
+    draft: str | None = None,
 ) -> list[dict]:
     """Costruisce il prompt con trascrizione, documentazione e risultati web.
 
@@ -172,6 +173,12 @@ def build_messages(
             + "\n\n".join(blocks)
         )
 
+    if draft and verified:
+        parts.append(
+            "BOZZA DA VERIFICARE (risposta rapida già mostrata all'operatore, non ancora confermata):\n"
+            + draft.strip()[:2000]
+        )
+
     if verified:
         blocks = []
         for index, page in enumerate(verified[:5], start=1):
@@ -199,6 +206,16 @@ def build_messages(
                 "- Conferma solo ciò che le pagine dicono davvero; se non basta, scrivi NON SO.\n"
                 "- Non citare una pagina come prova di un dato che non contiene."
             )
+            if draft:
+                parts.append(
+                    "VERIFICA DELLA BOZZA:\n"
+                    "- Confronta la bozza con le fonti interne e con le pagine verificate.\n"
+                    "- Prima riga obbligatoria: 'VERDETTO: CONFERMA' se i dati della bozza sono corretti, anche quando le fonti aggiungono dettagli o precisazioni.\n"
+                    "- 'VERDETTO: CORREZIONE' solo se la bozza afferma un dato sbagliato (numero, importo, policy o procedura).\n"
+                    "- Se CONFERMA: mantieni intatta la bozza e aggiungi solo dettagli utili dalle fonti.\n"
+                    "- Se CORREZIONE: scrivi la risposta corretta.\n"
+                    "- Dopo la prima riga usa il formato COSA DIRE / COSA FARE / DA CHIEDERE."
+                )
 
     lang_name = {"it": "italiano", "en": "English", "auto": "stessa lingua del cliente"}.get(
         settings.language, "italiano"

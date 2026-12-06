@@ -63,6 +63,18 @@ WEB_FALLBACK_SCORE = 1.8
 _TOKEN_RE = re.compile(r"[a-z0-9àèéìòùâêîôû]+")
 
 
+_VERDICT_RE = re.compile(r"^\s*VERDETTO\s*:\s*(CONFERMA|CORREZIONE)\b[ \t]*", re.I | re.M)
+
+
+def _split_verdict(text: str) -> tuple[str, str]:
+    """Estrae la prima riga 'VERDETTO: ...' e restituisce (verdetto, testo pulito)."""
+    match = _VERDICT_RE.search(text or "")
+    if not match:
+        return "", text or ""
+    cleaned = ((text or "")[: match.start()] + (text or "")[match.end() :]).strip()
+    return match.group(1).lower(), cleaned
+
+
 def _material_change(draft: str, verified: str) -> bool:
     """Vero se la verifica ha cambiato la sostanza della risposta."""
     a = " ".join(_TOKEN_RE.findall((draft or "").lower()))
@@ -679,7 +691,13 @@ class AppState:
             }
         )
         messages = build_messages(
-            self.settings, lines, question, docs=docs, web=web_results, verified=pages
+            self.settings,
+            lines,
+            question,
+            docs=docs,
+            web=web_results,
+            verified=pages,
+            draft=draft_text,
         )
         # il tempo del secondo passaggio parte dal modello, non dalla ricerca
         llm_started = time.perf_counter()
@@ -698,7 +716,21 @@ class AppState:
             )
             return
 
-        changed = _material_change(draft_text, text)
+        verdict, text = _split_verdict(text)
+        if not text:
+            await self.hub.broadcast(
+                {
+                    "type": "suggestion_check",
+                    "id": draft_id,
+                    "status": "error",
+                    "error": "verifica vuota",
+                    "ms": outcome.elapsed_ms,
+                }
+            )
+            return
+        # con un verdetto esplicito non serve il confronto testuale: la verifica
+        # può aggiungere dettagli senza per questo "correggere" la bozza
+        changed = verdict == "correzione" if verdict else _material_change(draft_text, text)
         total_ms = int((time.perf_counter() - llm_started) * 1000)
         suggestion = {
             "id": sid,
@@ -712,6 +744,7 @@ class AppState:
             "error": None,
             "phase": "verified",
             "changed": changed,
+            "verdict": verdict or ("correzione" if changed else "conferma"),
             "revises": draft_id,
             "model": model.id if model else self.settings.llm_model,
             "model_label": model.label if model else self.settings.llm_model,

@@ -82,7 +82,11 @@
           <p data-i18n="empty_transcript">Premi Avvia e parla: la trascrizione compare qui, parola per parola.</p>
         </div>
         <div class="partial" id="partial" hidden>
-          <span class="cursor-text" id="partial-text"></span><span class="caret"></span>
+          <span class="ts" id="partial-ts">live</span>
+          <div class="bubble">
+            <span class="who" id="partial-who">In ascolto</span>
+            <span class="cursor-text" id="partial-text"></span><span class="caret"></span>
+          </div>
         </div>
       </div>
 
@@ -264,6 +268,8 @@
           <select id="f-model"></select>
           <small data-i18n="model_hint">Il primo uso scarica il modello (75 MB – 1,6 GB). Su CPU int8, `small` è il compromesso consigliato.</small>
         </label>
+
+        <small data-i18n="gpu_hint">La GPU può essere occupata da altri processi (es. mining): prima di passare a CUDA verifica che sia libera. In dubbio resta su CPU int8.</small>
 
         <div class="grid2">
           <label class="field">

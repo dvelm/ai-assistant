@@ -53,7 +53,7 @@ del modello. La GPU è opzionale: il default è CPU `int8` con 8 thread.
 | Fonti | chip sotto ogni card: documento (percorso) o URL web cliccabile |
 | Trigger | domanda rilevata, ogni turno, oppure manuale (`Ctrl+Spazio`) |
 | Demo | senza API key: suggerimenti locali marcati DEMO, così si testa tutta la UI |
-| Hotwords | nomi prodotto, sigle, codici: passati a Whisper come `hotwords` |
+| Hotwords | glossario predefinito (AppleCare, iPhone, Microsoft 365, …) passato a Whisper, più correzione deterministica dei nomi prodotto |
 | Finestra | ridimensionabile, split trascrizione/suggerimenti trascinabile, tema e accento |
 | Privacy | audio, trascrizioni e documenti restano locali; escono solo il prompt verso l'LLM e le query web, se attive. Registrazioni e log su disco sono attivi di default: disattivabili in Impostazioni → Audio |
 
@@ -66,7 +66,8 @@ turno.
 
 **Modello** — modello (`tiny`…`large-v3-turbo`), device (`cpu`/`cuda`/`auto`), precisione
 (`int8`, `float16`, `int8_float16`), lingua, thread CPU, beam finale, intervallo parziali,
-hotwords, filtro allucinazioni.
+hotwords, filtro allucinazioni. Il default è **CPU int8**: la GPU può essere occupata da
+mining o altri processi, quindi passare a CUDA solo dopo aver verificato che sia libera.
 
 **LLM** — modello attivo, temperatura, max token, trigger, debounce, righe di contesto,
 prompt di sistema, test di connessione.
@@ -118,9 +119,10 @@ prompt, così l'LLM preferisce i documenti interni.
 
 Quando il web viene usato, la prima risposta si basa sui frammenti ed è marcata
 `ANTEPRIMA`. Subito dopo `deepfetch.py` scarica fino a 3 pagine (timeout 7 s, in parallelo),
-ne estrae il testo leggibile e un secondo prompt chiede all'LLM di confermare o correggere:
-se il testo cambia in modo sostanziale la card diventa `CORRETTA`, altrimenti `CONFERMATA`.
-La durata della verifica è mostrata sotto la card.
+ne estrae il testo leggibile e un secondo prompt chiede all'LLM un verdetto esplicito:
+`CONFERMATA` se i dati della bozza sono corretti (può aggiungere dettagli), `CORRETTA`
+solo se un dato era sbagliato. La bozza resta `ANTEPRIMA`: il verdetto sta sulla seconda
+card. La durata della verifica è mostrata sotto la card.
 
 ### Registrazione e log chiamata
 

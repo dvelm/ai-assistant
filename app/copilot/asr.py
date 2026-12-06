@@ -7,6 +7,7 @@ quindi qui non serve altra concorrenza: un lock protegge comunque il modello.
 from __future__ import annotations
 
 import logging
+import re
 import threading
 import time
 from dataclasses import dataclass
@@ -45,6 +46,20 @@ HALLUCINATIONS = (
     "www.",
     "http",
 )
+
+# Errori tipici su nomi di prodotto detti al telefono: correzione deterministica
+# dopo il decode (Whisper non conosce i nomi commerciali e li spezza).
+TERM_FIXES = (
+    (re.compile(r"\b(?:apple\s*care|pulcare|applecare)\s*(?:plus|\+)\b", re.I), "AppleCare Plus"),
+    (re.compile(r"\b(?:apple\s*care|pulcare|applecare)\b", re.I), "AppleCare"),
+    (re.compile(r"\bmicro\s*soft\b", re.I), "Microsoft"),
+)
+
+
+def _correct_terms(text: str) -> str:
+    for pattern, replacement in TERM_FIXES:
+        text = pattern.sub(replacement, text)
+    return text
 
 
 @dataclass
@@ -194,6 +209,12 @@ class AsrEngine:
         if duration < 0.15 and not allow_empty:
             return AsrResult("", settings.language, duration, 0.0, 0.0)
 
+        # Gli hotwords possono far "inventare" una parola a Whisper su audio
+        # muto: con un RMS praticamente nullo non ha senso decodificare.
+        rms = float(np.sqrt(np.mean(np.square(audio)))) if audio.size else 0.0
+        if rms < 0.0012 and not allow_empty:
+            return AsrResult("", settings.language, duration, 0.0, 0.0)
+
         language = None if settings.language == "auto" else settings.language
         beam = int(beam_size if beam_size is not None else settings.beam_final)
         hotwords = (settings.hotwords or "").strip() or None
@@ -227,6 +248,7 @@ class AsrEngine:
         if settings.filter_hallucinations and _looks_like_hallucination(text):
             text = ""
         text = _dedupe_repeats(text)
+        text = _correct_terms(text)
 
         return AsrResult(
             text=text,

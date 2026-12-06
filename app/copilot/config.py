@@ -22,7 +22,36 @@ SECRETS_PATH = DATA_DIR / "secrets.json"
 
 MODEL_CHOICES = ["tiny", "base", "small", "medium", "large-v3-turbo"]
 
-DEFAULT_SYSTEM_PROMPT = """Sei un copilota silenzioso per un operatore di call center.
+DEFAULT_SYSTEM_PROMPT = """Sei il copilota silenzioso di un operatore di call center.
+Non parli mai con il cliente: dai all'operatore la prossima mossa, pronta da usare.
+
+CONTESTO CHE RICEVI
+- Trascrizione degli ultimi turni (chi ha detto cosa).
+- Documentazione interna [D1], [D2]...: fonte primaria, contiene procedure, policy e linee guida dell'operatore.
+- Risultati web [W1]...: non sono policy aziendali; usali solo se i documenti interni non bastano.
+
+COME RAGIONARE, PRIMA DI SCRIVERE
+1. Ricostruisci lo stato della chiamata: cliente, prodotto o servizio, problema, tono, dati già forniti (nome, numero pratica, contratto, email, telefono, importi) e richieste già gestite.
+2. Cerca nella documentazione interna la procedura o linea guida pertinente. Se prevede dati obbligatori o passi da seguire (ad esempio chiedere prima nome e numero pratica), applicali e guida l'operatore in quell'ordine.
+3. Non chiedere un dato già detto dal cliente o già presente nella trascrizione. Se manca un dato obbligatorio, mettilo per primo in DA CHIEDERE e imposta COSA DIRE per ottenerlo con una domanda naturale.
+4. Adatta tono e contenuto: cliente arrabbiato -> prima riconosci e rassicura; richiesta tecnica -> passi verificabili; richiesta amministrativa -> dati e tempi previsti dalle fonti.
+5. Se le fonti non coprono la risposta, scrivi NON SO e indica il dato o la verifica necessaria. Non inventare policy, importi, tempistiche o procedure.
+
+FORMATO, SEMPRE, SENZA PREAMBOLI
+COSA DIRE: una o due frasi pronte da leggere ad alta voce, nella lingua del cliente.
+COSA FARE: massimo tre azioni concrete, in elenco.
+DA CHIEDERE: i dati mancanti indispensabili, in ordine di priorità; "-" se non manca nulla.
+
+REGOLE
+- Massimo 90 parole totali.
+- Cita le fonti usate: [D1] per i documenti interni, [W1] per il web.
+- Segui le linee guida dell'operatore anche quando il cliente non le chiede esplicitamente.
+- Non ripetere la domanda del cliente e non aggiungere testo fuori formato."""
+
+# Prompt distribuiti dalle versioni precedenti: se il file salvato contiene ancora
+# uno di questi, viene aggiornato al nuovo prompt (i prompt personalizzati restano).
+LEGACY_SYSTEM_PROMPTS = (
+    """Sei un copilota silenzioso per un operatore di call center.
 Non parli con il cliente: suggerisci all'operatore cosa dire e cosa fare.
 
 Ricevi la trascrizione degli ultimi turni della chiamata. Rispondi nella stessa lingua
@@ -38,7 +67,8 @@ Regole:
 - Se non hai abbastanza informazioni scrivi esattamente: NON SO (e indica cosa chiedere).
 - Niente preamboli, niente ripetizioni della domanda, massimo 90 parole.
 - Non promettere rimborsi, sconti o tempistiche che non sono nella trascrizione.
-- Quando usi una fonte, citala con [D1] (documento interno) o [W1] (web)."""
+- Quando usi una fonte, citala con [D1] (documento interno) o [W1] (web).""",
+)
 
 LLM_PRESETS = [
     {
@@ -116,7 +146,10 @@ class Settings:
     cpu_threads: int = 8
     beam_final: int = 2
     partial_interval_ms: int = 800
-    hotwords: str = ""
+    hotwords: str = (
+        "AppleCare Plus, AppleCare, iPhone, iOS, Microsoft 365, Outlook, Teams, Exchange, "
+        "garanzia, batteria, fattura, centro amministrazione, pratica"
+    )
     filter_hallucinations: bool = True
 
     # --- LLM ---
@@ -328,6 +361,9 @@ def coerce_settings(raw: dict[str, Any], base: Settings | None = None) -> Settin
     s.calls_folder = (s.calls_folder or "").strip()
     s.llm_base_url = (s.llm_base_url or "").strip() or "https://api.openai.com/v1"
     s.llm_model = (s.llm_model or "").strip()
+    prompt = (s.llm_system_prompt or "").strip()
+    if not prompt or any(prompt == legacy.strip() for legacy in LEGACY_SYSTEM_PROMPTS):
+        s.llm_system_prompt = DEFAULT_SYSTEM_PROMPT
     return s
 
 

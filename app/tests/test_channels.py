@@ -6,11 +6,12 @@ import wave
 
 import numpy as np
 
+from copilot.asr import _correct_terms
 from copilot.audio import AudioCapture
 from copilot.calllog import CallLog
 from copilot.config import Settings, clear_api_key, coerce_settings, load_settings, save_settings
 from copilot.recorder import ContinuousRecorder
-from copilot.server import AppState
+from copilot.server import AppState, _split_verdict
 
 
 def test_empty_settings_never_erase_saved_keys(tmp_path):
@@ -177,3 +178,19 @@ def test_new_finals_are_queued_while_the_llm_is_busy():
     state._run_suggestion_once = fake  # type: ignore[method-assign]
     asyncio.run(state.run_suggestion("question", None))
     assert calls == [("question", None), ("turn", None)]
+
+
+def test_product_terms_are_corrected_after_decode():
+    assert _correct_terms("Oh è pulcare plus!") == "Oh è AppleCare Plus!"
+    assert _correct_terms("la apple care copre la batteria") == "la AppleCare copre la batteria"
+    assert _correct_terms("micro soft 365") == "Microsoft 365"
+
+
+def test_verdict_line_is_extracted_and_removed():
+    verdict, text = _split_verdict("VERDETTO: CONFERMA\nCOSA DIRE: tutto corretto")
+    assert verdict == "conferma"
+    assert text == "COSA DIRE: tutto corretto"
+    verdict, text = _split_verdict("verdetto: correzione\nCOSA DIRE: il numero giusto è 800 554 533")
+    assert verdict == "correzione"
+    assert text.startswith("COSA DIRE:")
+    assert _split_verdict("COSA DIRE: senza verdetto") == ("", "COSA DIRE: senza verdetto")

@@ -3,6 +3,24 @@
 Tutte le modifiche rilevanti del progetto. Formato ispirato a
 [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), versioni `MAJOR.MINOR.PATCH`.
 
+## [1.2.1] — 2026-12-06
+
+### Added
+- **Verdetto esplicito sulla verifica**: la seconda risposta è `CONFERMATA` quando i dati
+  della bozza sono corretti (può aggiungere dettagli) e `CORRETTA` solo quando un dato era
+  sbagliato. La bozza resta `ANTEPRIMA`.
+- **Hotwords predefiniti** per il dominio assistenza (AppleCare, iPhone, Microsoft 365,
+  garanzia, batteria, fattura, pratica) e correzione deterministica dei nomi prodotto
+  (`pulcare plus` → `AppleCare Plus`).
+- Prompt di sistema orientato a linee guida e contesto: applica le procedure interne,
+  ricostruisce i dati già raccolti e chiede per primi quelli obbligatori mancanti.
+- Avviso in Impostazioni: la GPU può essere occupata da mining, verificare prima di CUDA.
+
+### Fixed
+- Testo parziale in trascrizione: bolla dedicata, etichetta parlante, parole in linea e
+  sempre sotto le righe finali (prima finiva in una colonna stretta, una parola per riga).
+- Silenzio con hotwords: soglia RMS prima del decode per evitare parole inventate.
+
 ## [1.2.0] — 2026-12-06
 
 ### Added
