@@ -94,6 +94,21 @@ def test_recorder_writes_a_continuous_wav(tmp_path):
         assert handle.getnframes() == 5120
 
 
+def test_recorder_keeps_the_wav_header_readable_while_recording(tmp_path):
+    import time
+    from pathlib import Path
+
+    recorder = ContinuousRecorder(tmp_path, segment_minutes=10, header_refresh_s=0.001)
+    recorder.start()
+    recorder.write("operatore", np.ones(512, dtype=np.int16))
+    time.sleep(0.4)
+
+    path = next(Path(recorder.status()["folder"]).glob("*.wav"))
+    with wave.open(str(path), "rb") as handle:  # header aggiornato, file ancora aperto
+        assert handle.getnframes() == 512
+    recorder.close()
+
+
 def test_recorder_rotates_without_losing_frames(tmp_path):
     recorder = ContinuousRecorder(tmp_path, segment_minutes=0.001)  # 960 campioni
     recorder.start()

@@ -31,9 +31,15 @@ _FRAME_BYTES = 2
 class ContinuousRecorder:
     """Scrive i frame int16 in WAV, un file per sorgente, con rotazione."""
 
-    def __init__(self, folder: str | Path, segment_minutes: float = 10.0) -> None:
+    def __init__(
+        self,
+        folder: str | Path,
+        segment_minutes: float = 10.0,
+        header_refresh_s: float = 5.0,
+    ) -> None:
         self.folder = Path(folder)
         self.segment_minutes = max(0.001, float(segment_minutes))
+        self.header_refresh_s = max(0.0, float(header_refresh_s))
         self.session_dir = self.folder / datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
         self._queue: queue.Queue = queue.Queue(maxsize=2048)
         self._thread: threading.Thread | None = None
@@ -46,6 +52,7 @@ class ContinuousRecorder:
         self.dropped = 0
         self.started_at: float | None = None
         self.last_error: str | None = None
+        self._last_patch = 0.0
 
     # ------------------------------------------------------------------ public
     def start(self) -> None:
@@ -131,6 +138,8 @@ class ContinuousRecorder:
         handle.writeframes(frame.tobytes())
         self._frames[source] = self._frames.get(source, 0) + frame.size
         self._bytes[source] = self._bytes.get(source, 0) + frame.size * _FRAME_BYTES
+        if self.header_refresh_s and time.monotonic() - self._last_patch >= self.header_refresh_s:
+            self._refresh_headers()
 
     def _rotate(self, source: str) -> None:
         self._close_source(source)
@@ -145,6 +154,20 @@ class ContinuousRecorder:
         self._paths[source] = path
         self._rotations[source] = index
         self._frames[source] = 0
+
+    def _refresh_headers(self) -> None:
+        """Aggiorna su disco le dimensioni dei WAV aperti.
+
+        Se il processo viene ucciso, il file resta leggibile fino all'ultimo
+        aggiornamento invece di avere un header con dimensioni a zero.
+        """
+        self._last_patch = time.monotonic()
+        for source, handle in list(self._handles.items()):
+            try:
+                handle._patchheader()  # noqa: SLF001 - unica API che aggiorna i contatori
+                handle._file.flush()  # noqa: SLF001
+            except Exception:  # noqa: BLE001
+                log.debug("aggiornamento header WAV %s fallito", source, exc_info=True)
 
     def _close_source(self, source: str) -> None:
         handle = self._handles.pop(source, None)

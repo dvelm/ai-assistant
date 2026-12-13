@@ -8,4 +8,5 @@ soundcard>=0.4
 fastapi>=0.110
 uvicorn>=0.27
 httpx>=0.27
+pypdf>=5.0
 webrtcvad-wheels>=2.0.14; platform_system == "Windows"

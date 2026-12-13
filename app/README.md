@@ -119,7 +119,8 @@ prompt, così l'LLM preferisce i documenti interni.
 
 Quando il web viene usato, la prima risposta si basa sui frammenti ed è marcata
 `ANTEPRIMA`. Subito dopo `deepfetch.py` scarica fino a 3 pagine (timeout 7 s, in parallelo),
-ne estrae il testo leggibile e un secondo prompt chiede all'LLM un verdetto esplicito:
+ne estrae il testo leggibile — HTML oppure PDF, questi ultimi con `pypdf` fino a 12 pagine —
+e un secondo prompt chiede all'LLM un verdetto esplicito:
 `CONFERMATA` se i dati della bozza sono corretti (può aggiungere dettagli), `CORRETTA`
 solo se un dato era sbagliato. La bozza resta `ANTEPRIMA`: il verdetto sta sulla seconda
 card. La durata della verifica è mostrata sotto la card.
@@ -220,12 +221,12 @@ con un avviso, il loopback è stato verificato con un playback reale.
 - **Eco con le casse.** Con «Entrambi → separati» il microfono può risentire l'audio
 del PC: la voce del cliente comparirebbe anche come `Operatore`. Servono cuffie, oppure
 il modo «Mix unico» (una sola trascrizione, etichetta «Chiamata»).
-- **Registrazione chiusa solo dall'app.** I WAV vengono finalizzati su Stop o chiusura
-normale; un `kill` del processo lascia l'header da completare (l'audio resta, ma va
-trattenuto con un tool).
+- **Kill del processo.** L'header dei WAV viene aggiornato su disco ogni 5 s, quindi anche
+  un `kill` lascia file leggibili; si perde al massimo l'ultimo tratto non ancora scritto
+  nell'header.
 - **Nessuna telefonia.** L'audio arriva dal PC (microfono o uscita audio), non da SIP.
-- **Verifica solo su HTML.** Le pagine PDF o protette da login restano escluse: la bozza
-  viene mostrata come tale.
+- **Verifica su HTML e PDF.** Le pagine protette da login e i PDF scansionati (senza testo)
+  restano esclusi: la bozza viene mostrata come tale.
 - **Primo avvio lento** se il modello non è in cache (download da Hugging Face).
 - **Loopback**: se Windows non espone il dispositivo, l'app lo dice e resta sul microfono.
 - **API key in chiaro sul disco** (file locale, permessi 600): è un compromise da valutare

@@ -3,6 +3,21 @@
 Tutte le modifiche rilevanti del progetto. Formato ispirato a
 [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), versioni `MAJOR.MINOR.PATCH`.
 
+## [1.2.2] — 2026-12-13
+
+### Added
+- **Verifica anche sui PDF**: `deepfetch.py` estrae il testo dai PDF citati dalla ricerca
+  (fino a 12 pagine, 4000 caratteri) con `pypdf`, quindi la seconda risposta può confermare
+  o correggere anche quando la fonte è un PDF invece di una pagina HTML. Un PDF scansionato,
+  senza testo, viene segnalato come tale e non blocca la verifica.
+- Test: estrazione da PDF costruito nel test e deep fetch di una fonte PDF.
+
+### Fixed
+- `pypdf` mancava da `requirements.txt`, benché README e guida lo dichiarassero incluso:
+  senza di lui l'indicizzazione dei PDF e la verifica delle fonti PDF non funzionavano.
+- **WAV leggibili anche dopo un `kill`**: la registrazione aggiorna l'header su disco ogni
+  5 s, quindi il file resta apribile fino a quel punto invece di avere dimensioni a zero.
+
 ## [1.2.1] — 2026-12-06
 
 ### Added

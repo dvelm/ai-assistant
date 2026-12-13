@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import html
+import io
 import logging
 import re
 import time
@@ -71,6 +72,30 @@ def _clean_text(raw: str) -> str:
     text = re.sub(r"[ \t\r\f\v]+", " ", text)
     text = re.sub(r"\n\s*\n+", "\n\n", text)
     return text.strip()
+
+
+def extract_pdf(data: bytes, limit: int = 4000, max_pages: int = 12) -> tuple[str, str]:
+    """Estrae titolo e testo da un PDF (serve ``pypdf``)."""
+    if not data:
+        return "", ""
+    try:
+        from pypdf import PdfReader
+    except ImportError as exc:  # pragma: no cover - dipende dall'ambiente
+        raise RuntimeError("pypdf non installato") from exc
+    reader = PdfReader(io.BytesIO(data))
+    title = ""
+    try:
+        meta_title = reader.metadata.title if reader.metadata else None
+        title = str(meta_title).strip()[:160] if meta_title else ""
+    except Exception:  # noqa: BLE001 - metadati sporchi non devono fermare l'estrazione
+        title = ""
+    parts: list[str] = []
+    for page in reader.pages[:max_pages]:
+        text = (page.extract_text() or "").strip()
+        if len(text) >= 40:
+            parts.append(re.sub(r"[ \t]+", " ", text))
+    text = re.sub(r"\n{3,}", "\n\n", "\n\n".join(parts)).strip()
+    return title, text[:limit]
 
 
 def extract_text(markup: str, limit: int = 4000) -> tuple[str, str]:
@@ -148,9 +173,14 @@ class DeepFetch:
             if resp.status_code >= 400:
                 page.error = f"HTTP {resp.status_code}"
                 return page
-            content_type = resp.headers.get("content-type", "")
-            if "pdf" in content_type:
-                page.error = "PDF non estratto"
+            content_type = resp.headers.get("content-type", "").lower()
+            if "pdf" in content_type or url.split("?", 1)[0].lower().endswith(".pdf"):
+                title, text = await asyncio.to_thread(extract_pdf, resp.content, self.max_chars)
+                page.title = title
+                page.text = text
+                page.chars = len(text)
+                if not text:
+                    page.error = "PDF senza testo estraibile (forse scansionato)"
                 return page
             if "html" not in content_type and "xml" not in content_type and content_type:
                 page.error = f"contenuto non HTML ({content_type.split(';')[0]})"
