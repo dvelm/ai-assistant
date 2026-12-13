@@ -3,6 +3,22 @@
 Tutte le modifiche rilevanti del progetto. Formato ispirato a
 [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), versioni `MAJOR.MINOR.PATCH`.
 
+## [1.2.3] — 2026-12-13
+
+### Added
+- **Contesto completo della chiamata**: ogni richiesta al LLM porta la trascrizione
+  dall'inizio della conversazione e le risposte già date, non più solo gli ultimi turni.
+- **Compattazione automatica**: quando il prompt supera la finestra del modello, i turni
+  vecchi vengono fusi in un riassunto (dati, richieste, domande aperte, cose da fare) e gli
+  ultimi restano in chiaro. Se il fornitore rifiuta il prompt per lunghezza, la
+  compattazione viene rifatta e la richiesta riparte una volta.
+- Le risposte precedenti restano tutte accessibili nella chiamata (prima si fermavano a 30).
+
+### Fixed
+- **Risposta aggiornata completa**: la verifica deve riportare tutte le sezioni della bozza,
+  compresa la lista numerata delle cose da fare, senza riassumere o accorciare.
+- Test: contesto intero, riassunto, risposte già date, budget e ripiego senza LLM.
+
 ## [1.2.2] — 2026-12-13
 
 ### Added

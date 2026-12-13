@@ -46,7 +46,7 @@
       temperature: "Temperatura", max_tokens: "Max token", trigger: "Quando suggerire",
       trig_q: "Solo quando il cliente fa una domanda", trig_e: "A ogni turno concluso",
       trig_m: "Solo su richiesta (Ctrl+Spazio)", debounce: "Attesa dopo il turno",
-      ctx: "Righe di contesto", sys_prompt: "Prompt di sistema", test_llm: "Testa connessione",
+      ctx: "Righe di contesto", ctx_compacted: "contesto compattato", sys_prompt: "Prompt di sistema", test_llm: "Testa connessione",
       ui_lang: "Lingua interfaccia", accent: "Colore", font_scale: "Dimensione testo",
       default_device: "Predefinito di sistema", refresh_done: "Dispositivi aggiornati",
       show_partial: "Mostra il testo parziale mentre parlo",
@@ -135,7 +135,7 @@
       temperature: "Temperature", max_tokens: "Max tokens", trigger: "When to suggest",
       trig_q: "Only when the caller asks a question", trig_e: "After every finished turn",
       trig_m: "Only on demand (Ctrl+Space)", debounce: "Delay after the turn",
-      ctx: "Context lines", sys_prompt: "System prompt", test_llm: "Test connection",
+      ctx: "Context lines", ctx_compacted: "compacted context", sys_prompt: "System prompt", test_llm: "Test connection",
       ui_lang: "Interface language", accent: "Color", font_scale: "Text size",
       default_device: "System default", refresh_done: "Devices refreshed",
       show_partial: "Show partial text while I speak",
@@ -807,6 +807,10 @@
       if (s.retrieval.docs) bits.push(`${s.retrieval.docs} doc`);
       if (s.retrieval.web) bits.push(`web · ${s.retrieval.web}`);
       card.querySelector(".ctx").textContent = bits.join(" · ");
+    }
+    if (s.context && s.context.compacted) {
+      const meta = card.querySelector(".ctx");
+      if (meta) meta.textContent = [meta.textContent, t("ctx_compacted")].filter(Boolean).join(" · ");
     }
 
     const foot = card.querySelector(".card-foot");

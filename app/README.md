@@ -117,6 +117,16 @@ Ordine della ricerca web: se la chiave Tavily è presente si prova Tavily; se ri
 errore o zero risultati si passa a Brave. Ogni risultato è marcato «non verificato» nel
 prompt, così l'LLM preferisce i documenti interni.
 
+Ogni richiesta al modello porta la **trascrizione intera dall'inizio della chiamata** e le
+risposte già date, così il suggerimento resta coerente con quello che l'operatore ha già
+letto. Se il prompt supera la finestra del modello, l'app compatta da sola i turni più
+vecchi in un riassunto (con numeri, nomi, richieste e cose da fare) e tiene in chiaro gli
+ultimi turni; la seconda risposta riceve la bozza completa e deve riportare tutte le
+sezioni, lista dei passi compresa. Se il fornitore rifiuta comunque il prompt per lunghezza,
+la compattazione viene rifatta in modo più aggressivo e la richiesta riparte una volta.
+Le schede delle risposte precedenti restano visibili per tutta la chiamata e il log le
+conserva su disco.
+
 Quando il web viene usato, la prima risposta si basa sui frammenti ed è marcata
 `ANTEPRIMA`. Subito dopo `deepfetch.py` scarica fino a 3 pagine (timeout 7 s, in parallelo),
 ne estrae il testo leggibile — HTML oppure PDF, questi ultimi con `pypdf` fino a 12 pagine —

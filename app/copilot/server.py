@@ -41,7 +41,18 @@ from .config import (
 )
 from .deepfetch import DeepFetch
 from .knowledge import KnowledgeBase
-from .llm import LlmClient, LlmError, build_messages, demo_suggestion, is_question
+from .llm import (
+    LlmClient,
+    LlmError,
+    build_compaction_messages,
+    build_messages,
+    context_budget,
+    demo_suggestion,
+    is_context_error,
+    is_question,
+    mechanical_compact,
+    messages_tokens,
+)
 from .recorder import ContinuousRecorder
 from .providers import (
     default_registry,
@@ -147,11 +158,17 @@ class AppState:
         self._line_counter = 0
         self._suggestion_running = False
         self._pending_suggestion: dict | None = None
+        # contesto compattato: riassunto dei turni vecchi e indice coperto
+        self.context_summary = ""
+        self.context_upto = 0
+        self.context_compactions = 0
         self.running = False
         self.capture_error: str | None = None
         self.status_message = "pronto"
-        self.transcript: deque[dict] = deque(maxlen=400)
-        self.suggestions: deque[dict] = deque(maxlen=30)
+        # la chiamata intera resta in memoria: il contesto LLM la usa dall'inizio
+        self.transcript: deque[dict] = deque(maxlen=4000)
+        # nessun limite: le risposte già date devono restare accessibili
+        self.suggestions: list[dict] = []
         self.suggestion_task: asyncio.Task | None = None
         self.suggestion_id: str | None = None
         self._debounce: asyncio.TimerHandle | None = None
@@ -234,6 +251,7 @@ class AppState:
         self.transcript.clear()
         self.suggestions.clear()
         self._line_counter = 0
+        self._reset_context()
         self.emit({"type": "cleared"})
 
         # registrazione continua: parte prima della cattura, così il primo
@@ -370,6 +388,20 @@ class AppState:
             "last_partial_ms": max(p.stats["last_partial_ms"] for p in self.pipelines),
         }
 
+    def _reset_context(self) -> None:
+        self.context_summary = ""
+        self.context_upto = 0
+        self.context_compactions = 0
+
+    def _context_meta(self, lines: list[dict]) -> dict:
+        return {
+            "lines": len(lines),
+            "compacted": bool(self.context_summary),
+            "summary_chars": len(self.context_summary),
+            "covered_lines": self.context_upto,
+            "compactions": self.context_compactions,
+        }
+
     def _log_suggestion(self, suggestion: dict) -> None:
         if self.call_log:
             try:
@@ -483,6 +515,85 @@ class AppState:
             await asyncio.sleep(0.012)
         return "".join(parts).strip(), first_ms
 
+    def _prompt(
+        self,
+        lines: list[dict],
+        question: str | None,
+        docs: list,
+        web: list,
+        answers: list[dict],
+        **extra,
+    ) -> list[dict]:
+        return build_messages(
+            self.settings,
+            lines,
+            question,
+            docs=docs,
+            web=web,
+            summary=self.context_summary or None,
+            answers=answers,
+            context_from=self.context_upto,
+            **extra,
+        )
+
+    async def _collect_answer(self, messages: list[dict], provider, model, key: str) -> str:
+        """Legge la risposta senza inviarla alla UI: serve alla compattazione."""
+        parts: list[str] = []
+        async for token in self.llm.stream(
+            self.settings, messages, provider=provider, model=model, api_key=key
+        ):
+            parts.append(token)
+        return "".join(parts).strip()
+
+    async def _compact_context(
+        self,
+        lines: list[dict],
+        answers: list[dict],
+        provider,
+        model,
+        key: str,
+        force: bool = False,
+        keep: int | None = None,
+    ) -> bool:
+        """Fonde i turni vecchi in un riassunto, tenendo gli ultimi in chiaro.
+
+        ``force`` serve dopo un errore di finestra del fornitore: tiene solo
+        gli ultimi due turni e compatta tutto il resto. ``keep`` permette di
+        ripetere la compattazione in modo più aggressivo nella stessa richiesta.
+        """
+        if keep is None:
+            keep = 2 if force else max(4, int(self.settings.llm_context_lines))
+        keep = max(1, int(keep))
+        cut = max(1, len(lines) - keep)
+        if cut <= self.context_upto:
+            return False
+        pending = list(lines[self.context_upto:cut])
+        summary = ""
+        if provider is not None and model is not None:
+            try:
+                messages = build_compaction_messages(
+                    self.settings, self.context_summary, pending, answers
+                )
+                summary = await self._collect_answer(messages, provider, model, key)
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:  # noqa: BLE001
+                log.warning("compattazione del contesto fallita: %s", exc)
+        if not summary:
+            # senza LLM resta un riassunto meccanico: meglio dei turni persi
+            summary = mechanical_compact(self.context_summary, pending, answers)
+        if not summary:
+            return False
+        self.context_summary = summary
+        self.context_upto = cut
+        self.context_compactions += 1
+        log.info(
+            "contesto compattato: %s turni nel riassunto, %s caratteri",
+            self.context_upto,
+            len(self.context_summary),
+        )
+        return True
+
     async def run_suggestion(self, reason: str = "manual", question: str | None = None) -> None:
         """Serializza le richieste al LLM.
 
@@ -568,12 +679,31 @@ class AppState:
             }
         )
 
+        answers = list(self.suggestions)
         demo = False
         if ready:
-            messages = build_messages(self.settings, lines, question, docs=docs, web=web_results)
+            budget = context_budget(self.settings, model)
+            messages = self._prompt(lines, question, docs, web_results, answers)
+            # l'intera conversazione supera la finestra: compatta i turni vecchi
+            compacted_once = bool(self.context_summary)
+            while messages_tokens(messages) > budget and len(lines) > 4:
+                keep = 2 if compacted_once else None
+                if not await self._compact_context(
+                    lines, answers, provider, model, key, keep=keep
+                ):
+                    break
+                compacted_once = True
+                messages = self._prompt(lines, question, docs, web_results, answers)
             text, first_ms, error = await self._stream_answer(
                 sid, messages, provider, model, key, started
             )
+            if error and is_context_error(error):
+                # la stima era bassa: il fornitore ha rifiutato il prompt
+                if await self._compact_context(lines, answers, provider, model, key, force=True):
+                    messages = self._prompt(lines, question, docs, web_results, answers)
+                    text, first_ms, error = await self._stream_answer(
+                        sid, messages, provider, model, key, time.perf_counter()
+                    )
         else:
             demo = True
             text, first_ms = await self._demo_answer(sid, lines, started)
@@ -597,6 +727,7 @@ class AppState:
             "provider": "demo" if demo else (provider.label if provider else ""),
             "sources": sources,
             "retrieval": retrieval,
+            "context": self._context_meta(lines),
         }
         if text or error:
             self.suggestions.append(suggestion)
@@ -690,20 +821,51 @@ class AppState:
                 "revises": draft_id,
             }
         )
-        messages = build_messages(
-            self.settings,
-            lines,
-            question,
-            docs=docs,
-            web=web_results,
-            verified=pages,
-            draft=draft_text,
+        answers = [s for s in self.suggestions if s.get("id") != draft_id]
+        budget = context_budget(self.settings, model)
+        pages_for_prompt = pages
+        messages = self._prompt(
+            lines, question, docs, web_results, answers, verified=pages_for_prompt, draft=draft_text
         )
+        # la verifica aggiunge il testo delle pagine: se sfonda la finestra,
+        # prima compatta i turni vecchi, poi accorcia le pagine
+        compacted_once = bool(self.context_summary)
+        while messages_tokens(messages) > budget and len(lines) > 4:
+            keep = 2 if compacted_once else None
+            if not await self._compact_context(
+                lines, answers, provider, model, key, keep=keep
+            ):
+                break
+            compacted_once = True
+            messages = self._prompt(
+                lines, question, docs, web_results, answers, verified=pages_for_prompt, draft=draft_text
+            )
+        if messages_tokens(messages) > budget:
+            pages_for_prompt = [
+                {
+                    "title": getattr(p, "title", "") or "pagina",
+                    "url": getattr(p, "url", ""),
+                    "text": (getattr(p, "text", "") or "")[:1200],
+                }
+                for p in pages[:3]
+            ]
+            messages = self._prompt(
+                lines, question, docs, web_results, answers, verified=pages_for_prompt, draft=draft_text
+            )
         # il tempo del secondo passaggio parte dal modello, non dalla ricerca
         llm_started = time.perf_counter()
         text, first_ms, error = await self._stream_answer(
             sid, messages, provider, model, key, llm_started
         )
+        if (error or not text) and is_context_error(error or ""):
+            if await self._compact_context(lines, answers, provider, model, key, force=True):
+                messages = self._prompt(
+                    lines, question, docs, web_results, answers, verified=pages_for_prompt, draft=draft_text
+                )
+                llm_started = time.perf_counter()
+                text, first_ms, error = await self._stream_answer(
+                    sid, messages, provider, model, key, llm_started
+                )
         if error or not text:
             await self.hub.broadcast(
                 {
@@ -757,6 +919,7 @@ class AppState:
                 "chars": sum(p.chars for p in pages),
                 "errors": errors[:3],
             },
+            "context": self._context_meta(lines),
         }
         self.suggestions.append(suggestion)
         self._log_suggestion(suggestion)
@@ -905,7 +1068,7 @@ class AppState:
             "settings": self.settings.to_public(),
             "devices": list_devices(),
             "transcript": list(self.transcript)[-80:],
-            "suggestions": list(self.suggestions)[-12:],
+            "suggestions": list(self.suggestions),
             "stats": self._combined_stats(),
             "recording": self.recorder.status() if self.recorder else {"enabled": False},
             "call": self.call_log.status() if self.call_log else {"enabled": False},
@@ -1335,6 +1498,7 @@ async def post_simulate(request: Request) -> dict:
 async def post_reset() -> dict:
     state.transcript.clear()
     state.suggestions.clear()
+    state._reset_context()
     if state.pipeline:
         state.pipeline.stats.update({"segments": 0, "words": 0, "avg_final_ms": 0.0, "avg_rtf": 0.0})
     state.emit({"type": "cleared"})

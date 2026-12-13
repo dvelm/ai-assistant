@@ -116,13 +116,51 @@ def _fmt_ts(seconds: float) -> str:
     return f"{seconds // 60:02d}:{seconds % 60:02d}"
 
 
-def format_transcript(lines: Iterable[dict], limit: int = 8) -> str:
-    rows = list(lines)[-limit:]
+def format_transcript(lines: Iterable[dict], limit: int | None = None) -> str:
+    rows = list(lines)
+    if limit:
+        rows = rows[-limit:]
     out = []
     for row in rows:
         speaker = row.get("speaker") or "Interlocutore"
         out.append(f"[{_fmt_ts(row.get('t', 0))}] {speaker}: {row.get('text', '').strip()}")
     return "\n".join(out)
+
+
+# ------------------------------------------------------------------ contesto
+ANSWER_TAIL = 6
+ANSWER_EXCERPT_CHARS = 900
+DEFAULT_CONTEXT_TOKENS = 16000
+CONTEXT_RESERVE_TOKENS = 1200
+COMPACT_LIMIT_CHARS = 3000
+
+_CONTEXT_ERROR_RE = re.compile(
+    r"(context length|context_length|context window|maximum context|too many tokens|"
+    r"reduce the length|token limit|prompt is too long|exceeds the model|413)",
+    re.IGNORECASE,
+)
+
+
+def estimate_tokens(text: str) -> int:
+    """Stima prudente: in italiano un token vale circa 3,5 caratteri."""
+    return max(1, int(len(text or "") / 3.5) + 1)
+
+
+def messages_tokens(messages: list[dict]) -> int:
+    return sum(estimate_tokens(m.get("content") or "") for m in messages)
+
+
+def context_budget(settings, model=None) -> int:
+    """Token disponibili per il prompt: finestra del modello meno l'uscita."""
+    total = int(getattr(model, "context_length", 0) or 0)
+    if total <= 0:
+        total = DEFAULT_CONTEXT_TOKENS
+    out = int(getattr(model, "max_tokens", 0) or getattr(settings, "llm_max_tokens", 320))
+    return max(1600, total - out - CONTEXT_RESERVE_TOKENS)
+
+
+def is_context_error(message: str | None) -> bool:
+    return bool(message and _CONTEXT_ERROR_RE.search(message))
 
 
 def _field(obj, name: str, default: str = "") -> str:
@@ -139,15 +177,43 @@ def build_messages(
     web: list | None = None,
     verified: list | None = None,
     draft: str | None = None,
+    summary: str | None = None,
+    answers: list[dict] | None = None,
+    context_from: int = 0,
 ) -> list[dict]:
-    """Costruisce il prompt con trascrizione, documentazione e risultati web.
+    """Costruisce il prompt con la conversazione, i documenti e i risultati web.
 
-    I documenti interni sono la fonte primaria; il web è marcato come non verificato
-    e va usato solo quando i documenti non bastano. ``verified`` porta il testo
-    scaricato dalle pagine: con quello il modello conferma o corregge la bozza.
+    La trascrizione arriva intera dall'inizio della chiamata. Quando il contesto
+    è stato compattato, ``summary`` sostituisce i turni vecchi e gli ultimi
+    ``llm_context_lines`` restano in chiaro. ``answers`` porta le risposte già
+    date, così il modello resta coerente con quello che l'operatore ha letto.
     """
-    transcript = format_transcript(lines, settings.llm_context_lines) or "(nessuna trascrizione disponibile)"
-    parts = [f"TRASCRIZIONE DELLA CHIAMATA (ultimi turni):\n{transcript}"]
+    rows = list(lines)
+    if summary:
+        # il riassunto copre le righe prima di context_from; il resto va intero,
+        # così nessun turno resta fuori tra il riassunto e gli ultimi turni
+        recent = format_transcript(rows[max(0, int(context_from)):])
+        parts = [
+            "CONTESTO COMPATTATO DEI TURNI PRECEDENTI (contiene i dati raccolti fin qui):\n"
+            + summary.strip(),
+            "TURNI NON ANCORA COMPATTATI (testo integrale):\n" + (recent or "(nessuno)"),
+        ]
+    else:
+        transcript = format_transcript(rows) or "(nessuna trascrizione disponibile)"
+        parts = [f"TRASCRIZIONE DELLA CHIAMATA (dall'inizio della chiamata, senza tagli):\n{transcript}"]
+    if answers:
+        old = [a for a in answers if str(a.get("text") or "").strip()][-ANSWER_TAIL:]
+        blocks = []
+        for index, item in enumerate(old, start=1):
+            head = f"[R{index}]"
+            question_txt = str(item.get("question") or "").strip()
+            if question_txt:
+                head += f" domanda dell'operatore: {question_txt}"
+            blocks.append(head + "\n" + str(item.get("text") or "").strip()[:ANSWER_EXCERPT_CHARS])
+        parts.append(
+            "RISPOSTE GIÀ DATE IN QUESTA CHIAMATA (mantieni la continuità: non contraddirle "
+            "e non ripetere ciò che è ancora valido):\n" + "\n\n".join(blocks)
+        )
     if question:
         parts.append(f"DOMANDA DELL'OPERATORE:\n{question.strip()}")
 
@@ -212,8 +278,12 @@ def build_messages(
                     "- Confronta la bozza con le fonti interne e con le pagine verificate.\n"
                     "- Prima riga obbligatoria: 'VERDETTO: CONFERMA' se i dati della bozza sono corretti, anche quando le fonti aggiungono dettagli o precisazioni.\n"
                     "- 'VERDETTO: CORREZIONE' solo se la bozza afferma un dato sbagliato (numero, importo, policy o procedura).\n"
+                    "- La risposta finale deve essere completa: tutte le sezioni della bozza (COSA DIRE, "
+                    "COSA FARE con la lista numerata dei passi, DA CHIEDERE), anche quando le fonti non le toccano.\n"
+                    "- Non riassumere e non accorciare: se la bozza contiene una lista di cose da fare, "
+                    "la risposta finale deve riportarla completa e aggiornata.\n"
                     "- Se CONFERMA: mantieni intatta la bozza e aggiungi solo dettagli utili dalle fonti.\n"
-                    "- Se CORREZIONE: scrivi la risposta corretta.\n"
+                    "- Se CORREZIONE: scrivi la risposta corretta, con la stessa struttura completa.\n"
                     "- Dopo la prima riga usa il formato COSA DIRE / COSA FARE / DA CHIEDERE."
                 )
 
@@ -225,6 +295,63 @@ def build_messages(
         {"role": "system", "content": settings.llm_system_prompt.strip()},
         {"role": "user", "content": "\n\n".join(parts)},
     ]
+
+
+# ------------------------------------------------------------------ compattazione
+COMPACT_SYSTEM_PROMPT = (
+    "Sei un compressore di contesto per una chiamata di assistenza clienti. "
+    "Unisci il riassunto esistente con i nuovi turni. Mantieni tutti i dati concreti: "
+    "nomi, numeri di ordine o pratica, importi, date, prodotti, richieste del cliente, "
+    "risposte già date, domande aperte e cose ancora da fare. Non inventare nulla. "
+    "Scrivi in italiano, elenco puntato compatto, massimo {limit} caratteri."
+)
+
+
+def build_compaction_messages(
+    settings,
+    summary: str,
+    lines: list[dict],
+    answers: list[dict] | None = None,
+    limit_chars: int = COMPACT_LIMIT_CHARS,
+) -> list[dict]:
+    parts = []
+    if summary.strip():
+        parts.append("RIASSUNTO ESISTENTE:\n" + summary.strip())
+    parts.append("NUOVI TURNI DA AGGIUNGERE:\n" + (format_transcript(lines) or "(nessuno)"))
+    old = [a for a in (answers or []) if str(a.get("text") or "").strip()][-8:]
+    if old:
+        blocks = []
+        for item in old:
+            text = " ".join(str(item.get("text") or "").split())[:500]
+            blocks.append(f"- {text}")
+        parts.append("RISPOSTE GIÀ DATE (tienile nel riassunto):\n" + "\n".join(blocks))
+    parts.append(f"Riscrivi un unico riassunto, massimo {limit_chars} caratteri, senza commenti.")
+    return [
+        {"role": "system", "content": COMPACT_SYSTEM_PROMPT.format(limit=limit_chars)},
+        {"role": "user", "content": "\n\n".join(parts)},
+    ]
+
+
+def mechanical_compact(
+    summary: str,
+    lines: list[dict],
+    answers: list[dict] | None = None,
+    limit_chars: int = COMPACT_LIMIT_CHARS,
+) -> str:
+    """Ripiego senza LLM: testo compatto dei turni e delle risposte già date."""
+    parts = [summary.strip()] if summary.strip() else []
+    for line in lines:
+        text = " ".join(str(line.get("text") or "").split())
+        if not text:
+            continue
+        parts.append(f"- [{_fmt_ts(line.get('t', 0))}] {line.get('speaker') or 'Interlocutore'}: {text[:160]}")
+    for item in [a for a in (answers or []) if str(a.get("text") or "").strip()][-6:]:
+        text = " ".join(str(item.get("text") or "").split())
+        parts.append(f"- Risposta già data: {text[:160]}")
+    out = "\n".join(parts)
+    if len(out) <= limit_chars:
+        return out
+    return "…" + out[-limit_chars:]
 
 
 # --------------------------------------------------------------------- client
