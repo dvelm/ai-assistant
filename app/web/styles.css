@@ -541,6 +541,27 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 .field > span b { color: var(--text); font-family: var(--mono); font-weight: 500; font-size: .71rem; }
 .field small { color: var(--dim); font-size: .68rem; line-height: 1.5; }
 
+/* tag di prestazioni del modello ASR */
+.model-tag {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .07);
+  color: var(--muted);
+  font-size: .7rem;
+  line-height: 1.45;
+}
+.model-tag:empty { display: none; }
+.model-tag.recommended {
+  color: #a7f3d0;
+  border-color: rgba(16, 185, 129, .3);
+  background: rgba(16, 185, 129, .09);
+}
+.model-actions { margin-top: 8px; justify-content: space-between; }
+.model-actions .muted { margin-left: auto; }
+
 input[type="text"], input[type="password"], input[type="number"], select, textarea {
   width: 100%;
   padding: 8px 10px;

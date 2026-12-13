@@ -20,7 +20,10 @@ DOCS_DIR = APP_DIR / "docs"
 CONFIG_PATH = DATA_DIR / "config.json"
 SECRETS_PATH = DATA_DIR / "secrets.json"
 
-MODEL_CHOICES = ["tiny", "base", "small", "medium", "large-v3-turbo"]
+from . import asr_models
+
+MODEL_CHOICES = list(asr_models.MODEL_IDS)
+DEFAULT_MODEL = asr_models.DEFAULT_MODEL_ID
 
 DEFAULT_SYSTEM_PROMPT = """Sei il copilota silenzioso di un operatore di call center.
 Non parli mai con il cliente: dai all'operatore la prossima mossa, pronta da usare.
@@ -139,7 +142,7 @@ class Settings:
     pre_roll_ms: int = 200
 
     # --- trascrizione ---
-    model: str = "small"
+    model: str = DEFAULT_MODEL
     device: str = "cpu"  # cpu | cuda | auto
     compute_type: str = "int8"
     language: str = "it"  # it | en | auto
@@ -227,6 +230,9 @@ class Settings:
         data["recordings_path"] = self.recordings_path
         data["calls_path"] = self.calls_path
         data["model_choices"] = list(MODEL_CHOICES)
+        data["model_default"] = DEFAULT_MODEL
+        data["model_tag"] = asr_models.get(self.model).to_dict()
+        data["asr_models"] = [m.to_dict() for m in asr_models.CATALOG]
         data["llm_presets"] = LLM_PRESETS
         return data
 
@@ -330,7 +336,7 @@ def coerce_settings(raw: dict[str, Any], base: Settings | None = None) -> Settin
     if s.llm_trigger not in {"question", "every", "manual"}:
         s.llm_trigger = "question"
     if s.model not in MODEL_CHOICES:
-        s.model = "small"
+        s.model = DEFAULT_MODEL
     if s.ui_language not in {"it", "en"}:
         s.ui_language = "it"
     if s.web_search_mode not in {"off", "fallback", "always"}:

@@ -2,7 +2,14 @@ from __future__ import annotations
 
 import json
 
-from copilot.config import Settings, clear_api_key, coerce_settings, load_settings, save_settings
+from copilot.config import (
+    DEFAULT_MODEL,
+    Settings,
+    clear_api_key,
+    coerce_settings,
+    load_settings,
+    save_settings,
+)
 
 
 def test_roundtrip_and_secret_isolation(tmp_path):
@@ -53,7 +60,7 @@ def test_clamps_and_types():
     assert s.end_silence_ms == 2000
     assert s.min_speech_ms == 80
     assert s.vad_threshold == 0.95
-    assert s.model == "small"
+    assert s.model == DEFAULT_MODEL
     assert s.language == "it"
     assert s.source == "mic"
     assert s.cpu_threads == 1

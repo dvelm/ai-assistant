@@ -23,6 +23,7 @@
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -266,7 +267,14 @@
         <label class="field">
           <span data-i18n="asr_model">Modello di trascrizione</span>
           <select id="f-model"></select>
-          <small data-i18n="model_hint">Il primo uso scarica il modello (75 MB – 1,6 GB). Su CPU int8, `small` è il compromesso consigliato.</small>
+          <small id="model-tag" class="model-tag"></small>
+          <div class="row model-actions">
+            <button class="btn tiny" id="btn-model-download" type="button">
+              <svg><use href="#i-download"/></svg><span data-i18n="download_model">Scarica modello</span>
+            </button>
+            <span id="model-download-state" class="muted"></span>
+          </div>
+          <small data-i18n="model_hint">Il primo uso scarica il modello. Ogni voce mostra il tag di prestazioni misurato su questa CPU: il modello consigliato è già il predefinito.</small>
         </label>
 
         <small data-i18n="gpu_hint">La GPU può essere occupata da altri processi (es. mining): prima di passare a CUDA verifica che sia libera. In dubbio resta su CPU int8.</small>

@@ -3,6 +3,34 @@
 Tutte le modifiche rilevanti del progetto. Formato ispirato a
 [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), versioni `MAJOR.MINOR.PATCH`.
 
+## [1.3.0] — 2026-12-13
+
+### Added
+- **Catalogo dei modelli di trascrizione** con tag di prestazioni misurati su questa CPU
+  (peso, velocità, qualità, limiti). Il modello consigliato, **Cohere Transcribe 2 Nano**,
+  è anche il default: 13× il tempo reale contro 2,7× di Whisper small, e testo migliore.
+- **Secondo motore: Cohere Transcribe 2** (Nano e 2B) via `transformers>=5.27`, in un
+  processo figlio con un interprete dedicato (`data/venv-cohere`). L'ambiente Python
+  principale non viene toccato; `scripts/setup_asr_cohere.py` prepara l'interprete.
+- **Scarica modello** in Impostazioni → Modello: porta i pesi in locale senza cambiare il
+  modello in uso, con stato «già scaricato / da scaricare» accanto al menu.
+- Nuove API `GET /api/asr/models` e `POST /api/asr/download`; lo snapshot espone modello
+  attivo, catalogo e stato del download.
+- Benchmark ripetibile `scripts/asr_bench.py` con `--dtype` (`float32`/`bfloat16`) e
+  `scripts/run_bench_all.sh` per confrontare tutti i modelli sulle stesse clip.
+
+### Changed
+- Default di trascrizione da `small` a `cohere-nano`. I modelli Whisper restano nel menu
+  con le stesse impostazioni di int8/thread/beam; gli hotword valgono per Whisper, mentre
+  per Cohere resta la correzione deterministica dei nomi prodotto.
+- README, guida rapida e changelog aggiornati con la tabella dei tempi e il setup Cohere.
+
+### Test
+- 106 test veloci verdi, inclusi catalogo (un solo consigliato = default), fallback su
+  modello sconosciuto, rilevamento download e tag esposti nelle impostazioni pubbliche.
+- Prova end-to-end dell'app: modello Cohere Nano caricato in 2,8 s, demo con trascrizione
+  corretta (latenza finale 1,7 s, RTF 0,11) e suggerimento LLM reale.
+
 ## [1.2.3] — 2026-12-13
 
 ### Added

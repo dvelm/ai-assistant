@@ -209,12 +209,13 @@ def cmd_cohere(args) -> None:
     import torch
     from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
 
+    dtype = getattr(torch, args.dtype)
     torch.set_num_threads(args.threads)
     torch.set_num_interop_threads(1)
     clips = sorted(glob.glob(str(Path(args.clips) / "*.wav")))
     t0 = time.perf_counter()
     processor = AutoProcessor.from_pretrained(args.model)
-    model = AutoModelForSpeechSeq2Seq.from_pretrained(args.model, dtype=torch.float32)
+    model = AutoModelForSpeechSeq2Seq.from_pretrained(args.model, dtype=dtype)
     model.eval()
     load_s = time.perf_counter() - t0
     rows = []
@@ -249,6 +250,7 @@ def cmd_cohere(args) -> None:
     payload = {
         "engine": "cohere-transformers",
         "model": args.model,
+        "dtype": args.dtype,
         "threads": args.threads,
         "cpu": platform.processor(),
         "load_s": round(load_s, 2),
@@ -290,6 +292,7 @@ def main() -> None:
     co.add_argument("--clips", required=True)
     co.add_argument("--out", required=True)
     co.add_argument("--model", default="CohereLabs/cohere-transcribe-2.0-nano")
+    co.add_argument("--dtype", default="float32", choices=["float32", "bfloat16"])
     co.add_argument("--threads", type=int, default=8)
     co.add_argument("--repeat", type=int, default=2)
     co.set_defaults(func=cmd_cohere)

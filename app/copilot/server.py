@@ -28,9 +28,11 @@ from . import __version__
 from .asr import AsrEngine
 from .audio import AudioCapture, list_devices
 from .calllog import CallLog
+from . import asr_models
 from .config import (
     APP_DIR,
     DATA_DIR,
+    DEFAULT_MODEL,
     DOCS_DIR,
     MODELS_DIR,
     Settings,
@@ -174,6 +176,7 @@ class AppState:
         self._debounce: asyncio.TimerHandle | None = None
         self._warm_thread: threading.Thread | None = None
         self._sim_thread: threading.Thread | None = None
+        self._download_thread: threading.Thread | None = None
         self.started_at: float | None = None
 
     # ------------------------------------------------------------------ emit
@@ -1072,7 +1075,13 @@ class AppState:
             "stats": self._combined_stats(),
             "recording": self.recorder.status() if self.recorder else {"enabled": False},
             "call": self.call_log.status() if self.call_log else {"enabled": False},
-            "asr": {"status": self.asr.status, "loaded": self.asr.is_ready, "error": self.asr.last_error},
+            "asr": {
+                "status": self.asr.status,
+                "loaded": self.asr.is_ready,
+                "error": self.asr.last_error,
+                "model": self.settings.model,
+                "models": self.asr.models_status(),
+            },
             "docs": self.docs_snapshot(),
             "web": {
                 "configured": self.web.configured,
@@ -1477,6 +1486,49 @@ async def post_llm_test() -> dict:
         "reply": result.reply,
         "error": result.error,
     }
+
+
+@app.get("/api/asr/models")
+async def get_asr_models() -> dict:
+    return {
+        "ok": True,
+        "default": DEFAULT_MODEL,
+        "active": state.settings.model,
+        "models": await asyncio.to_thread(state.asr.models_status),
+    }
+
+
+@app.post("/api/asr/download")
+async def post_asr_download(request: Request) -> JSONResponse:
+    """Scarica i pesi di un modello senza cambiare quello in uso."""
+    try:
+        payload = await request.json()
+    except Exception:  # noqa: BLE001
+        payload = {}
+    model_id = str((payload or {}).get("model") or "").strip()
+    if not asr_models.is_valid(model_id):
+        return JSONResponse({"ok": False, "error": "modello sconosciuto"}, status_code=400)
+    if state._download_thread and state._download_thread.is_alive():
+        return JSONResponse({"ok": False, "error": "download già in corso"}, status_code=409)
+    spec = asr_models.get(model_id)
+    settings = state.settings
+
+    def _run() -> None:
+        state.set_status(f"scarico {spec.label}…", asr="loading")
+        try:
+            elapsed = state.asr.download(
+                model_id, settings, progress=lambda m: state.set_status(m, asr="loading")
+            )
+            state.set_status(f"{spec.label} scaricato in {elapsed:.0f}s", asr=state.asr.status)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("download modello fallito")
+            state.set_status(f"download {spec.label} fallito: {exc}", asr="error")
+        finally:
+            state.emit_threadsafe({"type": "asr_models", "models": state.asr.models_status()})
+
+    state._download_thread = threading.Thread(target=_run, name="asr-download", daemon=True)
+    state._download_thread.start()
+    return JSONResponse({"ok": True, "model": model_id})
 
 
 @app.post("/api/asr/warmup")

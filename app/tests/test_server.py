@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 import copilot.config as config_module
 from copilot import server as srv
+from copilot.config import DEFAULT_MODEL
 
 
 @pytest.fixture()
@@ -143,7 +144,7 @@ def test_settings_reset(client):
     client.post("/api/settings", json={"ui_language": "en", "model": "tiny"})
     resp = client.post("/api/settings/reset")
     assert resp.status_code == 200
-    assert resp.json()["settings"]["model"] == "small"
+    assert resp.json()["settings"]["model"] == DEFAULT_MODEL
     assert resp.json()["settings"]["ui_language"] == "it"
 
 

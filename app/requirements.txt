@@ -1,3 +1,5 @@
+# Cohere Transcribe 2 gira in data/venv-cohere (transformers>=5.27):
+#   python scripts/setup_asr_cohere.py
 faster-whisper>=1.2.0
 ctranslate2>=4.5.0
 numpy>=2.0

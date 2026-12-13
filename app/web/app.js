@@ -34,7 +34,13 @@
       gain: "Guadagno", vad: "Rilevamento voce", vad_sens: "Sensibilità VAD",
       end_silence: "Silenzio di fine turno", min_speech: "Parlato minimo", max_seg: "Turno massimo",
       asr_model: "Modello di trascrizione",
-      model_hint: "Il primo uso scarica il modello (75 MB – 1,6 GB). Su CPU int8, `small` è il compromesso consigliato.",
+      model_hint: "Il primo uso scarica il modello. Ogni voce mostra il tag di prestazioni misurato su questa CPU: il modello consigliato è già il predefinito.",
+      download_model: "Scarica modello",
+      downloaded: "già scaricato",
+      not_downloaded: "da scaricare al primo uso",
+      downloading: "scarico…",
+      download_started: "download avviato: la barra di stato mostra il progresso",
+      recommended: "consigliato",
       gpu_hint: "La GPU può essere occupata da altri processi (es. mining): prima di passare a CUDA verifica che sia libera. In dubbio resta su CPU int8.",
       device: "Dispositivo", compute: "Precisione", language: "Lingua",
       threads: "Thread CPU", beam: "Beam finale", partial_interval: "Intervallo parziali",
@@ -123,7 +129,13 @@
       gain: "Gain", vad: "Voice detection", vad_sens: "VAD sensitivity",
       end_silence: "End-of-turn silence", min_speech: "Minimum speech", max_seg: "Maximum turn",
       asr_model: "Transcription model",
-      model_hint: "First use downloads the model (75 MB – 1.6 GB). On int8 CPU, `small` is the sweet spot.",
+      model_hint: "First use downloads the model. Each entry shows the performance tag measured on this CPU: the recommended model is already the default.",
+      download_model: "Download model",
+      downloaded: "already downloaded",
+      not_downloaded: "downloads on first use",
+      downloading: "downloading…",
+      download_started: "download started: the status bar shows progress",
+      recommended: "recommended",
       gpu_hint: "The GPU may be busy with other processes (e.g. mining): before switching to CUDA, check that it is free. When in doubt, stay on int8 CPU.",
       device: "Device", compute: "Precision", language: "Language",
       threads: "CPU threads", beam: "Final beam", partial_interval: "Partial interval",
@@ -377,6 +389,11 @@
       case "stats": onStats(ev); break;
       case "state": onState(ev); break;
       case "settings": S.settings = ev.settings; applySettingsToForm(); break;
+      case "asr_models":
+        S.asr = S.asr || {};
+        S.asr.models = ev.models || S.asr.models;
+        renderModels();
+        break;
       case "docs": S.docs = ev.docs || {}; renderDocsStats(); break;
       case "suggestion_context": onSuggestionContext(ev); break;
       case "suggestion_check": onSuggestionCheck(ev); break;
@@ -522,13 +539,68 @@
     sel.value = S.settings.llm_preset || "openai";
   }
 
+  function asrModels() {
+    const fromState = (S.asr && Array.isArray(S.asr.models)) ? S.asr.models : null;
+    return fromState && fromState.length ? fromState : (S.settings.asr_models || []);
+  }
+
+  function modelById(id) {
+    return asrModels().find((m) => m.id === id) || null;
+  }
+
+  function modelNote(model) {
+    if (!model) return "";
+    return S.lang === "en" ? (model.note_en || "") : (model.note_it || "");
+  }
+
   function renderModels() {
-    const sizes = { tiny: 75, base: 145, small: 484, medium: 1530, "large-v3-turbo": 1620 };
+    const list = asrModels();
     const sel = $("#f-model");
-    sel.innerHTML = (S.settings.model_choices || ["tiny", "base", "small", "medium", "large-v3-turbo"])
-      .map((m) => `<option value="${m}">${m} · ${sizes[m] || "?"} MB</option>`).join("");
-    sel.value = S.settings.model || "small";
-    $("#model-chip").textContent = `${S.settings.model || "small"} · ${S.settings.compute_type || "int8"}`;
+    if (!sel) return;
+    const current = S.settings.model || S.settings.model_default || (list[0] && list[0].id) || "";
+    sel.innerHTML = list.map((m) => {
+      const badge = m.recommended ? ` · ★ ${t("recommended")}` : "";
+      return `<option value="${esc(m.id)}">${esc(m.label)} · ${esc(String(m.size_mb))} MB · ${esc(m.rt_factor || "")}${badge}</option>`;
+    }).join("");
+    sel.value = current;
+    const active = modelById(current) || list[0] || null;
+    if (active) sel.value = active.id;
+    $("#model-chip").textContent = active ? `${active.label} · ${active.rt_factor}` : (S.settings.model || "");
+    renderModelTag();
+  }
+
+  function renderModelTag() {
+    const sel = $("#f-model");
+    if (!sel) return;
+    const model = modelById(sel.value);
+    const tag = $("#model-tag");
+    if (tag) {
+      tag.textContent = modelNote(model);
+      tag.classList.toggle("recommended", !!(model && model.recommended));
+    }
+    const state = $("#model-download-state");
+    const btn = $("#btn-model-download");
+    const loading = !!(S.asr && S.asr.status === "loading");
+    if (state) state.textContent = model ? (model.downloaded ? t("downloaded") : t("not_downloaded")) : "";
+    if (btn) btn.disabled = !model || !!model.downloaded || loading;
+  }
+
+  async function downloadModel() {
+    const sel = $("#f-model");
+    const model = modelById(sel.value);
+    if (!model) return;
+    const btn = $("#btn-model-download");
+    const state = $("#model-download-state");
+    if (btn) btn.disabled = true;
+    if (state) state.textContent = t("downloading");
+    try {
+      await post("/api/asr/download", { model: model.id });
+      toast(t("download_started"), "ok");
+    } catch (err) {
+      toast(err.message, "err");
+      if (btn) btn.disabled = false;
+      if (state) state.textContent = t("not_downloaded");
+    }
   }
 
   function updateDeviceLabel() {
@@ -1067,6 +1139,7 @@
       const resp = await post("/api/settings", payload);
       S.settings = resp.settings || S.settings;
       applySettingsToForm();
+      renderModels();
       const keyNode = $("#f-llm_api_key");
       if (keyNode) keyNode.value = "";
       toast(t("saved"), "ok");
@@ -1485,6 +1558,8 @@
     $("#btn-test-llm").addEventListener("click", testLlm);
     $("#btn-reindex").addEventListener("click", reindexDocs);
     $("#btn-test-web").addEventListener("click", testWeb);
+    $("#f-model").addEventListener("change", renderModelTag);
+    $("#btn-model-download").addEventListener("click", downloadModel);
     $("#btn-clear").addEventListener("click", async () => {
       try { await post("/api/reset"); clearTranscript(); clearSuggestions(); } catch (err) { toast(err.message, "err"); }
     });

@@ -5,12 +5,30 @@
 ```bash
 cd ai-assistant/app
 python -m pip install -r requirements.txt
+python scripts/setup_asr_cohere.py
 ```
 
 (Se hai clonato il repository, la cartella `app/` è già quella giusta.)
 
 Serve Python 3.11+ e una connessione per scaricare il modello di trascrizione
-al primo avvio (~484 MB con `small`).
+al primo avvio (~0,9 GB con il default Cohere Nano). Il terzo comando prepara
+l'interprete per Cohere: senza, restano disponibili solo i modelli Whisper.
+
+## 1b. Scegli il modello di trascrizione (opzionale)
+
+**Impostazioni → Modello**. Il default è **Cohere Transcribe 2 Nano**, quello con
+il tag `★ consigliato`: 0,9 GB, 13× il tempo reale su CPU, qualità alta. Le altre
+voci mostrano peso e velocità misurata, così la scelta è esplicita:
+
+| Voce | Quando usarla |
+|---|---|
+| Cohere Transcribe 2 Nano ★ | default: veloce e preciso |
+| Cohere Transcribe 2 (2B) | audio molto difficile; 4,3 GB e 1–2 s per turno |
+| Whisper small / base / tiny | alternative senza l'interprete Cohere; accettano hotword |
+| Whisper medium / large-v3-turbo | più lenti del tempo reale su questa CPU |
+
+**Scarica modello** porta i pesi in locale senza attivare il modello. La scritta
+accanto dice se è già scaricato.
 
 ## 2. Avvia
 

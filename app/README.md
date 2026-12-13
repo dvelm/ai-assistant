@@ -24,8 +24,13 @@ Due cose la distinguono da un wrapper attorno a una chat:
 ```bash
 cd app
 python -m pip install -r requirements.txt
+python scripts/setup_asr_cohere.py   # una volta sola: interprete per Cohere Transcribe 2
 python run.py
 ```
+
+Il secondo comando serve solo ai modelli Cohere: crea `data/venv-cohere` con
+`transformers>=5.27` e lascia intatto il Python principale. I modelli Whisper
+funzionano senza.
 
 Si apre una finestra Chrome in modalità app (ridimensionabile, senza barra degli indirizzi)
 su `http://127.0.0.1:8760`. `--no-window` avvia solo il server, `--port 8800` cambia porta.
@@ -42,7 +47,7 @@ del modello. La GPU è opzionale: il default è CPU `int8` con 8 thread.
 | Sorgente audio | microfono, **audio di sistema** (loopback WASAPI), o entrambi con **canali separati** |
 | Registrazione | ogni frame va su disco in WAV 16 kHz mono, un file per canale, rotazione ogni 10 min |
 | Log chiamata | JSONL + Markdown con timestamp: inizio, ogni turno, suggerimenti, file audio |
-| Trascrizione | faster-whisper multilingua, parziali ogni ~0,8 s + finale per turno |
+| Trascrizione | catalogo di modelli (Cohere Transcribe 2 Nano/2B, Whisper tiny→turbo), parziali ogni ~0,8 s + finale per turno; ogni voce mostra il tag di prestazioni |
 | Lingua | italiano / inglese / auto |
 | Turni | VAD Silero (incluso), fine turno a 550 ms di silenzio, pre-roll 200 ms |
 | Suggerimenti | LLM OpenAI/Anthropic-compatibile in streaming, formato `COSA DIRE / COSA FARE / DA CHIEDERE` |
@@ -64,10 +69,17 @@ loopback, guadagno, registrazione continua su disco, log chiamata, cartelle e du
 file, backend VAD, sensibilità, silenzio di fine turno, parlato minimo, durata massima del
 turno.
 
-**Modello** — modello (`tiny`…`large-v3-turbo`), device (`cpu`/`cuda`/`auto`), precisione
+**Modello** — modello di trascrizione, device (`cpu`/`cuda`/`auto`), precisione
 (`int8`, `float16`, `int8_float16`), lingua, thread CPU, beam finale, intervallo parziali,
-hotwords, filtro allucinazioni. Il default è **CPU int8**: la GPU può essere occupata da
-mining o altri processi, quindi passare a CUDA solo dopo aver verificato che sia libera.
+hotwords, filtro allucinazioni. Il default è **Cohere Transcribe 2 Nano su CPU**, il modello
+consigliato dal catalogo; la GPU può essere occupata da mining o altri processi, quindi
+passare a CUDA solo dopo aver verificato che sia libera.
+
+Ogni voce del menu riporta peso e tag misurato (velocità, qualità, limite): `★ consigliato`
+segna il default. Il pulsante **Scarica modello** porta i pesi in locale senza cambiare il
+modello in uso; la scritta accanto dice se è già scaricato. Cohere non accetta hotword:
+per i nomi di prodotto la correzione deterministica (`AppleCare`, `Microsoft`) resta attiva
+anche lì.
 
 **LLM** — modello attivo, temperatura, max token, trigger, debounce, righe di contesto,
 prompt di sistema, test di connessione.
@@ -187,7 +199,10 @@ app/
 │  ├─ config.py            # impostazioni, clamp, secrets
 │  ├─ audio.py             # microfono, loopback WASAPI, mix, frame 16 kHz
 │  ├─ vad.py               # Silero ONNX v5 → WebRTC → energia
-│  ├─ asr.py               # faster-whisper, anti-allucinazione, RTF
+│  ├─ asr.py               # motore ASR: due backend, anti-allucinazione, RTF
+│  ├─ asr_models.py        # catalogo modelli: peso, tag, consigliato, download
+│  ├─ asr_cohere.py        # client del processo Cohere (transformers >= 5.27)
+│  ├─ cohere_worker.py     # processo figlio: carica Cohere una volta e trascrive
 │  ├─ stream.py            # segmentazione, parziali/finali, thread decode
 │  ├─ llm.py               # client OpenAI/Anthropic SSE, prompt, demo
 │  ├─ providers.py         # registro provider/modelli + chiavi
@@ -218,6 +233,8 @@ gira su CPU).
 | VAD Silero sul WAV di prova | 87,7% dei frame classificati come parlato |
 | Loopback WASAPI con playback reale | 10,9 s registrati, RMS 0,37, trascrizione corretta |
 | Primo caricamento `small` (in cache) | 2,1 s (con download: una volta sola, ~484 MB) |
+| Primo caricamento `cohere-nano` (in cache) | 2,8 s |
+| Primo caricamento `cohere-2b` (bf16, download 4,3 GB) | 64 s |
 | Tavily `fast`, 4 risultati | **1,2 s** (con `basic`: 2,3 s) |
 | Bozza Nemotron, primo token (web incluso) | **2,4 s** |
 | Secondo passaggio dopo deep-fetch, primo token | **1,0 s** |
@@ -225,6 +242,26 @@ gira su CPU).
 
 Il microfono di questo PC restituisce silenzio (mute o permessi Windows): l'app lo segnala
 con un avviso, il loopback è stato verificato con un playback reale.
+
+### Modelli di trascrizione sulla stessa CPU
+
+10 clip reali da 33,7 s in totale (registrazione con parlato sporco e rumore di gioco),
+8 thread, nessuna GPU. La velocità è il rapporto tra audio e tempo di decode: più alto è,
+meno ritardo aggiunge alla trascrizione.
+
+| Modello | Peso | Velocità | Tempo per clip | Note dal testo prodotto |
+|---|---|---|---|---|
+| **Cohere Transcribe 2 Nano** ★ | 0,9 GB | **13,1×** (2,56 s) | 0,15–0,50 s | italiano corretto; sbaglia solo dove l'audio è coperto dal gioco |
+| Cohere Transcribe 2 (2B, bf16) | 4,3 GB | 2,8× (12,01 s) | 0,74–2,13 s | il migliore sui clip difficili («apocalisse zombie», «mi ci compro le armi») |
+| Whisper tiny int8 | 75 MB | 11,3× (2,99 s) | 0,25–0,40 s | molto impreciso |
+| Whisper base int8 | 0,15 GB | 7,0× (4,80 s) | 0,40–0,96 s | ripete frasi intere |
+| Whisper small int8 (vecchio default) | 0,48 GB | 2,7× (12,68 s) | 1,20–1,37 s | inventa parole (`fattura`, `GTI`) |
+| Whisper medium int8 | 1,5 GB | 1,0× (33,22 s) | 3,17–3,66 s | non meglio di nano, 13× più lento |
+| Whisper large-v3 turbo int8 | 1,6 GB | 0,7× (47,29 s) | 4,63–4,81 s | troppo lento per il live |
+
+Nessun WER con verità di riferimento: il confronto sul testo è a vista, sulle stesse clip.
+Su 4 clip il 2B ha corretto la frase sbagliata dal Nano; costa però 5× il tempo e ~7 GB di
+RAM in bf16, quindi resta l'opzione «qualità massima», non il default.
 
 ## Limiti noti
 
@@ -238,6 +275,9 @@ il modo «Mix unico» (una sola trascrizione, etichetta «Chiamata»).
 - **Verifica su HTML e PDF.** Le pagine protette da login e i PDF scansionati (senza testo)
   restano esclusi: la bozza viene mostrata come tale.
 - **Primo avvio lento** se il modello non è in cache (download da Hugging Face).
+- **Cohere richiede un interprete separato.** Senza `data/venv-cohere`
+  (`scripts/setup_asr_cohere.py`) solo i modelli Whisper sono caricabili; l'app lo dice
+  nel messaggio di errore.
 - **Loopback**: se Windows non espone il dispositivo, l'app lo dice e resta sul microfono.
 - **API key in chiaro sul disco** (file locale, permessi 600): è un compromise da valutare
   in azienda.
